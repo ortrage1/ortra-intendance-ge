@@ -42,4 +42,6 @@ export const QUESTIONS: [string, string[]][] = [
   ['Comment financer ma formation ?', ['financer-sa-formation']],
   ['Je peux avoir une bourse pour mon apprentissage ?', ['financer-sa-formation']],
   ['Chèque annuel de formation', ['financer-sa-formation']],
+  ['Où trouver la liste des entreprises qui forment des apprentis ?', ['trouver-une-place']],
+  ['Ateliers pour faire mon CV', ['trouver-une-place']],
 ];

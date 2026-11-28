@@ -18,7 +18,8 @@ statut: verifie
 
 - [Plan de formation CFC, Gestionnaire en hôtellerie-intendance](https://hotelgastro.ch/wp-content/uploads/2026/02/01_Plan_de_formation_Gestionnaire_en_hotellerie-intendance_CFC.pdf)
 - [Plan de formation AFP, Employé·e en hôtellerie-intendance](https://hotelgastro.ch/wp-content/uploads/2026/02/01_Plan_de_formation_Employee_en_hotellerie-intendance_AFP__Employe_en_hotellerie-intendance_AFP.pdf)
-- Les programmes pour l'entreprise formatrice et pour les cours interentreprises sont dans la [bibliothèque de documents](/documents/).
+- Programme de formation pour les entreprises formatrices : [CFC](https://hotelgastro.ch/wp-content/uploads/2026/02/01_Programme_de_formation_pour_les_entreprises_formatrices_Gestionnaire_en_hotellerie-intendance_CFC.pdf) · [AFP](https://hotelgastro.ch/wp-content/uploads/2026/02/01_Programme_de_formation_pour_les_entreprises_formatrices_Employee_en_hotellerie-intendance_AFP__Employe_en_hotellerie-intendance_AFP.pdf)
+- Programme des cours interentreprises : [CFC](https://hotelgastro.ch/wp-content/uploads/2026/02/01_Programme_de_formation_pour_les_cours_interentreprises_Gestionnaire_en_hotellerie-intendance_CFC.pdf) · [AFP](https://hotelgastro.ch/wp-content/uploads/2026/02/01_Programme_de_formation_pour_les_cours_interentreprises_Employee_en_hotellerie-intendance_AFP__Employe_en_hotellerie-intendance_AFP.pdf)
 
 **Quel plan pour quel apprenti ?** Regardez le titre inscrit dans le contrat d'apprentissage.
 

@@ -15,7 +15,7 @@ verifieLe: 2026-11-24
 statut: verifie
 ---
 
-**On peut repasser l'examen deux fois au maximum.** Seules les parties non réussies sont à refaire. Les règles exactes pour reprendre les notes sont dans les dispositions d'exécution de votre diplôme, dans la [bibliothèque de documents](/documents/).
+**On peut repasser l'examen deux fois au maximum.** Seules les parties non réussies sont à refaire. Les règles exactes pour reprendre les notes sont dans les dispositions d'exécution de votre diplôme : [CFC](https://hotelgastro.ch/wp-content/uploads/2026/02/01_Dispositions_dexecution_relatives_a_la_procedure_de_qualification_avec_examen_final-1.pdf) ou [AFP](https://hotelgastro.ch/wp-content/uploads/2026/02/01_Dispositions_dexecution_relatives_a_la_procedure_de_qualification_avec_examen_final.pdf).
 
 **Prolonger le contrat.** Pour continuer à se former en entreprise jusqu'à la nouvelle session, l'entreprise et l'apprenti peuvent prolonger le contrat. La demande se fait à l'OFPC, dès que l'échec est connu, sous forme d'avenant au contrat. Voir [Modifier ou résilier un contrat d'apprentissage](/reponses/modifier-ou-resilier-contrat/).
 

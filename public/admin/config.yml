@@ -83,7 +83,9 @@ collections:
           - { label: "Apprenti › Les cours et l'examen", value: "apprenti/cours" }
           - { label: "Apprenti › J'ai besoin d'aide", value: "apprenti/aide" }
           - { label: "Entreprise qui veut former › Devenir entreprise formatrice", value: "entreprise/commencer" }
+          - { label: "Entreprise qui veut former › Engager un apprenti", value: "entreprise/engager" }
           - { label: "Entreprise qui veut former › Préparer la formation", value: "entreprise/preparer" }
+          - { label: "Entreprise qui veut former › Me faire accompagner", value: "entreprise/accompagner" }
           - { label: "Formateur › Le suivi au quotidien", value: "formateur/suivi" }
           - { label: "Formateur › Contrat, horaires et frais", value: "formateur/contrat" }
           - { label: "Formateur › Un apprenti en difficulté", value: "formateur/difficulte" }

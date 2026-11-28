@@ -31,8 +31,10 @@ export const PROFILS: ProfilParcours[] = [
     { id: 'aide', label: "J'ai besoin d'aide" },
   ] },
   { id: 'entreprise', label: 'Mon entreprise veut former', detail: 'Hôtel, EMS, hôpital, foyer, crèche', rubrique: '/former/', themes: [
-    { id: 'commencer', label: 'Devenir entreprise formatrice' },
-    { id: 'preparer', label: 'Préparer la formation' },
+    { id: 'commencer', label: 'Devenir entreprise formatrice', detail: 'Le rôle, les devoirs, l’autorisation de former' },
+    { id: 'engager', label: 'Engager un apprenti', detail: 'Recruter, signer le contrat, le salaire' },
+    { id: 'preparer', label: 'Préparer la formation', detail: 'Programme, départements, dossier numérique' },
+    { id: 'accompagner', label: 'Me faire accompagner', detail: 'Mentorat de l’OFPC, rendez-vous des formateurs' },
   ] },
   { id: 'formateur', label: 'Je forme déjà un apprenti', detail: 'Formatrice, formateur en entreprise', rubrique: '/former/', themes: [
     { id: 'suivi', label: 'Le suivi au quotidien' },

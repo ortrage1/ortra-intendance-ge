@@ -276,8 +276,8 @@
     "formation": "les-deux",
     "type": "information",
     "lieu": "general",
-    "date": "2022",
-    "verifieLe": "2026-11-24",
+    "date": "2024",
+    "verifieLe": "2026-11-28",
     "mode": "heberge",
     "populaire": false,
     "motsCles": [
@@ -288,7 +288,12 @@
       "vacances",
       "assurance",
       "résiliation",
-      "maltraitance"
+      "maltraitance",
+      "jours fériés",
+      "heures supplémentaires",
+      "personnes ressources",
+      "conseiller en formation",
+      "commissaire"
     ]
   },
   {

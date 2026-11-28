@@ -47,4 +47,8 @@ export const QUESTIONS: [string, string[]][] = [
   ["C'est quoi mon dossier de formation ?", ['mon-dossier-de-formation', 'wigl']],
   ['Rapport de formation semestriel', ['mon-dossier-de-formation', 'suivre-un-apprenti']],
   ['Je ne fais que du nettoyage dans mon apprentissage', ['mon-dossier-de-formation', 'repartir-departements']],
+  ['Qui contacter pendant mon apprentissage ?', ['qui-contacter']],
+  ['Qui est mon conseiller en formation ?', ['qui-contacter']],
+  ['Comment résilier mon contrat par écrit ?', ['modifier-ou-resilier-contrat']],
+  ['Allocation pour enfants en formation', ['financer-sa-formation']],
 ];

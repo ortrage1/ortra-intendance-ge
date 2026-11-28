@@ -12,7 +12,7 @@ export const STOP = new Set([
   'comment', 'combien', 'quand', 'quel', 'quelle', 'quels', 'quelles', 'quoi', 'pourquoi', 'est', 'sont', 'suis', 'es', 'etre',
   'ai', 'as', 'avoir', 'faut', 'peut', 'peux', 'puis', 'doit', 'dois', 'faire', 'fait', 'veux', 'voudrais', 'aimerais', 'savoir',
   'trouver', 'obtenir', 'besoin', 'svp', 'bonjour', 'chose', 'cela', 'ca', 'tout', 'tous', 'plus', 'tres', 'bien',
-  'passe', 'passer', 'viens', 'vient', 'venir', 'cas', 'contacter',
+  'passe', 'passer', 'viens', 'vient', 'venir', 'cas', 'pendant', 'durant',
 ]);
 
 // Équivalents : un mot tapé est complété par les mots qu'emploient les fiches.

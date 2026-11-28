@@ -44,4 +44,7 @@ export const QUESTIONS: [string, string[]][] = [
   ['Chèque annuel de formation', ['financer-sa-formation']],
   ['Où trouver la liste des entreprises qui forment des apprentis ?', ['trouver-une-place']],
   ['Ateliers pour faire mon CV', ['trouver-une-place']],
+  ["C'est quoi mon dossier de formation ?", ['mon-dossier-de-formation', 'wigl']],
+  ['Rapport de formation semestriel', ['mon-dossier-de-formation', 'suivre-un-apprenti']],
+  ['Je ne fais que du nettoyage dans mon apprentissage', ['mon-dossier-de-formation', 'repartir-departements']],
 ];

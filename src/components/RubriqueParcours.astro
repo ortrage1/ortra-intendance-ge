@@ -1,0 +1,68 @@
+---
+// Page de rubrique : toutes les questions d'un profil, rangées par sujet comme dans le parcours guidé,
+// puis les autres fiches de la rubrique qui ne figurent dans aucun sujet.
+import { fichesTriees, themesDuProfil } from '../lib/themes';
+
+interface Props {
+  profil: string;
+  titre?: string;
+  rubrique?: 'metiers' | 'se-former' | 'apprentis' | 'former' | 'formateurs' | 'evaluer';
+  masquerThemes?: string[];
+  masquerLiens?: string[];
+}
+const { profil, titre = 'Toutes les questions', rubrique, masquerThemes = [], masquerLiens = [] } = Astro.props;
+const themes = (await themesDuProfil(profil))
+  .filter((t) => !masquerThemes.includes(t.id))
+  .map((t) => ({ ...t, items: t.items.filter((i) => !masquerLiens.includes(i.href)) }))
+  .filter((t) => t.href || t.items.length > 0);
+const dejaVues = new Set(themes.flatMap((t) => t.items.map((i) => i.href)));
+const autres = rubrique
+  ? (await fichesTriees())
+      .filter((r) => (r.data.rubrique === rubrique || r.data.aussiDans?.includes(rubrique)) && !dejaVues.has(`/reponses/${r.id}/`))
+      .map((r) => ({ href: `/reponses/${r.id}/`, label: r.data.titre, resume: r.data.resume, aConfirmer: r.data.statut === 'a-confirmer' }))
+  : [];
+const slug = (s: string) => `${profil}-${s}`;
+---
+<section class="rubrique" aria-labelledby={slug('titre')}>
+  <h2 id={slug('titre')}>{titre}</h2>
+  {themes.map((t) => (
+    <div class="sujet">
+      <h3 id={slug(t.id)}>{t.label}</h3>
+      {t.detail && <p class="sujet-detail">{t.detail}</p>}
+      <ul class="list">
+        {(t.href ? [{ href: t.href, label: t.label, resume: t.detail, aConfirmer: false }] : t.items).map((i) => (
+          <li>
+            <a href={i.href}>
+              <span class="txt">{i.label}{i.aConfirmer && <span class="a-confirmer-tag">À confirmer</span>}{i.resume && <span class="meta">{i.resume}</span>}</span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+  {autres.length > 0 && (
+    <div class="sujet">
+      <h3 id={slug('autres')}>Autres questions</h3>
+      <ul class="list">
+        {autres.map((i) => (
+          <li>
+            <a href={i.href}>
+              <span class="txt">{i.label}{i.aConfirmer && <span class="a-confirmer-tag">À confirmer</span>}<span class="meta">{i.resume}</span></span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
+</section>
+
+<style>
+  .rubrique { margin-top: 32px; max-width: 52rem }
+  .sujet { margin-top: 24px }
+  .sujet h3 { margin: 0 0 4px }
+  .sujet-detail { margin: 0 0 10px; color: var(--muted); font-size: .95rem }
+  .rubrique .meta { margin-top: 2px; font-size: .92rem }
+  .a-confirmer-tag { display: inline-block; margin-left: 8px; padding: 0 8px; font-size: .78rem; font-weight: 700; color: var(--warn); background: var(--warn-bg); border-radius: 99px; vertical-align: middle }
+</style>

@@ -7,7 +7,7 @@ public: [former]
 rubrique: formateurs
 aussiDans: [former]
 ordre: 2
-parcours: ["entreprise/preparer", "formateur/suivi"]
+parcours: ["entreprise/preparer", "formateur/suivi", "apprenti/formation"]
 source:
   libelle: "Factsheets CFC et AFP, Hotel & Gastro formation Suisse et OrTra intendance Suisse (mai 2025) ; OFPC, aide-mémoire des commissaires"
   url: "https://hotelgastro.ch/fr/ausbildung/hotellerie-intendance-afp-cfc/"

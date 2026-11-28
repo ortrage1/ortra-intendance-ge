@@ -79,6 +79,7 @@ collections:
           - { label: "Adulte › Faire un apprentissage en entreprise", value: "adulte/apprentissage" }
           - { label: "Adulte › Je suis arrivé·e récemment en Suisse (PAI)", value: "adulte/arrivee" }
           - { label: "Apprenti › Mon contrat et mes droits", value: "apprenti/droits" }
+          - { label: "Apprenti › Mon dossier de formation", value: "apprenti/formation" }
           - { label: "Apprenti › Mes horaires et mes frais", value: "apprenti/horaires" }
           - { label: "Apprenti › Les cours et l'examen", value: "apprenti/cours" }
           - { label: "Apprenti › J'ai besoin d'aide", value: "apprenti/aide" }

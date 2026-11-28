@@ -1,27 +1,10 @@
 ---
 // Parcours guidé : « Vous êtes… » › « Votre sujet » › « Votre question ».
 // Profils et thèmes : src/lib/parcours.ts. Chaque fiche choisit ses thèmes avec son champ « parcours ».
-import { getCollection } from 'astro:content';
 import { PROFILS } from '../lib/parcours';
+import { themesDuProfil } from '../lib/themes';
 
-const fiches = (await getCollection('reponses')).sort((a, b) => a.data.ordre - b.data.ordre || a.data.titre.localeCompare(b.data.titre, 'fr'));
-const donnees = PROFILS.map((p) => ({
-  ...p,
-  themes: p.themes
-    .map((t) => ({
-      id: t.id,
-      label: t.label,
-      detail: t.detail,
-      href: t.href,
-      items: [
-        ...(t.liens ?? []),
-        ...fiches
-          .filter((r) => r.data.parcours.includes(`${p.id}/${t.id}`))
-          .map((r) => ({ href: `/reponses/${r.id}/`, label: r.data.titre, resume: r.data.resume, aConfirmer: r.data.statut === 'a-confirmer' })),
-      ],
-    }))
-    .filter((t) => t.href || t.items.length > 0),
-}));
+const donnees = await Promise.all(PROFILS.map(async (p) => ({ ...p, themes: await themesDuProfil(p.id) })));
 ---
 <section class="parcours" aria-labelledby="parcours-titre" data-parcours>
   <div class="parcours-tete">

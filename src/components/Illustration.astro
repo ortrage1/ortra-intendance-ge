@@ -3,29 +3,31 @@
 // pétrole pour le CFC et la structure, ocre pour l'AFP et l'accent. Aucune personne
 // représentée : le métier est évoqué par ses objets (linge, chambre, accueil).
 // Décoratives : masquées aux lecteurs d'écran.
+// Accueil : la pile de linge reprend les trois bandes du logo (ocre en haut, puis pétrole, puis le drap).
 interface Props { nom: 'accueil' | 'cfc' | 'afp'; class?: string }
 const { nom, class: cls } = Astro.props;
 ---
 <figure class:list={['illu', cls]} aria-hidden="true">
   {nom === 'accueil' && (
-    <svg viewBox="0 0 480 340" role="presentation" focusable="false">
-      <rect class="soft" x="250" y="28" width="196" height="150" rx="18" />
-      <path class="frame" d="M348 28v150M250 103h196" />
-      <circle class="sun" cx="404" cy="66" r="16" />
-      <rect class="line" x="24" y="300" width="432" height="4" rx="2" />
-      <rect class="wood" x="56" y="226" width="250" height="16" rx="6" />
-      <rect class="wood" x="76" y="242" width="12" height="58" rx="4" />
-      <rect class="wood" x="274" y="242" width="12" height="58" rx="4" />
-      <rect class="paper" x="86" y="190" width="190" height="36" rx="10" />
-      <path class="fold" d="M96 208h122" />
-      <rect class="acc" x="98" y="152" width="166" height="36" rx="10" />
-      <path class="fold-light" d="M108 170h108" />
-      <rect class="afp" x="116" y="118" width="130" height="32" rx="10" />
-      <path class="fold-light" d="M126 134h80" />
-      <path class="pot" d="M352 238h64l-8 62h-48z" />
-      <path class="leaf" d="M384 238c-30-18-38-52-26-80 20 14 30 46 26 80z" />
-      <path class="leaf2" d="M384 238c24-22 26-60 6-86-16 22-18 56-6 86z" />
-      <path class="leaf" d="M384 238c34-6 54-30 58-58-28 2-50 24-58 58z" />
+    <svg viewBox="0 0 520 436" role="presentation" focusable="false">
+      <path class="soft" d="M96 386V196a164 164 0 0 1 328 0v190z" />
+      <rect class="win" x="314" y="86" width="116" height="100" rx="14" />
+      <path class="mullion" d="M372 86v100M314 136h116" />
+      <circle class="sun" cx="404" cy="112" r="13" />
+      <rect class="line" x="20" y="386" width="480" height="4" rx="2" />
+      <rect class="wood" x="66" y="300" width="300" height="16" rx="6" />
+      <rect class="wood" x="88" y="316" width="12" height="70" rx="4" />
+      <rect class="wood" x="332" y="316" width="12" height="70" rx="4" />
+      <rect class="paper" x="91" y="256" width="250" height="44" rx="12" />
+      <path class="fold" d="M106 278h150" />
+      <rect class="acc" x="121" y="212" width="190" height="44" rx="12" />
+      <path class="fold-light" d="M136 234h110" />
+      <rect class="afp" x="151" y="172" width="130" height="40" rx="12" />
+      <path class="fold-light" d="M166 192h70" />
+      <path class="pot" d="M408 316h64l-8 70h-48z" />
+      <path class="leaf" d="M440 316c-30-18-38-52-26-80 20 14 30 46 26 80z" />
+      <path class="leaf2" d="M440 316c24-22 26-60 6-86-16 22-18 56-6 86z" />
+      <path class="leaf" d="M440 316c34-6 54-30 58-58-28 2-50 24-58 58z" />
     </svg>
   )}
   {nom === 'cfc' && (
@@ -71,6 +73,8 @@ const { nom, class: cls } = Astro.props;
   .frame { fill: none; stroke: var(--surface); stroke-width: 8 }
   .sun { fill: color-mix(in srgb, var(--afp) 55%, var(--surface)) }
   .line { fill: var(--line) }
+  .win { fill: var(--surface) }
+  .mullion { fill: none; stroke: var(--soft); stroke-width: 7 }
   .wood { fill: color-mix(in srgb, var(--ink) 55%, var(--bg)) }
   .paper { fill: var(--surface); stroke: var(--line); stroke-width: 2 }
   .acc { fill: var(--accent) }

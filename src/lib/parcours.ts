@@ -3,13 +3,14 @@
 // Pour ajouter un thème : l'ajouter ici ET dans les options du champ « parcours » de public/admin/config.yml.
 
 export interface LienFixe { href: string; label: string; resume: string }
-export interface ThemeParcours { id: string; label: string; liens?: LienFixe[] }
+// « detail » remplace le nombre de questions sous le thème ; « href » fait du thème un lien direct, sans liste de questions.
+export interface ThemeParcours { id: string; label: string; detail?: string; href?: string; liens?: LienFixe[] }
 export interface ProfilParcours { id: string; label: string; detail: string; rubrique: string; themes: ThemeParcours[] }
 
 export const PROFILS: ProfilParcours[] = [
   { id: 'decouvrir', label: 'Je découvre le métier', detail: 'Jeune, parent, enseignant', rubrique: '/metiers/', themes: [
+    { id: 'quiz', label: 'Le métier est-il fait pour toi ?', detail: '12 questions pour le savoir', href: '/metiers/quiz/' },
     { id: 'metier', label: 'Le métier et les diplômes', liens: [
-      { href: '/metiers/quiz/', label: 'Le métier est-il fait pour toi ?', resume: '12 questions pour savoir si tu es fait·e pour l’hôtellerie-intendance.' },
       { href: '/metiers/cfc/', label: 'Gestionnaire en hôtellerie-intendance CFC', resume: "Le métier, la formation en 3 ans, ce qu'on apprend." },
       { href: '/metiers/afp/', label: 'Employé·e en hôtellerie-intendance AFP', resume: "Le métier, la formation en 2 ans, ce qu'on apprend." },
     ] },
@@ -17,8 +18,11 @@ export const PROFILS: ProfilParcours[] = [
     { id: 'concret', label: "L'apprentissage, concrètement" },
   ] },
   { id: 'adulte', label: 'Je suis adulte et je veux me former', detail: "Reconversion, diplôme à l'âge adulte", rubrique: '/se-former/', themes: [
-    { id: 'diplome', label: 'Obtenir le diplôme' },
-    { id: 'commencer', label: 'Me préparer et commencer' },
+    // Du cas le plus fréquent au plus particulier.
+    { id: 'experience', label: "J'ai de l'expérience dans le métier", detail: "L'article 32 : 5 ans d'expérience, dont 3 en intendance" },
+    { id: 'chomage', label: 'Je suis au chômage', detail: "L'AFO : un apprentissage avec un salaire, dès 30 ans" },
+    { id: 'apprentissage', label: 'Faire un apprentissage en entreprise', detail: 'Comme les jeunes, avec un contrat d’apprentissage' },
+    { id: 'arrivee', label: 'Je suis arrivé·e récemment en Suisse', detail: "Le préapprentissage d'intégration, de 18 à 35 ans" },
   ] },
   { id: 'apprenti', label: 'Je suis en apprentissage', detail: 'Apprenti·e CFC ou AFP', rubrique: '/en-apprentissage/', themes: [
     { id: 'droits', label: 'Mon contrat et mes droits' },

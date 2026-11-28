@@ -74,8 +74,10 @@ collections:
           - { label: "Je découvre › Le métier et les diplômes", value: "decouvrir/metier" }
           - { label: "Je découvre › Essayer et trouver une place", value: "decouvrir/essayer" }
           - { label: "Je découvre › L'apprentissage, concrètement", value: "decouvrir/concret" }
-          - { label: "Adulte › Obtenir le diplôme", value: "adulte/diplome" }
-          - { label: "Adulte › Me préparer et commencer", value: "adulte/commencer" }
+          - { label: "Adulte › J'ai de l'expérience dans le métier (article 32)", value: "adulte/experience" }
+          - { label: "Adulte › Je suis au chômage (AFO)", value: "adulte/chomage" }
+          - { label: "Adulte › Faire un apprentissage en entreprise", value: "adulte/apprentissage" }
+          - { label: "Adulte › Je suis arrivé·e récemment en Suisse (PAI)", value: "adulte/arrivee" }
           - { label: "Apprenti › Mon contrat et mes droits", value: "apprenti/droits" }
           - { label: "Apprenti › Mes horaires et mes frais", value: "apprenti/horaires" }
           - { label: "Apprenti › Les cours et l'examen", value: "apprenti/cours" }

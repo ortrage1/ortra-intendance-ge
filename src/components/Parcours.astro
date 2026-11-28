@@ -11,6 +11,8 @@ const donnees = PROFILS.map((p) => ({
     .map((t) => ({
       id: t.id,
       label: t.label,
+      detail: t.detail,
+      href: t.href,
       items: [
         ...(t.liens ?? []),
         ...fiches
@@ -18,7 +20,7 @@ const donnees = PROFILS.map((p) => ({
           .map((r) => ({ href: `/reponses/${r.id}/`, label: r.data.titre, resume: r.data.resume, aConfirmer: r.data.statut === 'a-confirmer' })),
       ],
     }))
-    .filter((t) => t.items.length > 0),
+    .filter((t) => t.href || t.items.length > 0),
 }));
 ---
 <section class="parcours" aria-labelledby="parcours-titre" data-parcours>
@@ -48,7 +50,7 @@ const donnees = PROFILS.map((p) => ({
 <script>
   import { compterEvenement } from '../scripts/stats';
   interface Item { href: string; label: string; resume?: string; aConfirmer?: boolean }
-  interface Theme { id: string; label: string; items: Item[] }
+  interface Theme { id: string; label: string; detail?: string; href?: string; items: Item[] }
   interface Profil { id: string; label: string; detail: string; rubrique: string; themes: Theme[] }
 
   const racine = document.querySelector<HTMLElement>('[data-parcours]');
@@ -123,11 +125,15 @@ const donnees = PROFILS.map((p) => ({
         const liste = el('ol', 'choix choix-themes');
         p.themes.forEach((th, i) => {
           const li = el('li'); li.style.setProperty('--i', String(i));
-          const b = el('button', 'choix-btn');
-          b.type = 'button';
-          b.append(el('span', 'choix-label', th.label), el('span', 'choix-detail', `${th.items.length} questions`), el('span', 'choix-fleche', '→'));
+          // Un thème avec « href » mène directement à sa page (ex. le questionnaire).
+          const b = th.href ? el('a', 'choix-btn') : el('button', 'choix-btn');
+          if (b instanceof HTMLAnchorElement) b.href = th.href!;
+          else b.type = 'button';
+          const n = th.items.length;
+          b.append(el('span', 'choix-label', th.label), el('span', 'choix-detail', th.detail ?? `${n} question${n > 1 ? 's' : ''}`), el('span', 'choix-fleche', '→'));
           b.lastElementChild!.setAttribute('aria-hidden', 'true');
-          b.addEventListener('click', () => aller(p.id, th.id, true));
+          if (th.href) b.addEventListener('click', () => compterEvenement(`parcours/${p.id}/${th.id}`, 'Parcours guidé'));
+          else b.addEventListener('click', () => aller(p.id, th.id, true));
           li.append(b); liste.append(li);
         });
         bloc.append(liste);

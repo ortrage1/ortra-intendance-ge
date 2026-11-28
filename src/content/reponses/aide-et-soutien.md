@@ -1,7 +1,7 @@
 ---
 titre: "Besoin d'aide pendant l'apprentissage ?"
 resume: "Notes en baisse, doutes, stress, soucis d'argent : des services gratuits existent à Genève. La conseillère ou le conseiller en formation de l'OFPC est le premier contact ; Pro-Apprentis accompagne les situations plus difficiles."
-motsCles: ["aide", "soutien", "difficulté", "notes", "école", "stress", "doute", "motivation", "réorientation", "changer de métier", "Pro-Apprentis", "Campus", "ForPro", "cours d'appui", "bourse", "argent", "aide financière", "147", "143", "psychologue", "conseiller en formation"]
+motsCles: ["aide", "soutien", "difficulté", "notes", "école", "stress", "doute", "motivation", "réorientation", "changer de métier", "Pro-Apprentis", "Campus", "ForPro", "cours d'appui", "bourse", "argent", "aide financière", "147", "143", "psychologue", "conseiller en formation", "problème avec mon patron", "qui contacter"]
 formation: les-deux
 public: [decouvrir, former]
 rubrique: apprentis

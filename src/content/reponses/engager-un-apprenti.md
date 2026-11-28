@@ -1,7 +1,7 @@
 ---
 titre: "Engager un apprenti"
 resume: "Annoncer la place à l'OFPC dès le 1er novembre, choisir l'apprenti avec un stage d'essai, remplir le contrat sur formationprof.ch, puis envoyer le dossier complet à l'OFPC. C'est l'approbation de l'OFPC qui inscrit l'apprenti à l'école."
-motsCles: ["annoncer une place", "place d'apprentissage", "sélection", "candidats", "test EVA", "EVA", "stage d'essai", "stage probatoire", "entretien d'embauche", "âge minimum", "15 ans", "dossier d'inscription", "bulletins scolaires", "permis de travail", "formationprof", "certificat médical", "médecin", "dossier AFP", "engager", "contrat d'apprentissage", "contrat", "signer", "approbation", "temps d'essai", "période d'essai", "OFPC", "dossier d'entrée", "stage de préqualification", "stage", "recruter", "employeur"]
+motsCles: ["annoncer une place", "place d'apprentissage", "sélection", "candidats", "test EVA", "EVA", "stage d'essai", "stage probatoire", "entretien d'embauche", "âge minimum", "15 ans", "dossier d'inscription", "bulletins scolaires", "permis de travail", "formationprof", "certificat médical", "médecin", "dossier AFP", "engager", "contrat d'apprentissage", "contrat", "signer", "approbation", "temps d'essai", "période d'essai", "OFPC", "dossier d'entrée", "stage de préqualification", "stage", "recruter", "employeur", "établir un contrat d'apprentissage", "rédiger le contrat", "faire le contrat"]
 formation: les-deux
 public: [former]
 rubrique: former

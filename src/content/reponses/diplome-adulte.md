@@ -5,8 +5,8 @@ motsCles: ["adulte", "diplôme adulte", "reconversion", "article 32", "art. 32",
 formation: les-deux
 public: [reconversion]
 rubrique: se-former
-ordre: 2
-parcours: ["adulte/diplome"]
+ordre: 0
+parcours: ["adulte/experience"]
 source:
   libelle: "Office pour l'orientation, la formation professionnelle et continue (OFPC)"
   url: "https://www.citedesmetiers.ch"

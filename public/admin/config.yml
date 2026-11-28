@@ -24,7 +24,7 @@ collections:
     fields:
       - { name: titre, label: Question, widget: string }
       - { name: resume, label: "Réponse en bref (2 phrases)", widget: text }
-      - { name: motsCles, label: "Mots que les gens tapent", widget: list, hint: "Synonymes, anciens noms, abréviations. Un mot ou une expression par ligne." }
+      - { name: motsCles, label: "Mots que les gens tapent", widget: list, hint: "Synonymes, anciens noms, abréviations, et les questions telles que les gens les posent (ex. « combien gagne un apprenti »). Un mot ou une expression par ligne." }
       - name: formation
         label: Formation concernée
         widget: select

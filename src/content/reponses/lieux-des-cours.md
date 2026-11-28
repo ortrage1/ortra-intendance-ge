@@ -1,7 +1,7 @@
 ---
 titre: "Où ont lieu les cours ?"
 resume: "Les apprentis genevois suivent les cours professionnels hors du canton, selon leur employeur : à Morges (VD) s'ils travaillent dans un EMS, à Crans-Montana (VS) s'ils travaillent dans un hôtel. Les adultes en article 32 se forment à Genève."
-motsCles: ["cours", "école", "lieu", "école professionnelle", "Marcelin", "CEMEF", "Morges", "Crans-Montana", "cours-blocs", "hors canton", "Vaud", "Valais", "EMS", "hôtel", "trouver mon lieu de cours"]
+motsCles: ["cours", "école", "lieu", "école professionnelle", "Marcelin", "CEMEF", "Morges", "Crans-Montana", "cours-blocs", "hors canton", "Vaud", "Valais", "EMS", "hôtel", "trouver mon lieu de cours", "dates des cours", "rentrée"]
 formation: les-deux
 public: [decouvrir, former]
 rubrique: se-former

@@ -8,6 +8,7 @@ const reponses = (await getCollection('reponses')).map((r) => ({
   titre: r.data.titre,
   resume: r.data.resume,
   mots: [r.data.titre, ...r.data.motsCles].join(' '),
+  ordre: r.data.ordre,
   formation: r.data.formation,
   source: r.data.source.libelle,
   verifie: r.data.verifieLe.toLocaleDateString('fr-CH'),
@@ -42,34 +43,19 @@ const suggestions = ['AFP ou CFC', 'Diplôme adulte', 'Où ont lieu les cours', 
 
 <script>
   import { compterEvenement } from '../scripts/stats';
+  import { classerReponses, norm, score, terms } from '../scripts/recherche';
   type Formation = 'cfc' | 'afp' | 'les-deux';
-  interface Reponse { url: string; titre: string; resume: string; mots: string; formation: Formation; source: string; verifie: string; statut: string }
+  interface Reponse { url: string; titre: string; resume: string; mots: string; ordre: number; formation: Formation; source: string; verifie: string; statut: string }
   interface Doc { url: string; titre: string; editeur: string; date: string; formation: Formation; mots: string }
   interface PagefindHit { url: string; excerpt: string; meta: { title?: string }; filters: Record<string, string[]> }
   interface Pagefind { search: (q: string) => Promise<{ results: { data: () => Promise<PagefindHit> }[] }> }
 
-  const STOP = new Set(['ou', 'de', 'la', 'le', 'les', 'un', 'une', 'des', 'en', 'et', 'a', 'au', 'on', 'sur', 'qui', 'que', 'du', 'pour', 'est']);
-  // Synonymes et anciens noms : un terme tapé est complété par ses équivalents.
-  const SYN: Record<string, string> = {
-    gei: 'gestionnaire cfc', eei: 'employe afp', art: 'article', pq: 'examen', cie: 'cours interentreprises',
-    diplome: 'diplome certificat', salaire: 'salaire apprenti', apprenti: 'apprentissage', adultes: 'adulte',
-  };
+  // Classement des réponses directes : src/scripts/recherche.ts (mots de question ignorés, équivalents, tests dans tests/).
 
   const root = document.querySelector<HTMLElement>('[data-search]');
   const dataEl = document.getElementById('search-data');
   if (root && dataEl) init(root, JSON.parse(dataEl.textContent ?? '{}'));
 
-  function norm(s: string) {
-    return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
-  }
-  function terms(s: string) {
-    const base = norm(s).split(' ').filter((w) => w.length > 1 && !STOP.has(w));
-    return base.flatMap((w) => [w, ...(SYN[w] ? SYN[w].split(' ') : [])]);
-  }
-  function score(text: string, ts: string[]) {
-    const hay = ` ${norm(text)} `;
-    return ts.reduce((s, w) => s + (hay.includes(` ${w}`) ? 2 : w.length > 3 && hay.includes(w.slice(0, 4)) ? 1 : 0), 0);
-  }
   function esc(s: string) {
     return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] as string);
   }
@@ -101,18 +87,8 @@ const suggestions = ['AFP ou CFC', 'Diplôme adulte', 'Où ont lieu les cours', 
       const mine = ++seq;
       if (!brut) { out.innerHTML = ''; return; }
       const ts = terms(brut);
-      // Une réponse directe n'est proposée que si la plupart des mots réellement tapés y figurent
-      // (les synonymes aident à classer les pages, pas à déclencher une réponse).
-      const tapes = norm(brut).split(' ').filter((w) => w.length > 2 && !STOP.has(w));
-      const couverture = (text: string) => {
-        if (!tapes.length) return 0;
-        const hay = ` ${norm(text)} `;
-        return tapes.filter((w) => hay.includes(` ${w}`)).length / tapes.length;
-      };
-      const reps = data.reponses
-        .map((r) => [score(r.mots, ts), r] as const)
-        .filter(([s, r]) => s >= 2 && couverture(r.mots) >= 0.6)
-        .sort((a, b) => b[0] - a[0]);
+      // Une réponse directe n'est proposée que si la plupart des mots utiles tapés figurent dans la fiche.
+      const reps = classerReponses(data.reponses, brut);
       const docs = data.documents.map((d) => [score(d.mots, ts), d] as const).filter(([s, d]) => s >= 2 && garde(d.formation)).sort((a, b) => b[0] - a[0]).slice(0, 5);
 
       let pages: PagefindHit[] = [];
@@ -120,7 +96,7 @@ const suggestions = ['AFP ou CFC', 'Diplôme adulte', 'Où ont lieu les cours', 
       if (pf) {
         const res = await pf.search(brut);
         pages = (await Promise.all(res.results.slice(0, 8).map((r) => r.data())))
-          .filter((p) => !reps[0] || !p.url.startsWith(reps[0][1].url))
+          .filter((p) => !reps[0] || !p.url.startsWith(reps[0].url))
           .filter((p) => { const f = (p.filters.formation?.[0] ?? 'les-deux') as Formation; return garde(f); })
           .slice(0, 4);
       }
@@ -130,7 +106,7 @@ const suggestions = ['AFP ou CFC', 'Diplôme adulte', 'Où ont lieu les cours', 
       let h = `<div class="results-head"><span>${total ? `${total} résultat${total > 1 ? 's' : ''} pour « ${esc(brut)} »` : ''}</span>
         <div class="filters" role="group" aria-label="Filtrer par formation">${(['tout', 'cfc', 'afp'] as const).map((k) => `<button type="button" data-f="${k}" aria-pressed="${filtre === k}">${k === 'tout' ? 'Tout' : k.toUpperCase()}</button>`).join('')}</div></div>`;
       if (reps.length) {
-        const r = reps[0][1];
+        const r = reps[0];
         h += `<article class="answer"><span class="tag">Réponse directe</span><h3><a href="${r.url}">${esc(r.titre)}</a></h3><p>${esc(r.resume)}</p>
           <div class="src"><span>Source : ${esc(r.source)}</span><span class="statut ${r.statut}">${r.statut === 'verifie' ? `Vérifié le ${esc(r.verifie)}` : 'À confirmer avant publication'}</span><a href="${r.url}">Lire la réponse complète →</a></div></article>`;
       }
@@ -138,7 +114,7 @@ const suggestions = ['AFP ou CFC', 'Diplôme adulte', 'Où ont lieu les cours', 
       if (docs.length) h += `<p class="group-title">Documents officiels</p>` + docs.map(([, d]) => `<a class="hit" href="${d.url}" target="_blank" rel="noopener">${badge(d.formation)}<strong>${esc(d.titre)}</strong><span class="meta">${esc(d.editeur)}${d.date ? ` · ${esc(d.date)}` : ''} · s'ouvre dans un nouvel onglet</span></a>`).join('');
       if (!total) h += `<div class="empty">Aucun résultat pour « ${esc(brut)} ». Essayez un mot plus simple, par exemple « examen », « adulte » ou « cours ».</div>`;
       out.innerHTML = h;
-      noterRecherche(brut, total, reps.length ? reps[0][1].url : '');
+      noterRecherche(brut, total, reps.length ? reps[0].url : '');
     }
 
     // Une recherche est comptée quand la personne a fini de taper (pas à chaque lettre).

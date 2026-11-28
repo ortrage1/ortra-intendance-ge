@@ -1,7 +1,7 @@
 ---
 titre: "Le préapprentissage d'intégration (PAI)"
 resume: "Une année pour se préparer à l'apprentissage, destinée aux personnes de 18 à 35 ans arrivées récemment à Genève : 3 jours par semaine en entreprise et 2 jours à l'école. Candidature jusqu'au 28 février."
-motsCles: ["préapprentissage", "PAI", "intégration", "réfugié", "admission provisoire", "permis F", "permis B", "livret S", "arrivé récemment", "migrant", "se préparer", "avant l'apprentissage", "français"]
+motsCles: ["préapprentissage", "PAI", "intégration", "réfugié", "admission provisoire", "permis F", "permis B", "livret S", "arrivé récemment", "migrant", "se préparer", "avant l'apprentissage", "français", "arriver en Suisse", "arrivé en Suisse", "me former"]
 formation: les-deux
 public: [reconversion]
 rubrique: se-former

@@ -1,7 +1,7 @@
 ---
 titre: "Se faire accompagner quand on forme un apprenti"
 resume: "L'OFPC accompagne les entreprises formatrices dans leurs démarches et propose un mentorat à la formatrice ou au formateur. À Genève, les Rendez-vous des formateurs, organisés par les fondations ForPro et Qualife, réunissent les formateurs d'apprentis quatre fois par an."
-motsCles: ["accompagnement", "aide", "soutien", "mentorat", "mentor", "OFPC", "conseil", "formateur", "formatrice", "entreprise formatrice", "Rendez-vous des formateurs", "ForPro", "Qualife", "échanges", "réseau", "communauté", "première fois", "débuter"]
+motsCles: ["accompagnement", "aide", "soutien", "mentorat", "mentor", "OFPC", "conseil", "formateur", "formatrice", "entreprise formatrice", "Rendez-vous des formateurs", "ForPro", "Qualife", "échanges", "réseau", "communauté", "première fois", "débuter", "aider à former un apprenti", "qui peut m'aider"]
 formation: les-deux
 public: [former]
 rubrique: former

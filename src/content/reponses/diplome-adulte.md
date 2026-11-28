@@ -1,7 +1,7 @@
 ---
 titre: "Obtenir le diplôme à l'âge adulte (article 32)"
 resume: "Avec 5 ans d'expérience, dont 3 dans le domaine, un adulte domicilié à Genève peut obtenir l'AFP ou le CFC. Les frais de formation et d'examens sont pris en charge par l'État de Genève."
-motsCles: ["adulte", "diplôme adulte", "reconversion", "article 32", "art. 32", "certification", "CPA", "expérience", "financement", "gratuit", "Qualifications+", "Q+"]
+motsCles: ["adulte", "diplôme adulte", "reconversion", "article 32", "art. 32", "certification", "CPA", "expérience", "financement", "gratuit", "Qualifications+", "Q+", "CFC", "AFP", "CFC à 30 ans", "CFC à 40 ans", "âge"]
 formation: les-deux
 public: [reconversion]
 rubrique: se-former

@@ -1,7 +1,7 @@
 ---
 titre: "Quel est le salaire d'un apprenti ?"
 resume: "À Genève, un apprenti CFC gagne entre 780 et 1450 francs par mois selon l'année et le type d'établissement. Un apprenti AFP gagne 1020 francs la 1re année et 1300 francs la 2e année."
-motsCles: ["salaire", "salaire apprenti", "rémunération", "paie", "combien", "gagner", "argent", "francs", "CHF", "par mois", "13e salaire", "vacances", "horaire", "convention collective", "CCT", "EMS", "Fegems", "hôtel"]
+motsCles: ["salaire", "salaire apprenti", "rémunération", "paie", "combien", "gagner", "argent", "francs", "CHF", "par mois", "13e salaire", "vacances", "horaire", "convention collective", "CCT", "EMS", "Fegems", "hôtel", "combien gagne un apprenti"]
 formation: les-deux
 public: [decouvrir, former]
 rubrique: se-former

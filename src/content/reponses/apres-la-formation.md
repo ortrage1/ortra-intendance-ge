@@ -1,7 +1,7 @@
 ---
 titre: "Et après la formation ?"
 resume: "Après l'AFP, on peut poursuivre vers le CFC. Après le CFC et quelques années d'expérience, on peut viser le brevet fédéral, puis le diplôme fédéral, ou se tourner vers une école supérieure."
-motsCles: ["après", "débouchés", "perspectives", "carrière", "perfectionnement", "formation continue", "brevet fédéral", "diplôme fédéral", "responsable du secteur hôtelier-intendance", "chef du secteur hôtelier-intendance", "maturité professionnelle", "école supérieure", "ES", "HES", "facility management", "évoluer"]
+motsCles: ["après", "débouchés", "perspectives", "carrière", "perfectionnement", "formation continue", "brevet fédéral", "diplôme fédéral", "responsable du secteur hôtelier-intendance", "chef du secteur hôtelier-intendance", "maturité professionnelle", "école supérieure", "ES", "HES", "facility management", "évoluer", "après le CFC", "après l'AFP", "CFC", "AFP"]
 formation: les-deux
 public: [decouvrir, reconversion]
 rubrique: metiers

@@ -1,7 +1,7 @@
 ---
 titre: "Horaires, heures supplémentaires et vacances"
 resume: "Les apprentis ont en général un contrat de 42 heures par semaine et 5 semaines de vacances. Les limites dépendent de l'âge et de la convention de l'établissement : avant 18 ans, 9 heures par jour au maximum, cours compris. Les heures supplémentaires doivent être compensées."
-motsCles: ["moins de 18 ans", "mineur", "jeune", "nuit", "soir", "23 heures", "repos", "pause", "jours fériés", "horaire", "horaires", "heures", "42 heures", "50 heures", "heures supplémentaires", "travail supplémentaire", "compensation", "majoration", "vacances", "congé", "dimanche", "dimanches", "repos", "planning", "jour de cours", "école", "relevé d'heures", "droits", "devoirs"]
+motsCles: ["moins de 18 ans", "mineur", "jeune", "nuit", "soir", "23 heures", "repos", "pause", "jours fériés", "horaire", "horaires", "heures", "42 heures", "50 heures", "heures supplémentaires", "travail supplémentaire", "compensation", "majoration", "vacances", "congé", "dimanche", "dimanches", "repos", "planning", "jour de cours", "école", "relevé d'heures", "droits", "devoirs", "combien de vacances", "vacances d'un apprenti", "heures par semaine", "semaine", "travailler"]
 formation: les-deux
 public: [former, decouvrir]
 rubrique: apprentis

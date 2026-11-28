@@ -1,7 +1,7 @@
 ---
 titre: "Accompagner un apprenti en difficulté"
 resume: "Absences, notes en baisse, conflit, fatigue : observez, parlez-en avec l'apprenti, puis contactez la conseillère ou le conseiller en formation de l'OFPC, qui vous aide à mettre en place des mesures. Vous n'êtes pas seul·e."
-motsCles: ["difficulté", "apprenti en difficulté", "absences", "absent", "retards", "notes", "comportement", "conflit", "motivation", "santé", "addiction", "accompagner", "avertissement", "entretien", "médiation", "Pro-Apprentis", "conseiller en formation", "formateur"]
+motsCles: ["difficulté", "apprenti en difficulté", "absences", "absent", "retards", "notes", "comportement", "conflit", "motivation", "santé", "addiction", "accompagner", "avertissement", "entretien", "médiation", "Pro-Apprentis", "conseiller en formation", "formateur", "apprenti absent", "mon apprenti ne vient plus au travail"]
 formation: les-deux
 public: [former]
 rubrique: formateurs

@@ -1,7 +1,7 @@
 ---
 titre: "Devenir entreprise formatrice"
 resume: "Une entreprise formatrice s'engage à offrir la meilleure formation possible à son apprenti. À Genève, il lui faut une autorisation de former de l'OFPC : elle est gratuite et demande une personne qualifiée pour encadrer l'apprenti, une demande en ligne et une visite de l'entreprise."
-motsCles: ["entreprise formatrice", "rôle", "devoirs", "obligations", "responsabilités", "autorisation de former", "former un apprenti", "formateur", "formatrice", "CFFE", "cours pour formateurs", "attestation de formateur", "40 heures", "nombre d'apprentis", "combien d'apprentis", "EMS", "hôtel", "employeur", "OFPC"]
+motsCles: ["entreprise formatrice", "rôle", "devoirs", "obligations", "responsabilités", "autorisation de former", "former un apprenti", "formateur", "formatrice", "CFFE", "cours pour formateurs", "attestation de formateur", "40 heures", "nombre d'apprentis", "combien d'apprentis", "EMS", "hôtel", "employeur", "OFPC", "combien d'apprentis peut-on former", "former des apprentis", "conditions pour former"]
 formation: les-deux
 public: [former]
 rubrique: former

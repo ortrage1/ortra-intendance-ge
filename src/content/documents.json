@@ -857,5 +857,45 @@
       "cours",
       "perfectionnement"
     ]
+  },
+  {
+    "id": "formulaire-cpa",
+    "titre": "Certification professionnelle pour adultes (article 32) : formulaire d'inscription",
+    "url": "https://www.citedesmetiers.ch/app/uploads/2026/03/FORMULAIRE_NB_2026.pdf",
+    "editeur": "OFPC Genève",
+    "formation": "les-deux",
+    "type": "formulaire",
+    "lieu": "general",
+    "date": "2026",
+    "verifieLe": "2026-11-28",
+    "mode": "lien",
+    "populaire": false,
+    "motsCles": [
+      "article 32",
+      "adulte",
+      "inscription",
+      "CPA",
+      "Qualifications+"
+    ]
+  },
+  {
+    "id": "voies-formation-adultes",
+    "titre": "Quatre voies pour obtenir un AFP ou un CFC à l'âge adulte",
+    "url": "https://www.citedesmetiers.ch/app/uploads/2025/08/4-voies-de-formation-2025.pdf",
+    "editeur": "OFPC Genève",
+    "formation": "les-deux",
+    "type": "information",
+    "lieu": "general",
+    "date": "2025",
+    "verifieLe": "2026-11-28",
+    "mode": "lien",
+    "populaire": false,
+    "motsCles": [
+      "adulte",
+      "article 32",
+      "VAE",
+      "formation modulaire",
+      "certification"
+    ]
   }
 ]

@@ -1,7 +1,7 @@
 ---
 titre: "Financer sa formation : bourses, prêts et chèque annuel de formation"
 resume: "La formation est gratuite, mais le matériel, les trajets ou le coût de la vie peuvent peser. À Genève, le Service des bourses et prêts d'études (SBPE) aide les apprentis et les adultes en reconversion. Le chèque annuel de formation (CAF) finance jusqu'à 750 francs par an de cours utiles au métier."
-motsCles: ["bourse", "bourse d'études", "bourse d'apprentissage", "prêt", "prêt d'études", "SBPE", "financement", "financer ma formation", "argent", "aide financière", "payer", "combien ça coûte", "coût", "frais", "chèque annuel de formation", "CAF", "chèque formation", "chèque emploi formation", "reconversion", "deuxième formation", "cours de perfectionnement", "parents", "revenus"]
+motsCles: ["bourse", "bourse d'études", "bourse d'apprentissage", "prêt", "prêt d'études", "SBPE", "financement", "financer ma formation", "argent", "aide financière", "payer", "combien ça coûte", "coût", "frais", "chèque annuel de formation", "CAF", "chèque formation", "chèque emploi formation", "reconversion", "deuxième formation", "cours de perfectionnement", "parents", "revenus", "allocation pour enfants en formation", "allocations familiales", "OCAS"]
 formation: les-deux
 public: [decouvrir, reconversion]
 rubrique: se-former
@@ -28,6 +28,10 @@ Le **Service des bourses et prêts d'études (SBPE)** de l'OFPC peut aider les p
 - **Comment ?** [Déposer la demande en ligne](https://www.ge.ch/obtenir-bourse-pret-etudes-apprentissage/procedure-demande-bourse-pret), avec un compte e-démarches, ou par la poste. La bourse est versée en deux fois, en octobre et en mai.
 
 Le dépliant de l'État de Genève résume tout : [Comment financer sa formation après l'école obligatoire](https://www.ge.ch/document/10519/telecharger).
+
+## L'allocation pour enfants en formation
+
+Les parents d'un jeune de 16 à 25 ans en formation peuvent toucher l'**allocation pour enfants en formation**, une allocation familiale. Si l'apprentissage commence avant 16 ans, elle est versée plus tôt. Renseignements : [allocation pour enfants en formation (OCAS)](https://www.ocas.ch/af/allocation-pour-enfants-en-formation-16-25-ans).
 
 ## Le chèque annuel de formation (CAF)
 

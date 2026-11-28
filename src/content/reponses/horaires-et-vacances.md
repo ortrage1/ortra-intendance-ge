@@ -31,7 +31,7 @@ statut: verifie
 
 **Les pauses.** Au moins 15 minutes au-delà de 5 h 30 de travail, 30 minutes au-delà de 7 heures, une heure au-delà de 9 heures. Une pause compte comme temps de travail si l'on ne peut pas quitter son poste.
 
-**Les vacances** sont de 5 semaines par an : c'est le minimum légal jusqu'à 20 ans, et la règle des conventions de la branche. Au moins deux semaines se prennent d'affilée, pendant les vacances scolaires. Elles doivent être accordées ; l'entreprise peut toutefois refuser certaines périodes selon son activité. Elles ne peuvent pas être réduites pour une absence non fautive (maladie, accident, service militaire) de moins de deux mois complets.
+**Les vacances** sont de 5 semaines par an : c'est le minimum légal jusqu'à 20 ans, et la règle des conventions de la branche. Au moins deux semaines se prennent d'affilée, pendant les vacances scolaires. Elles doivent être accordées ; l'entreprise peut toutefois refuser certaines périodes selon son activité. Elles ne peuvent pas être réduites pour une absence non fautive (maladie, accident, service militaire) de moins de deux mois complets. Tant que dure le contrat, elles ne peuvent pas être remplacées par de l'argent.
 
 **Les jours fériés à Genève :** 1er janvier, Vendredi saint, lundi de Pâques, Ascension, lundi de Pentecôte, 1er août, Jeûne genevois, 25 et 31 décembre. Un jour férié travaillé ou tombant pendant les vacances est compensé.
 

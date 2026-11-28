@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import Rubrique from '../../components/Rubrique.astro';
+import RubriqueParcours from '../../components/RubriqueParcours.astro';
 
 const metiers = (await getCollection('metiers')).sort((a) => (a.data.sigle === 'CFC' ? -1 : 1));
 ---
@@ -30,7 +30,7 @@ const metiers = (await getCollection('metiers')).sort((a) => (a.data.sigle === '
       ))}
     </ul>
 
-    <Rubrique rubrique="metiers" titre="Choisir et évoluer" />
+    <RubriqueParcours profil="decouvrir" rubrique="metiers" titre="Toutes les questions" masquerThemes={['quiz']} masquerLiens={['/metiers/cfc/', '/metiers/afp/']} />
   </div>
 </Base>
 

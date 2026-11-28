@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Rubrique from '../../components/Rubrique.astro';
+import RubriqueParcours from '../../components/RubriqueParcours.astro';
 ---
 <Base title="Former" description="Entreprises formatrices en hôtellerie-intendance à Genève : autorisation de former, engagement, suivi des apprentis, contrat, difficultés.">
   <div class="wrap page">
@@ -15,8 +15,8 @@ import Rubrique from '../../components/Rubrique.astro';
         <a href="/former/repere-afp/"><span class="badge afp">AFP</span><strong>Employé·e en hôtellerie-intendance</strong><span>2 ans, 4 semestres</span></a>
       </div>
     </section>
-    <Rubrique rubrique="former" titre="Devenir entreprise formatrice" />
-    <Rubrique rubrique="formateurs" titre="Vous formez déjà" />
+    <RubriqueParcours profil="entreprise" rubrique="former" titre="Mon entreprise veut former" />
+    <RubriqueParcours profil="formateur" rubrique="formateurs" titre="Vous formez déjà un apprenti" />
     <p class="more">Plans, programmes et grilles : tout est dans la <a href="/documents/">bibliothèque de documents</a>.</p>
   </div>
 </Base>

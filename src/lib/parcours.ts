@@ -26,6 +26,7 @@ export const PROFILS: ProfilParcours[] = [
   ] },
   { id: 'apprenti', label: 'Je suis en apprentissage', detail: 'Apprenti·e CFC ou AFP', rubrique: '/en-apprentissage/', themes: [
     { id: 'droits', label: 'Mon contrat et mes droits' },
+    { id: 'formation', label: 'Mon dossier de formation', detail: 'WIGL, le rapport de chaque semestre, mes objectifs' },
     { id: 'horaires', label: 'Mes horaires et mes frais' },
     { id: 'cours', label: "Les cours et l'examen" },
     { id: 'aide', label: "J'ai besoin d'aide" },

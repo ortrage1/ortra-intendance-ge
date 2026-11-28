@@ -51,4 +51,6 @@ export const QUESTIONS: [string, string[]][] = [
   ['Qui est mon conseiller en formation ?', ['qui-contacter']],
   ['Comment résilier mon contrat par écrit ?', ['modifier-ou-resilier-contrat']],
   ['Allocation pour enfants en formation', ['financer-sa-formation']],
+  ["Comment m'inscrire pour l'article 32 ?", ['diplome-adulte']],
+  ['Quels documents pour la certification adulte ?', ['diplome-adulte']],
 ];

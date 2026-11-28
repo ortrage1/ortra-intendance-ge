@@ -18,7 +18,7 @@ statut: verifie
 
 ## 1. Trouver et choisir l'apprenti
 
-1. **Définir vos critères de sélection**, adaptés au métier et à votre établissement. Les [profils d'exigences scolaires](https://www.anforderungsprofile.ch/index.cfm?content=aprofil&spr=fr&anforderungsprofile_action=dsp_berufeabc) aident à savoir ce qu'il faut maîtriser en français et en mathématiques.
+1. **Définir vos critères de sélection**, adaptés au métier et à votre établissement. Les profils d'exigences scolaires, [CFC](https://www.anforderungsprofile.ch/index.cfm?content=aprofil&anforderungsprofile_action=dsp_profil&apber_beruf_idlist=78404&startsearch=1&spr=fr) et [AFP](https://www.anforderungsprofile.ch/index.cfm?content=aprofil&anforderungsprofile_action=dsp_profil&apber_beruf_idlist=78405&startsearch=1&spr=fr), aident à savoir ce qu'il faut maîtriser en français et en mathématiques.
 2. **Annoncer la place à l'OFPC dès le 1er novembre** de l'année précédente, par e-mail à surveillance-apprentissage-multipole@etat.ge.ch.
 3. **Sélectionner les candidatures** selon vos critères. En cas de doute sur le niveau scolaire, le **test d'aptitudes EVA** est fortement recommandé.
 4. **Organiser un stage d'essai d'au moins 3 jours** dans l'établissement, avec un [rapport de stage](https://www.ge.ch/document/rapport-stage-orientation). C'est le meilleur moyen de vérifier que le métier et l'équipe conviennent.

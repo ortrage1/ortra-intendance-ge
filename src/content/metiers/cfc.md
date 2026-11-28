@@ -32,6 +32,8 @@ Le sens de l'accueil, le goût du travail en équipe, la courtoisie et le tact, 
 
 Pour faire le point : [Le métier est-il fait pour toi ?](/metiers/quiz/)
 
+**Le niveau scolaire attendu.** Le [profil d'exigences scolaires du CFC](https://www.anforderungsprofile.ch/index.cfm?content=aprofil&anforderungsprofile_action=dsp_profil&apber_beruf_idlist=78404&startsearch=1&spr=fr) montre, matière par matière, le niveau demandé pendant la formation. Il permet de comparer avec ses propres résultats avant de postuler.
+
 ## Ce qu'on apprend
 
 La formation est organisée en cinq domaines de compétences :

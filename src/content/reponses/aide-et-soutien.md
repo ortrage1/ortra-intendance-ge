@@ -23,7 +23,7 @@ Service de la formation professionnelle : 022 388 46 56, formation.professionnel
 
 **Des cours d'appui entre apprentis.** Le [programme Campus de la Fondation ForPro](https://for-pro.ch/programme-campus) propose notamment des cours de soutien donnés par d'autres apprentis.
 
-**Des soucis d'argent ?** Bourses, prêts, fondations : l'espace « Financer sa formation » de la Cité des métiers conseille gratuitement et sans rendez-vous, au 022 388 44 00.
+**Des soucis d'argent ?** Bourses, prêts, fondations : l'espace « Financer sa formation » de la Cité des métiers conseille gratuitement et sans rendez-vous, au 022 388 44 00. Voir [Financer sa formation : bourses, prêts et chèque annuel de formation](/reponses/financer-sa-formation/).
 
 **Quand ça ne va pas du tout**, parlez-en à quelqu'un, tout de suite :
 

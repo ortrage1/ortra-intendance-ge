@@ -39,4 +39,7 @@ export const QUESTIONS: [string, string[]][] = [
   ['Quand commencent les cours ?', ['lieux-des-cours']],
   ['Qui contacter en cas de problème avec mon patron ?', ['aide-et-soutien', 'difficultes-et-maltraitance']],
   ['Comment devenir formateur ?', ['devenir-entreprise-formatrice']],
+  ['Comment financer ma formation ?', ['financer-sa-formation']],
+  ['Je peux avoir une bourse pour mon apprentissage ?', ['financer-sa-formation']],
+  ['Chèque annuel de formation', ['financer-sa-formation']],
 ];

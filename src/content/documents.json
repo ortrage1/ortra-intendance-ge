@@ -814,5 +814,43 @@
       "apprenti",
       "avis"
     ]
+  },
+  {
+    "id": "depliant-financer-formation",
+    "titre": "Comment financer sa formation après l'école obligatoire (bourses et prêts)",
+    "url": "https://www.ge.ch/document/10519/telecharger",
+    "editeur": "État de Genève, Service des bourses et prêts d'études",
+    "formation": "les-deux",
+    "type": "information",
+    "lieu": "general",
+    "verifieLe": "2026-11-28",
+    "mode": "lien",
+    "populaire": false,
+    "motsCles": [
+      "bourse",
+      "prêt",
+      "financement",
+      "SBPE",
+      "argent"
+    ]
+  },
+  {
+    "id": "cheque-annuel-formation",
+    "titre": "Chèque annuel de formation (CAF) : conditions et demande",
+    "url": "https://www.ge.ch/beneficier-cheque-annuel-formation",
+    "editeur": "État de Genève",
+    "formation": "les-deux",
+    "type": "information",
+    "lieu": "general",
+    "verifieLe": "2026-11-28",
+    "mode": "lien",
+    "populaire": false,
+    "motsCles": [
+      "CAF",
+      "chèque",
+      "financement",
+      "cours",
+      "perfectionnement"
+    ]
   }
 ]

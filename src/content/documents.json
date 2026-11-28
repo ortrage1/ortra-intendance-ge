@@ -761,5 +761,58 @@
       "rupture",
       "contrat"
     ]
+  },
+  {
+    "id": "qualicarte-formulaire",
+    "titre": "QualiCarte : formulaire interactif pour les entreprises formatrices",
+    "url": "https://www.formationprof.ch/fr/documents/qualicarte-formulaire-interactif-pour-les-entreprises-formatrices",
+    "editeur": "CSFP, formationprof.ch",
+    "formation": "les-deux",
+    "type": "formulaire",
+    "lieu": "entreprise",
+    "verifieLe": "2026-11-28",
+    "mode": "lien",
+    "populaire": false,
+    "motsCles": [
+      "QualiCarte",
+      "qualité",
+      "auto-évaluation",
+      "entreprise formatrice"
+    ]
+  },
+  {
+    "id": "qualicarte-manuel",
+    "titre": "QualiCarte : manuel avec explications sur les exigences",
+    "url": "https://www.formationprof.ch/fr/documents/qualicarte-manuel-avec-explications-sur-les-exigences-de-qualite",
+    "editeur": "CSFP, formationprof.ch",
+    "formation": "les-deux",
+    "type": "information",
+    "lieu": "entreprise",
+    "verifieLe": "2026-11-28",
+    "mode": "lien",
+    "populaire": false,
+    "motsCles": [
+      "QualiCarte",
+      "qualité",
+      "exigences"
+    ]
+  },
+  {
+    "id": "qualicarte-apprentis",
+    "titre": "QualiCarte : questionnaire pour les personnes en formation",
+    "url": "https://www.formationprof.ch/fr/documents/qualicarte-questionnaire-pour-les-personnes-en-formation-0",
+    "editeur": "CSFP, formationprof.ch",
+    "formation": "les-deux",
+    "type": "formulaire",
+    "lieu": "entreprise",
+    "verifieLe": "2026-11-28",
+    "mode": "lien",
+    "populaire": false,
+    "motsCles": [
+      "QualiCarte",
+      "qualité",
+      "apprenti",
+      "avis"
+    ]
   }
 ]

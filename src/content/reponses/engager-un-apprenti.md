@@ -6,7 +6,7 @@ formation: les-deux
 public: [former]
 rubrique: former
 ordre: 2
-parcours: ["entreprise/commencer"]
+parcours: ["entreprise/engager"]
 source:
   libelle: "État de Genève, Engager un apprenti et Dossier d'entrée en formation ; OFPC, pôle Services et hôtellerie-restauration, processus d'engagement ; formationprof.ch, Le contrat d'apprentissage de A à Z"
   url: "https://www.ge.ch/devenir-entreprise-formatrice-engager-apprenti/engager-apprenti-apprentie"
@@ -37,14 +37,14 @@ Tout est expliqué sur [Le contrat d'apprentissage de A à Z](https://www.format
 Envoyez les originaux par la poste au Service de la formation professionnelle de l'OFPC, de préférence avant la fin juin. Une copie électronique peut aussi être envoyée à surveillance-apprentissage-multipole@etat.ge.ch.
 
 - les **3 exemplaires du contrat**, remplis et signés ;
-- un **certificat médical** d'aptitude, établi par un médecin : Genève l'exige pour les métiers de l'hôtellerie et de l'intendance ;
+- un [**certificat médical**](/documents/certificat-medical-apprentissage.pdf) d'aptitude, établi par un médecin : Genève l'exige pour les métiers de l'hôtellerie et de l'intendance ;
 - une copie des **trois derniers bulletins scolaires**, et des éventuels titres ou certificats déjà obtenus ;
 - une copie de la **pièce d'identité** (recto-verso) ou du **permis de séjour** ;
 - pour une personne sans permis C ou B avec activité lucrative, une copie de la **demande d'autorisation de travail** envoyée à l'Office cantonal de la population et des migrations ([demander un permis de travail](https://www.ge.ch/demander-permis-travail)) : sans autorisation valable, le contrat ne peut pas être approuvé ;
-- pour une formation AFP, le **dossier de candidature AFP** ;
+- pour une formation AFP, le [**dossier de candidature AFP**](/documents/dossier-candidature-afp.pdf) ;
 - si vous les avez : le résultat du test EVA et le règlement intérieur de l'entreprise.
 
-Les formulaires sont dans la [bibliothèque de documents](/documents/).
+Le [processus de signature du contrat](/documents/schema-signature-contrat-apprentissage.pdf) résume ces étapes sur une page.
 
 ## 4. Après l'approbation
 

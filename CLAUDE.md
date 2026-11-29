@@ -38,6 +38,9 @@ Les demandes viennent d'une personne bénévole non technicienne. Elle valide ch
 
 - Sécurité (CSP) : `astro.config.mjs`, bloc `security.csp`. Un nouveau service externe (script, image, vidéo intégrée)
   doit y être ajouté, sinon le navigateur le bloque. Ne pas écrire de `<script>` en ligne hors des composants Astro.
+- Sécurité de l'outil d'édition : `netlify.toml`, bloc `/admin/*`. Toute nouvelle fonction du CMS dans `public/admin/config.yml`
+  (images externes, carte, IA, autre connexion) demande de refaire cette politique avec le générateur de Sveltia CMS
+  (https://sveltiacms.app/en/docs/security), puis un test de connexion sur l'aperçu.
 - Poids : HTML ≤ 160 Ko et scripts ≤ 25 Ko par page (`tests/site.test.ts`). Le CSS est intégré à chaque page.
 - Tableaux Markdown : la case en haut à gauche n'est jamais vide (sinon les lecteurs d'écran perdent l'en-tête).
 - Images : `alt`, `width` et `height` ; la grande image en haut d'une page peut être préchargée

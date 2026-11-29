@@ -1,10 +1,32 @@
 // @ts-check
+import fs from 'node:fs/promises';
 import { defineConfig } from 'astro/config';
 
-// L'adresse définitive sera renseignée au branchement du nom de domaine.
+// L'adresse définitive sera renseignée ici au branchement du nom de domaine.
+const SITE = 'https://ortra-intendance-ge.netlify.app';
+
+/** Après la construction : plan du site (sitemap.xml) et robots.txt, sans dépendance supplémentaire. */
+const planDuSite = {
+  name: 'plan-du-site',
+  hooks: {
+    /** @param {{ dir: URL, pages: { pathname: string }[] }} options */
+    'astro:build:done': async ({ dir, pages }) => {
+      const adresses = pages
+        .map((p) => `/${p.pathname}`)
+        .filter((p) => !p.startsWith('/404'))
+        .sort()
+        .map((p) => `  <url><loc>${new URL(p, SITE).href}</loc></url>`);
+      const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${adresses.join('\n')}\n</urlset>\n`;
+      await fs.writeFile(new URL('sitemap.xml', dir), xml);
+      await fs.writeFile(new URL('robots.txt', dir), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+    },
+  },
+};
+
 export default defineConfig({
-  site: 'https://ortra-intendance-ge.netlify.app',
+  site: SITE,
   trailingSlash: 'ignore',
+  integrations: [planDuSite],
   // CSS intégré à chaque page (quelques Ko) : le texte s'affiche sans attendre un fichier de plus.
   build: { format: 'directory', inlineStylesheets: 'always' },
   // Pas de bloc de code dans les fiches : la coloration syntaxique (Shiki, incompatible avec la CSP) est inutile.

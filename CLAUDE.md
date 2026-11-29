@@ -20,13 +20,34 @@ Les demandes viennent d'une personne bénévole non technicienne. Elle valide ch
 3. Modifier le moins de fichiers possible. Ne pas changer le design ni la structure sans demande explicite.
 4. Couleurs et tailles : uniquement via les variables de `src/styles/global.css`.
 5. Accessibilité : contraste WCAG 2.2 AA, textes alternatifs, navigation au clavier, respect de « réduire les animations ».
-6. Avant de proposer un changement : `npm run build` doit réussir.
+6. Avant de proposer un changement : `npm run build` puis `npm test` doivent réussir (GitHub les relance sur chaque PR).
 7. Ne jamais ajouter de script de suivi, de service tiers ou de collecte de données personnelles. Seule exception, décidée par OrTra :
    GoatCounter (sans cookie), qui ne reçoit que des événements prédéfinis, jamais un texte saisi par un visiteur.
 8. Expliquer chaque changement en une ou deux phrases simples, compréhensibles par une personne non technicienne.
 9. Tout ce que la personne lit est en français : titres et descriptions des propositions de modification (pull requests),
    messages d'enregistrement (commits), questions posées pendant le travail.
 10. Avant d'ajouter une phrase, relire la page : ne pas répéter une information déjà présente, la compléter ou la remplacer.
+
+## Commandes
+
+- `npm run build` : construit le site dans `dist/` (Astro, puis index de recherche Pagefind).
+- `npm test` : tests de la recherche et du site construit (pages, liens internes, accessibilité de base, poids).
+- `npm run preview` : aperçu local du site construit (port 4321). La CSP n'est pas active avec `npm run dev`.
+
+## Acquis techniques à préserver
+
+- Sécurité (CSP) : `astro.config.mjs`, bloc `security.csp`. Un nouveau service externe (script, image, vidéo intégrée)
+  doit y être ajouté, sinon le navigateur le bloque. Ne pas écrire de `<script>` en ligne hors des composants Astro.
+- Poids : HTML ≤ 160 Ko et scripts ≤ 25 Ko par page (`tests/site.test.ts`). Le CSS est intégré à chaque page.
+- Tableaux Markdown : la case en haut à gauche n'est jamais vide (sinon les lecteurs d'écran perdent l'en-tête).
+- Images : `alt`, `width` et `height` ; la grande image en haut d'une page peut être préchargée
+  (`<link slot="head" rel="preload" as="image" … fetchpriority="high" />`, voir `src/pages/metiers/index.astro`).
+
+## Mise en ligne définitive (sur décision d'OrTra)
+
+1. `astro.config.mjs` : remplacer `SITE` par l'adresse définitive ; `src/scripts/stats.ts` : ajouter ce domaine.
+2. Retirer « noindex » à deux endroits : `netlify.toml` (`X-Robots-Tag`) et `src/layouts/Base.astro` (`meta robots`).
+3. Vérifier `/sitemap.xml` et `/robots.txt`, puis déclarer le site dans Google Search Console et Bing Webmaster Tools.
 
 ## Quand un document officiel change
 

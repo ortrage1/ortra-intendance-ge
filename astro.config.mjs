@@ -18,7 +18,8 @@ const planDuSite = {
         .map((p) => `  <url><loc>${new URL(p, SITE).href}</loc></url>`);
       const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${adresses.join('\n')}\n</urlset>\n`;
       await fs.writeFile(new URL('sitemap.xml', dir), xml);
-      await fs.writeFile(new URL('robots.txt', dir), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+      // L'outil d'édition (/admin) n'a rien à faire dans les moteurs de recherche.
+      await fs.writeFile(new URL('robots.txt', dir), `User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: ${SITE}/sitemap.xml\n`);
     },
   },
 };

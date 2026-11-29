@@ -4,10 +4,12 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import config from '../astro.config.mjs';
 
 const DIST = new URL('../dist/', import.meta.url).pathname;
 const construit = existsSync(join(DIST, 'index.html'));
-const SITE = 'https://ortra-intendance-ge.netlify.app';
+// L'adresse vient de astro.config.mjs : la changer au lancement suffit.
+const SITE = String(config.site).replace(/\/$/, '');
 
 // Budgets (octets non compressés). Accueil ≈ 118 Ko : CSS et données de recherche intégrés.
 const BUDGET_HTML = 160_000;
@@ -78,10 +80,23 @@ test('les liens qui ouvrent un nouvel onglet sont protégés (noopener)', option
   }
 });
 
+/** Scripts chargés par une page : ceux qu'elle appelle et, de proche en proche, ceux qu'ils importent. */
+function scriptsCharges(html: string): Set<string> {
+  const vus = new Set<string>();
+  const ajouter = (chemin: string) => {
+    if (vus.has(chemin)) return;
+    vus.add(chemin);
+    const code = readFileSync(join(DIST, chemin), 'utf8');
+    for (const [, rel] of tous(code, /(?:from|import)\s*["']\.\/([^"']+\.js)["']/g)) ajouter(`/_astro/${rel}`);
+  };
+  for (const [, src] of tous(html, /<script[^>]*src="(\/_astro\/[^"]+)"/g)) ajouter(src);
+  return vus;
+}
+
 test('budget de poids par page (HTML et scripts)', options, () => {
   for (const { nom, html } of pages) {
     assert.ok(Buffer.byteLength(html) <= BUDGET_HTML, `${nom} : HTML ${Buffer.byteLength(html)} o > ${BUDGET_HTML}`);
-    const js = tous(html, /<script[^>]*src="(\/_astro\/[^"]+)"/g).reduce((s, m) => s + statSync(join(DIST, m[1])).size, 0);
+    const js = [...scriptsCharges(html)].reduce((s, chemin) => s + statSync(join(DIST, chemin)).size, 0);
     assert.ok(js <= BUDGET_JS_PAGE, `${nom} : scripts ${js} o > ${BUDGET_JS_PAGE}`);
   }
 });

@@ -106,3 +106,15 @@ test('plan du site et robots.txt', options, () => {
   assert.equal(tous(plan, /<url>/g).length, pages.length - 1, 'toutes les pages sauf la 404');
   assert.match(readFileSync(join(DIST, 'robots.txt'), 'utf8'), new RegExp(`Sitemap: ${SITE}/sitemap.xml`));
 });
+
+test('outil d’édition (/admin) : la politique de sécurité reste en place', () => {
+  const netlify = readFileSync(new URL('../netlify.toml', import.meta.url), 'utf8');
+  const bloc = netlify.split('[[headers]]').find((b) => /for = "\/admin\/\*"/.test(b)) ?? '';
+  const csp = bloc.match(/Content-Security-Policy = "([^"]+)"/)?.[1] ?? '';
+  const directive = (nom: string) => csp.split(';').map((d) => d.trim()).find((d) => d.startsWith(`${nom} `)) ?? '';
+  assert.ok(csp, 'netlify.toml : en-tête Content-Security-Policy absent pour /admin/*');
+  assert.match(directive('script-src'), /^script-src 'self' https:\/\/unpkg\.com$/, 'scripts : le site et unpkg seulement');
+  assert.match(directive('connect-src'), /https:\/\/api\.github\.com/, 'connexions : GitHub doit rester autorisé');
+  assert.doesNotMatch(directive('connect-src'), /(^|\s)(\*|https:|https:\/\/\*)(\s|$)/, 'connexions : pas de joker');
+  assert.match(directive('object-src'), /'none'/);
+});

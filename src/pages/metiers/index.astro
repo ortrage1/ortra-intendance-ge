@@ -4,12 +4,38 @@ import Base from '../../layouts/Base.astro';
 import RubriqueParcours from '../../components/RubriqueParcours.astro';
 
 const metiers = (await getCollection('metiers')).sort((a) => (a.data.sigle === 'CFC' ? -1 : 1));
+
+// Texte de la voix off du dessin animé, pour qui ne peut pas ou ne veut pas l'écouter.
+const TEXTE_VIDEO = [
+  "Un hôtel où l'on se sent bien. Un EMS où chaque résident est accueilli avec le sourire. Derrière, il y a un métier : gestionnaire en hôtellerie-intendance.",
+  "On l'exerce dans les hôtels, les hôpitaux, les EMS, les foyers ou les crèches. Partout où des personnes vivent, séjournent ou se soignent.",
+  "D'abord, l'accueil : recevoir les hôtes, les renseigner, gérer les arrivées et les départs, parfois dans une autre langue. Puis le service : préparer la salle, conseiller, servir à table ou en chambre.",
+  "L'entretien des chambres et des locaux, avec des méthodes respectueuses de l'environnement. Et le circuit du linge : laver, repasser, plier, ranger.",
+  "Au CFC, on apprend aussi à organiser : gérer les stocks, planifier le travail, encadrer une équipe et veiller à l'hygiène.",
+  "Il faut aimer le contact, travailler en équipe, être méthodique et soigné. Et accepter des horaires parfois irréguliers.",
+  "Deux formations y mènent : l'AFP en deux ans, plutôt pratique, et le CFC en trois ans. On apprend en entreprise, à l'école professionnelle un jour par semaine environ, et lors de cours interentreprises. À Genève, les cours ont lieu hors du canton : à Morges pour les apprentis en EMS, à Crans-Montana pour ceux qui travaillent dans un hôtel.",
+  "Après l'AFP, on peut continuer vers le CFC. Après le CFC : un brevet fédéral, une école supérieure, des postes à responsabilités.",
+  "Envie d'en savoir plus ? Fais le questionnaire et trouve toutes les réponses sur ce site.",
+];
 ---
 <Base title="Les métiers" description="Gestionnaire en hôtellerie-intendance CFC et employé·e en hôtellerie-intendance AFP : les deux métiers, leurs différences et les perspectives.">
   <div class="wrap page">
     <nav class="crumbs" aria-label="Fil d'Ariane"><ol><li><a href="/">Accueil</a></li><li aria-current="page">Les métiers</li></ol></nav>
     <h1>Les métiers de l'hôtellerie-intendance</h1>
     <p class="lede">Accueillir, servir, entretenir les locaux et le linge : ces métiers rendent la vie agréable dans les hôtels, les hôpitaux, les EMS, les foyers et les crèches. Deux formations y mènent.</p>
+
+    <section class="video" aria-labelledby="video-titre">
+      <h2 id="video-titre">Le métier en 2 minutes</h2>
+      <video controls preload="none" playsinline width="1920" height="1080" poster="/videos/ghi-affiche.webp">
+        <source src="/videos/ghi-dessin-anime.mp4" type="video/mp4" />
+        <track kind="captions" src="/videos/ghi-dessin-anime.fr.vtt" srclang="fr" label="Français" default />
+        <a href="/videos/ghi-dessin-anime.mp4">Télécharger la vidéo (MP4, 3 Mo)</a>
+      </video>
+      <details>
+        <summary>Lire le texte de la vidéo</summary>
+        {TEXTE_VIDEO.map((p) => <p>{p}</p>)}
+      </details>
+    </section>
 
     <a class="quiz-appel" href="/metiers/quiz/">
       <strong>Le métier est-il fait pour toi ?</strong>
@@ -43,6 +69,12 @@ const metiers = (await getCollection('metiers')).sort((a) => (a.data.sigle === '
   .metier:hover { border-color: var(--accent) }
   .metier .badge { align-self: flex-start }
   .metier strong { font-family: var(--f-display); font-size: 1.2rem; line-height: 1.2 }
+  .video { max-width: 52rem; margin-top: 28px }
+  .video h2 { font-family: var(--f-display); font-size: 1.3rem; margin: 0 0 12px }
+  .video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius) }
+  .video details { margin-top: 10px; color: var(--muted) }
+  .video summary { cursor: pointer; color: var(--accent); font-weight: 700 }
+  .video details p { max-width: var(--measure) }
   .quiz-appel { display: grid; gap: 4px; max-width: 52rem; margin-top: 24px; padding: 18px 20px; color: inherit; text-decoration: none; background: var(--soft); border: 1px solid transparent; border-radius: var(--radius); transition: border-color var(--dur-fast) var(--ease) }
   .quiz-appel:hover { border-color: var(--accent) }
   .quiz-appel strong { font-family: var(--f-display); font-size: 1.15rem }

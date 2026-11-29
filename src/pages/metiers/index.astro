@@ -24,6 +24,7 @@ const TEXTE_VIDEO = [
     <h1>Les métiers de l'hôtellerie-intendance</h1>
     <p class="lede">Accueillir, servir, entretenir les locaux et le linge : ces métiers rendent la vie agréable dans les hôtels, les hôpitaux, les EMS, les foyers et les crèches. Deux formations y mènent.</p>
 
+    <div class="metiers-grid">
     <section class="video" aria-labelledby="video-titre">
       <h2 id="video-titre">Le métier en 2 minutes</h2>
       <video controls preload="none" playsinline width="1920" height="1080" poster="/videos/ghi-affiche.webp">
@@ -37,6 +38,7 @@ const TEXTE_VIDEO = [
       </details>
     </section>
 
+    <div class="metiers-cote">
     <a class="quiz-appel" href="/metiers/quiz/">
       <strong>Ce métier vous correspond-il ?</strong>
       <span>Répondez à 12 questions pour le savoir.</span>
@@ -55,6 +57,8 @@ const TEXTE_VIDEO = [
         </li>
       ))}
     </ul>
+    </div>
+    </div>
 
     <RubriqueParcours profil="decouvrir" rubrique="metiers" titre="Toutes les questions" masquerThemes={['quiz']} masquerLiens={['/metiers/cfc/', '/metiers/afp/']} />
   </div>
@@ -81,4 +85,12 @@ const TEXTE_VIDEO = [
   .quiz-appel .go { color: var(--accent); font-weight: 700 }
   .metier .meta { color: var(--muted); font-size: .95rem }
   .metier .go { margin-top: auto; color: var(--accent); font-weight: 700 }
+  /* Ordinateur : la vidéo à gauche, le questionnaire et les deux métiers à droite. */
+  @media (min-width: 1024px) {
+    .metiers-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 28px; align-items: start; margin-top: 28px }
+    .metiers-grid .video { max-width: none; margin-top: 0 }
+    .metiers-cote { display: grid; gap: 16px; padding-top: calc(1.3rem * 1.2 + 12px) }
+    .metiers-cote .quiz-appel { margin-top: 0 }
+    .metiers-cote .duo { margin-top: 0; grid-template-columns: 1fr }
+  }
 </style>

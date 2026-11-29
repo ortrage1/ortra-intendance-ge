@@ -30,6 +30,7 @@ const nav = [
     <meta name="description" content={description} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#1F5A66" />
+    <slot name="head" />
     <script>
       // Comptage des visites (GoatCounter, sans cookie), seulement sur le site public.
       import { statsActives, GOATCOUNTER } from '../scripts/stats';

@@ -19,6 +19,8 @@ const TEXTE_VIDEO = [
 ];
 ---
 <Base title="Les métiers" description="Gestionnaire en hôtellerie-intendance CFC et employé·e en hôtellerie-intendance AFP : les deux métiers, leurs différences et les perspectives.">
+  <!-- L'image d'affiche de la vidéo est le plus grand élément visible : on la demande en priorité. -->
+  <link slot="head" rel="preload" as="image" href="/videos/ghi-affiche.webp" type="image/webp" fetchpriority="high" />
   <div class="wrap page">
     <nav class="crumbs" aria-label="Fil d'Ariane"><ol><li><a href="/">Accueil</a></li><li aria-current="page">Les métiers</li></ol></nav>
     <h1>Les métiers de l'hôtellerie-intendance</h1>

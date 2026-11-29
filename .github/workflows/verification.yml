@@ -1,0 +1,31 @@
+name: Vérification
+
+# À chaque proposition de modification : construire le site et lancer tous les tests
+# (recherche, pages, liens internes, accessibilité de base, poids). Lecture seule.
+on:
+  pull_request:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verification-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Installer
+        run: npm ci
+      - name: Construire le site
+        run: npm run build
+      - name: Lancer les tests
+        run: npm test

@@ -11,6 +11,20 @@ interface Props {
 const { title, description = "Toutes les informations sur les métiers de l'hôtellerie-intendance à Genève, expliquées simplement et reliées aux sources officielles." } = Astro.props;
 const fullTitle = title === 'Accueil' ? "OrTra intendance Genève · Métiers de l'hôtellerie-intendance" : `${title} · OrTra intendance Genève`;
 const path = Astro.url.pathname;
+// Adresse de référence de la page et aperçu lors d'un partage (messagerie, réseaux sociaux).
+const pageErreur = path.startsWith('/404');
+const canonique = new URL(path, Astro.site).href;
+const image = new URL('/marque/intendance-icone-app.png', Astro.site).href;
+// Identité de l'organisation pour les moteurs de recherche (page d'accueil seulement).
+const identite = title === 'Accueil' ? {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', '@id': `${Astro.site}#organisation`, name: 'OrTra intendance Genève', url: `${Astro.site}`, logo: image,
+      description: "Organisation du monde du travail pour les métiers de l'intendance à Genève." },
+    { '@type': 'WebSite', '@id': `${Astro.site}#site`, name: 'OrTra intendance Genève', url: `${Astro.site}`, inLanguage: 'fr-CH',
+      publisher: { '@id': `${Astro.site}#organisation` } },
+  ],
+} : null;
 const nav = [
   { href: '/metiers/', label: 'Les métiers', match: '/metiers' },
   { href: '/se-former/', label: 'Se former', match: '/se-former' },
@@ -29,7 +43,22 @@ const nav = [
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/marque/intendance-icone-app.png" />
     <meta name="theme-color" content="#1F5A66" />
+    {!pageErreur && <link rel="canonical" href={canonique} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="OrTra intendance Genève" />
+    <meta property="og:locale" content="fr_CH" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    {!pageErreur && <meta property="og:url" content={canonique} />}
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="1024" />
+    <meta property="og:image:alt" content="Logo intendance, OrTra Genève" />
+    <meta name="twitter:card" content="summary" />
+    {identite && <script is:inline type="application/ld+json" set:html={JSON.stringify(identite)} />}
+    <slot name="head" />
     <script>
       // Comptage des visites (GoatCounter, sans cookie), seulement sur le site public.
       import { statsActives, GOATCOUNTER } from '../scripts/stats';
@@ -46,8 +75,10 @@ const nav = [
     <a class="skip" href="#contenu">Aller au contenu</a>
     <header class="site-head">
       <div class="wrap head-row">
-        <a class="logo" href="/" aria-label="Accueil, OrTra intendance Genève">
+        <!-- Le nom lu reprend le texte visible du logo (WCAG 2.5.3, commande vocale), suivi de « accueil ». -->
+        <a class="logo" href="/">
           <Logo />
+          <span class="sr">, accueil</span>
         </a>
         <nav aria-label="Navigation principale">
           <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>

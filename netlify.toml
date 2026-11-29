@@ -14,3 +14,10 @@
     X-Frame-Options = "DENY"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# Scripts et polices dont le nom contient une empreinte : ils ne changent jamais
+# (une modification crée un nouveau nom), le navigateur peut les garder un an.
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

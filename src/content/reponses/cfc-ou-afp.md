@@ -14,7 +14,7 @@ verifieLe: 2026-11-16
 statut: verifie
 ---
 
-| | AFP | CFC |
+| Critère | AFP | CFC |
 |---|---|---|
 | Titre | Employé·e en hôtellerie-intendance AFP | Gestionnaire en hôtellerie-intendance CFC |
 | Durée | 2 ans | 3 ans |

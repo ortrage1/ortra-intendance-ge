@@ -1,9 +1,56 @@
 // @ts-check
+import fs from 'node:fs/promises';
 import { defineConfig } from 'astro/config';
 
-// L'adresse définitive sera renseignée au branchement du nom de domaine.
+// L'adresse définitive sera renseignée ici au branchement du nom de domaine.
+const SITE = 'https://ortra-intendance-ge.netlify.app';
+
+/** Après la construction : plan du site (sitemap.xml) et robots.txt, sans dépendance supplémentaire. */
+const planDuSite = {
+  name: 'plan-du-site',
+  hooks: {
+    /** @param {{ dir: URL, pages: { pathname: string }[] }} options */
+    'astro:build:done': async ({ dir, pages }) => {
+      const adresses = pages
+        .map((p) => `/${p.pathname}`)
+        .filter((p) => !p.startsWith('/404'))
+        .sort()
+        .map((p) => `  <url><loc>${new URL(p, SITE).href}</loc></url>`);
+      const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${adresses.join('\n')}\n</urlset>\n`;
+      await fs.writeFile(new URL('sitemap.xml', dir), xml);
+      await fs.writeFile(new URL('robots.txt', dir), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+    },
+  },
+};
+
 export default defineConfig({
-  site: 'https://ortra-intendance-ge.netlify.app',
+  site: SITE,
   trailingSlash: 'ignore',
-  build: { format: 'directory' },
+  integrations: [planDuSite],
+  // CSS intégré à chaque page (quelques Ko) : le texte s'affiche sans attendre un fichier de plus.
+  build: { format: 'directory', inlineStylesheets: 'always' },
+  // Pas de bloc de code dans les fiches : la coloration syntaxique (Shiki, incompatible avec la CSP) est inutile.
+  markdown: { syntaxHighlight: false },
+  // Politique de sécurité du contenu : la page n'exécute que les scripts du site (empreintes
+  // calculées par Astro), le compteur GoatCounter et la recherche Pagefind (WebAssembly).
+  // Un nouveau service externe doit être ajouté ici, sinon le navigateur le bloque.
+  security: {
+    csp: {
+      directives: [
+        "default-src 'self'",
+        "img-src 'self' data: https://ortra-intendance-ge.goatcounter.com",
+        // Les plus petits fichiers de police sont intégrés au CSS sous forme « data: ».
+        "font-src 'self' data:",
+        "connect-src 'self' https://ortra-intendance-ge.goatcounter.com",
+        // Outils que Netlify ajoute lui-même (commentaires sur les aperçus, badge) : cadre vers app.netlify.com.
+        'frame-src https://app.netlify.com',
+        "object-src 'none'",
+        "base-uri 'self'",
+        "form-action 'self'",
+      ],
+      scriptDirective: { resources: ["'self'", 'https://gc.zgo.at', "'wasm-unsafe-eval'"] },
+      // Les barres des pages « repères » utilisent l'attribut style (largeur calculée).
+      styleDirective: { resources: ["'self'", { resource: "'unsafe-inline'", kind: 'attribute' }] },
+    },
+  },
 });

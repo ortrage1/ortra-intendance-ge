@@ -16,7 +16,7 @@ statut: verifie
 
 **Trois lieux de formation**
 
-| | AFP (2 ans) | CFC (3 ans) |
+| Lieu | AFP (2 ans) | CFC (3 ans) |
 |---|---|---|
 | Entreprise formatrice | La majeure partie du temps | La majeure partie du temps |
 | École professionnelle | 360 périodes par an | 360 périodes par an |

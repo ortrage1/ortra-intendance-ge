@@ -46,8 +46,10 @@ const nav = [
     <a class="skip" href="#contenu">Aller au contenu</a>
     <header class="site-head">
       <div class="wrap head-row">
-        <a class="logo" href="/" aria-label="Accueil, OrTra intendance Genève">
+        <!-- Le nom lu reprend le texte visible du logo (WCAG 2.5.3, commande vocale), suivi de « accueil ». -->
+        <a class="logo" href="/">
           <Logo />
+          <span class="sr">, accueil</span>
         </a>
         <nav aria-label="Navigation principale">
           <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>

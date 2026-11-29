@@ -23,7 +23,7 @@ statut: verifie
 
 **Comment la note globale est calculée**
 
-| | Pratique | Culture | Expérience |
+| Voie | Pratique | Culture | Expérience |
 |---|---|---|---|
 | Apprentis | 60 % | 20 % | 20 % |
 | Article 32 | 80 % | 20 % | – |

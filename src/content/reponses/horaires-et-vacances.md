@@ -17,7 +17,7 @@ statut: verifie
 
 **Les trois seuils à retenir**
 
-| | |
+| Seuil | Ce qu'il faut savoir |
 |---|---|
 | **42 heures** | Durée habituelle du contrat. Une journée compte 8 h 24, une demi-journée 4 h 12. |
 | **50 heures** | Maximum légal par semaine dans l'hôtellerie et les EMS. Entre la durée du contrat et 50 heures, ce sont des heures supplémentaires. Avant 18 ans, d'autres limites s'ajoutent : voir plus bas. |

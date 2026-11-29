@@ -30,7 +30,7 @@ Dans les hôtels, les hôpitaux et cliniques, les EMS, les foyers, les cantines 
 
 Le sens de l'accueil, le goût du travail en équipe, la courtoisie et le tact, l'esprit méthodique, une présentation soignée, une bonne résistance physique, le sens de l'hygiène, et la capacité à s'adapter à des horaires irréguliers. Ce métier convient à qui aime les contacts, travailler de ses mains, organiser et conseiller.
 
-Pour faire le point : [Le métier est-il fait pour toi ?](/metiers/quiz/)
+Pour faire le point : [faire le questionnaire (12 questions)](/metiers/quiz/)
 
 **Le niveau scolaire attendu.** Le [profil d'exigences scolaires du AFP](https://www.anforderungsprofile.ch/index.cfm?content=aprofil&anforderungsprofile_action=dsp_profil&apber_beruf_idlist=78405&startsearch=1&spr=fr) montre, matière par matière, le niveau demandé pendant la formation. Il permet de comparer avec ses propres résultats avant de postuler.
 

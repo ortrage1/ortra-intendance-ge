@@ -92,5 +92,5 @@ const badge = (f: string) => (f === 'les-deux' ? 'CFC·AFP' : f.toUpperCase());
   .note { background: var(--soft); border-radius: var(--radius); padding: 20px 22px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 16px }
   .note svg { color: var(--accent); grid-row: span 2 }
   .note h2 { font-size: 1.15rem; margin: 0 }
-  .note p { margin: 0; max-width: 62ch }
+  .note p { margin: 0; max-width: var(--measure) }
 </style>

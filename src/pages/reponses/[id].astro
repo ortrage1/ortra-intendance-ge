@@ -18,7 +18,15 @@ const RUBRIQUES = {
   evaluer: { href: '/evaluer/', label: 'Évaluer' },
 };
 const rubrique = reponse.data.rubrique ? RUBRIQUES[reponse.data.rubrique] : undefined;
-const autres = (await getCollection('reponses')).filter((r) => r.id !== reponse.id).sort((a, b) => a.data.ordre - b.data.ordre).slice(0, 4);
+// « Autres questions » : d'abord les fiches des mêmes sujets du parcours, puis de la même rubrique.
+const NB_AUTRES = 4;
+const sujets = new Set(reponse.data.parcours);
+const proximite = (r: typeof reponse) =>
+  r.data.parcours.filter((k) => sujets.has(k)).length * 10 + (r.data.rubrique && r.data.rubrique === reponse.data.rubrique ? 1 : 0);
+const autres = (await getCollection('reponses'))
+  .filter((r) => r.id !== reponse.id && r.id !== 'qui-contacter')
+  .sort((a, b) => proximite(b) - proximite(a) || a.data.ordre - b.data.ordre)
+  .slice(0, NB_AUTRES);
 ---
 <Base title={reponse.data.titre} description={reponse.data.resume}>
   <article class="wrap narrow page" data-pagefind-body data-pagefind-filter={`formation:${reponse.data.formation}`}>
@@ -35,6 +43,14 @@ const autres = (await getCollection('reponses')).filter((r) => r.id !== reponse.
       {autres.map((r) => <li><a href={`/reponses/${r.id}/`}><span class="txt">{r.data.titre}</span><span class="arrow" aria-hidden="true">→</span></a></li>)}
     </ul>
   </aside>
+  <aside class="wrap narrow contact" aria-labelledby="contact-titre">
+    <h2 id="contact-titre">Besoin d'en parler à quelqu'un ?</h2>
+    <ul>
+      <li><strong>Orientation, reconversion, formation des adultes</strong> : la Cité des métiers du Grand Genève, rue Prévost-Martin 6, 1205 Genève.</li>
+      <li><strong>Apprentissage en cours, contrat, entreprise formatrice</strong> : le service de la formation professionnelle de l'OFPC, <a href="tel:+41223884656">022 388 46 56</a>.</li>
+    </ul>
+    <p><a href="/reponses/qui-contacter/">Toutes les personnes à contacter →</a></p>
+  </aside>
 </Base>
 
 <style>
@@ -42,4 +58,9 @@ const autres = (await getCollection('reponses')).filter((r) => r.id !== reponse.
   .a-confirmer { margin: 0 0 12px; padding: 10px 14px; color: var(--ink); background: var(--warn-bg); border-radius: 10px; max-width: var(--measure) }
   .lede { font-size: 1.12rem; background: var(--soft); border-radius: 12px; padding: 14px 16px; max-width: var(--measure) }
   .others { padding-block: 40px 0 }
+  .contact { margin-top: 32px; padding: 20px 22px; background: var(--soft); border-radius: var(--radius) }
+  .contact h2 { margin: 0 0 8px; font-size: 1.15rem }
+  .contact ul { margin: 0; padding-left: 1.2em; max-width: var(--measure) }
+  .contact li + li { margin-top: 6px }
+  .contact p { margin: 12px 0 0; font-weight: 700 }
 </style>

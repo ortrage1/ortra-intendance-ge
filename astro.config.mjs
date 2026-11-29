@@ -42,6 +42,8 @@ export default defineConfig({
         // Les plus petits fichiers de police sont intégrés au CSS sous forme « data: ».
         "font-src 'self' data:",
         "connect-src 'self' https://ortra-intendance-ge.goatcounter.com",
+        // Outils que Netlify ajoute lui-même (commentaires sur les aperçus, badge) : cadre vers app.netlify.com.
+        'frame-src https://app.netlify.com',
         "object-src 'none'",
         "base-uri 'self'",
         "form-action 'self'",

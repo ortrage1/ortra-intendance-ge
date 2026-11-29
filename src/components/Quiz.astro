@@ -109,7 +109,9 @@ const donnees = { questions: QUESTIONS, departements: DEPARTEMENTS, max: MAX, se
 
       zone.append(tete, fs, pied);
       annonce.textContent = `Question ${n + 1} sur ${d.questions.length}.`;
-      lg.focus();
+      // Focus sans défilement, puis on montre la question avec sa barre de progression.
+      lg.focus({ preventScroll: true });
+      tete.scrollIntoView({ block: 'nearest' });
     }
 
     function resultat() {
@@ -213,7 +215,7 @@ const donnees = { questions: QUESTIONS, departements: DEPARTEMENTS, max: MAX, se
   .quiz .quiz-go:hover { transform: translateY(-1px) }
   .quiz .quiz-go:focus-visible, .quiz .quiz-choix:focus-visible, .quiz .quiz-lien:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px }
 
-  .quiz .quiz-tete { display: grid; gap: 8px; margin-bottom: 16px }
+  .quiz .quiz-tete { display: grid; gap: 8px; margin-bottom: 16px; scroll-margin-top: 16px }
   .quiz .quiz-compteur { margin: 0; font-size: .9rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted) }
   .quiz .quiz-barre { height: 6px; overflow: hidden; background: var(--soft); border-radius: 99px }
   .quiz .quiz-barre span { display: block; height: 100%; background: var(--accent); transform-origin: left; transition: transform var(--dur) var(--ease) }

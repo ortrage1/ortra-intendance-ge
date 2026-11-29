@@ -106,5 +106,6 @@ const nav = [
   .site-foot strong { color: var(--ink); display: block; margin-bottom: 6px }
   .site-foot p { margin: 0 }
   .site-foot p + p { margin-top: 6px }
-  .trial { padding-block: 0 24px; font-size: .82rem }
+  /* « .site-foot p { margin: 0 } » annulait le centrage de .wrap : on le rétablit. */
+  .site-foot .trial { margin-inline: auto; padding-block: 0 24px; font-size: .82rem }
 </style>

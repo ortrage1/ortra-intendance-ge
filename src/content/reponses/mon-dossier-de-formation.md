@@ -47,10 +47,10 @@ Votre apprentissage doit couvrir **l'ensemble du plan de formation de votre mét
 
 | Domaine | Où, par exemple | CFC | AFP |
 |---|---|---|---|
-| A Accueil | Réception, accueil | 30 sem. | 12 sem. |
-| B Service | Restaurant, cafétéria | 30 sem. | 26 sem. |
-| C Nettoyage | Étages, housekeeping | 50 sem. | 30 sem. |
-| D Linge | Lingerie, buanderie | 26 sem. | 24 sem. |
+| A Accueil | Réception, accueil | 30 sem. | 12 sem. |
+| B Service | Restaurant, cafétéria | 30 sem. | 26 sem. |
+| C Nettoyage | Étages, housekeeping | 50 sem. | 30 sem. |
+| D Linge | Lingerie, buanderie | 26 sem. | 24 sem. |
 
 Ces durées sont indicatives, sur toute la formation. L'organisation du travail (domaine E) se travaille partout. Si un département manque dans votre établissement, un stage dans une autre entreprise est prévu.
 

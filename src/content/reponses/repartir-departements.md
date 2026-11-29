@@ -21,10 +21,10 @@ statut: verifie
 
 | Domaine | Où, par exemple | CFC | AFP |
 |---|---|---|---|
-| A Accueil | Réception, accueil | 30 sem. | 12 sem. |
-| B Service | Restaurant, cafétéria | 30 sem. | 26 sem. |
-| C Nettoyage | Étages, housekeeping | 50 sem. | 30 sem. |
-| D Linge | Lingerie, buanderie | 26 sem. | 24 sem. |
+| A Accueil | Réception, accueil | 30 sem. | 12 sem. |
+| B Service | Restaurant, cafétéria | 30 sem. | 26 sem. |
+| C Nettoyage | Étages, housekeeping | 50 sem. | 30 sem. |
+| D Linge | Lingerie, buanderie | 26 sem. | 24 sem. |
 
 L'organisation du travail (domaine E : stocks, caisse, qualité, sécurité) se travaille dans tous les services. Un domaine peut mobiliser plusieurs départements.
 

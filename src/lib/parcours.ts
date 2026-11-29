@@ -5,7 +5,8 @@
 export interface LienFixe { href: string; label: string; resume: string }
 // « detail » remplace le nombre de questions sous le thème ; « href » fait du thème un lien direct, sans liste de questions.
 export interface ThemeParcours { id: string; label: string; detail?: string; href?: string; liens?: LienFixe[] }
-export interface ProfilParcours { id: string; label: string; detail: string; rubrique: string; themes: ThemeParcours[] }
+// « secondaire » : le profil n'a pas de carte sur l'accueil, seulement un lien sous les cartes.
+export interface ProfilParcours { id: string; label: string; detail: string; rubrique: string; secondaire?: boolean; themes: ThemeParcours[] }
 
 export const PROFILS: ProfilParcours[] = [
   { id: 'decouvrir', label: 'Je découvre le métier', detail: 'Jeune, parent, enseignant', rubrique: '/metiers/', themes: [
@@ -37,13 +38,13 @@ export const PROFILS: ProfilParcours[] = [
     { id: 'preparer', label: 'Préparer la formation', detail: 'Programme, départements, dossier numérique' },
     { id: 'accompagner', label: 'Me faire accompagner', detail: 'Mentorat de l’OFPC, rendez-vous des formateurs' },
   ] },
-  { id: 'formateur', label: 'Je forme déjà un apprenti', detail: 'Formatrice, formateur en entreprise', rubrique: '/former/', themes: [
+  { id: 'formateur', label: 'Je forme déjà un apprenti', detail: 'Formatrice, formateur en entreprise', rubrique: '/former/', secondaire: true, themes: [
     { id: 'suivi', label: 'Le suivi au quotidien' },
     { id: 'contrat', label: 'Contrat, horaires et frais' },
     { id: 'difficulte', label: 'Un apprenti en difficulté' },
     { id: 'examen', label: "L'examen final" },
   ] },
-  { id: 'evaluer', label: 'Je suis expert·e ou commissaire', detail: 'Ou je souhaite le devenir', rubrique: '/evaluer/', themes: [
+  { id: 'evaluer', label: 'Je suis expert·e ou commissaire', detail: 'Ou je souhaite le devenir', rubrique: '/evaluer/', secondaire: true, themes: [
     { id: 'devenir', label: 'Devenir expert·e ou commissaire' },
     { id: 'mission', label: 'Ma mission' },
   ] },

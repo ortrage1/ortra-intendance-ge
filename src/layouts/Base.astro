@@ -65,7 +65,7 @@ const nav = [
     <footer class="site-foot">
       <div class="wrap foot-grid">
         <div><strong>OrTra intendance Genève</strong><p>Organisation du monde du travail pour les métiers de l'intendance à Genève.</p></div>
-        <div><strong>Orientation et démarches</strong><p>Cité des métiers du Grand Genève<br />Rue Prévost-Martin 6, 1205 Genève</p></div>
+        <div><strong>Orientation et démarches</strong><p>Cité des métiers du Grand Genève<br />Rue Prévost-Martin 6, 1205 Genève</p><p><a href="/reponses/qui-contacter/">Qui contacter ?</a></p></div>
         <div><strong>Fiabilité</strong><p>Chaque information indique sa source officielle et sa date de vérification.</p></div>
       </div>
       <p class="wrap trial">Version de travail accessible par lien. Contenu en cours de validation.</p>
@@ -105,5 +105,6 @@ const nav = [
   @media (max-width: 760px) { .foot-grid { grid-template-columns: 1fr } }
   .site-foot strong { color: var(--ink); display: block; margin-bottom: 6px }
   .site-foot p { margin: 0 }
+  .site-foot p + p { margin-top: 6px }
   .trial { padding-block: 0 24px; font-size: .82rem }
 </style>

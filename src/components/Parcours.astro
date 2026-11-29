@@ -14,7 +14,7 @@ const donnees = await Promise.all(PROFILS.map(async (p) => ({ ...p, themes: awai
 
   <!-- Sans JavaScript : chaque profil mène à sa rubrique. -->
   <ol class="choix" data-etape="profil">
-    {donnees.map((p, i) => (
+    {donnees.filter((p) => !p.secondaire).map((p, i) => (
       <li style={`--i:${i}`}>
         <a class="choix-btn" href={p.rubrique} data-profil={p.id}>
           <span class="choix-label">{p.label}</span>
@@ -24,6 +24,13 @@ const donnees = await Promise.all(PROFILS.map(async (p) => ({ ...p, themes: awai
       </li>
     ))}
   </ol>
+  <!-- Profils plus rares : un simple lien, pour garder quatre cartes. -->
+  <p class="autres-profils" data-etape="profil-plus">
+    Aussi :
+    {donnees.filter((p) => p.secondaire).map((p, i) => (
+      <>{i > 0 && <span class="sep" aria-hidden="true"> · </span>}<a href={p.rubrique} data-profil={p.id}>{p.label}</a></>
+    ))}
+  </p>
   <div data-suite></div>
   <p class="sr-only" aria-live="polite" data-annonce></p>
 </section>
@@ -49,11 +56,12 @@ const donnees = await Promise.all(PROFILS.map(async (p) => ({ ...p, themes: awai
 
   function init(root: HTMLElement, profils: Profil[]) {
     const listeProfils = root.querySelector<HTMLElement>('[data-etape="profil"]')!;
+    const autresProfils = root.querySelector<HTMLElement>('[data-etape="profil-plus"]');
     const suite = root.querySelector<HTMLElement>('[data-suite]')!;
     const chemin = root.querySelector<HTMLElement>('[data-chemin]')!;
     const annonce = root.querySelector<HTMLElement>('[data-annonce]')!;
 
-    listeProfils.querySelectorAll<HTMLAnchorElement>('[data-profil]').forEach((a) => {
+    root.querySelectorAll<HTMLAnchorElement>('[data-etape^="profil"] [data-profil]').forEach((a) => {
       a.setAttribute('role', 'button');
       a.addEventListener('click', (ev) => { ev.preventDefault(); aller(a.dataset.profil!, null, true); });
       // Un bouton s'active aussi avec la barre d'espace.
@@ -82,6 +90,7 @@ const donnees = await Promise.all(PROFILS.map(async (p) => ({ ...p, themes: awai
       const p = profils.find((x) => x.id === idProfil) ?? null;
       const t = p?.themes.find((x) => x.id === idTheme) ?? null;
       listeProfils.hidden = !!p;
+      if (autresProfils) autresProfils.hidden = !!p;
       suite.replaceChildren();
       chemin.replaceChildren();
       chemin.hidden = !p;
@@ -172,6 +181,8 @@ const donnees = await Promise.all(PROFILS.map(async (p) => ({ ...p, themes: awai
   .parcours .choix-fleche { grid-column: 2; grid-row: 1 / span 2; color: var(--accent); transition: transform var(--dur-fast) var(--ease) }
   .parcours .choix-btn:hover .choix-fleche { transform: translateX(3px) }
 
+  .parcours .autres-profils { margin: 14px 0 0; font-size: .95rem; color: var(--muted) }
+  .parcours .autres-profils a { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 4px; font-weight: 600 }
   .parcours .etape { margin-top: 12px }
   .parcours .etape-titre { margin: 8px 0 0; font-size: 1rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted) }
   .parcours .etape-titre:focus { outline: none }

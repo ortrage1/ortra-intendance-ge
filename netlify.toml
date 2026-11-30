@@ -1,5 +1,7 @@
 [build]
-  command = "npm run build"
+  # Les tests passent avant chaque mise en ligne : l'outil d'édition et les robots hebdomadaires
+  # écrivent directement sur main, sans pull request. Si un test échoue, la version en ligne reste.
+  command = "npm run build && npm test"
   publish = "dist"
 
 [build.environment]

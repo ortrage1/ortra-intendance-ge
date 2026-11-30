@@ -129,3 +129,54 @@ test('outil d’édition (/admin) : Sveltia CMS est servi par le site, en versio
   assert.ok(script.includes(`@sveltia/cms@${version}/`), 'dist/admin/sveltia-cms.js : pas la version de package.json');
   assert.ok(existsSync(join(DIST, 'admin/chunks/gitlab.js')), 'dist/admin/chunks/ : morceaux du CMS absents');
 });
+
+// --- Contre-audit du 30.11.2026 ---
+
+/** Directive d'une CSP (« script-src … »), lue dans la balise meta d'une page construite. */
+function directiveCsp(html: string, nom: string): string {
+  const csp = html.match(/<meta http-equiv="content-security-policy" content="([^"]+)"/)?.[1] ?? '';
+  return csp.split(';').map((d) => d.trim()).find((d) => d.startsWith(`${nom} `)) ?? '';
+}
+
+test('CSP : scripts et polices viennent uniquement du site', options, () => {
+  for (const { nom, html } of pages) {
+    // Hors 'self', 'wasm-unsafe-eval' (Pagefind) et les empreintes sha256 : aucun autre site.
+    const sources = directiveCsp(html, 'script-src').split(/\s+/).slice(1);
+    const externes = sources.filter((s) => !/^'(self|wasm-unsafe-eval|sha256-[^']+)'$/.test(s));
+    assert.deepEqual(externes, [], `${nom} : script-src autorise un autre site`);
+    assert.equal(directiveCsp(html, 'font-src'), "font-src 'self'", `${nom} : font-src`);
+    assert.doesNotMatch(html, /data:font\//, `${nom} : police intégrée en data: (inutile en français)`);
+  }
+});
+
+test('recherche : seul un court message est annoncé aux lecteurs d’écran', options, () => {
+  const accueil = pages.find((p) => p.nom === '/index.html')?.html ?? '';
+  const bloc = accueil.match(/<div class="search-block"[\s\S]*?<\/div>\s*<\/div>\s*<\/div>/)?.[0] ?? accueil;
+  assert.match(bloc, /role="status"/, 'zone de statut (nombre de résultats) absente');
+  assert.doesNotMatch(bloc, /class="results"[^>]*aria-live/, 'la liste complète des résultats ne doit pas être une zone annoncée');
+});
+
+test('aucun raccourci clavier d’une seule touche (WCAG 2.1.4)', () => {
+  const dossier = new URL('../src/', import.meta.url).pathname;
+  const fichiers = (d: string): string[] => readdirSync(d, { withFileTypes: true })
+    .flatMap((e) => (e.isDirectory() ? fichiers(join(d, e.name)) : /\.(astro|ts)$/.test(e.name) ? [join(d, e.name)] : []));
+  // Une touche imprimable seule (« / », « s »…) déclenchée hors d'un champ gêne la commande vocale.
+  // La barre d'espace sur un élément qui a le focus (bouton) reste permise.
+  const fautifs = fichiers(dossier).flatMap((f) => tous(readFileSync(f, 'utf8'), /\.key\s*===\s*'([^' ])'/g)
+    .map((m) => `${relative(dossier, f)} : touche « ${m[1]} »`));
+  assert.deepEqual(fautifs, []);
+});
+
+test('les encadrés (aside) ont un nom pour les lecteurs d’écran', options, () => {
+  for (const { nom, html } of pages) {
+    for (const [aside] of tous(html, /<aside\b[^>]*>/g)) assert.match(aside, /aria-label(ledby)?="[^"]+"/, `${nom} : ${aside}`);
+  }
+});
+
+test('chaque mise en ligne Netlify passe par les tests', () => {
+  const netlify = readFileSync(new URL('../netlify.toml', import.meta.url), 'utf8');
+  // L'outil d'édition et les robots hebdomadaires écrivent directement sur main, sans pull request.
+  assert.match(netlify, /command = "npm run build && npm test"/, 'netlify.toml : la construction doit lancer les tests');
+  const verification = readFileSync(new URL('../.github/workflows/verification.yml', import.meta.url), 'utf8');
+  assert.match(verification, /push:\s*\n\s*branches: \[main\]/, 'verification.yml : vérifier aussi chaque enregistrement sur main');
+});

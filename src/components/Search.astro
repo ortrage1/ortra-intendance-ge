@@ -29,14 +29,15 @@ const suggestions = ['AFP ou CFC', 'Diplôme adulte', 'Où ont lieu les cours', 
     <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     <label class="sr" for="q">Rechercher sur le site</label>
     <input id="q" name="q" type="search" autocomplete="off" placeholder="Ex. : examen, cours, adulte" />
-    <span class="kbd" aria-hidden="true">/</span>
     <button class="btn" type="submit">Rechercher</button>
   </form>
   <div class="chips">
     <span>Souvent recherché :</span>
     {suggestions.map((s) => <button class="chip" type="button" data-q={s}>{s}</button>)}
   </div>
-  <div class="results" aria-live="polite"></div>
+  <!-- Les lecteurs d'écran n'entendent que le nombre de résultats, pas toute la liste à chaque lettre tapée. -->
+  <p class="sr" role="status" data-statut></p>
+  <div class="results"></div>
 </div>
 
 <script is:inline type="application/json" id="search-data" set:html={JSON.stringify({ reponses, documents })}></script>
@@ -66,6 +67,7 @@ const suggestions = ['AFP ou CFC', 'Diplôme adulte', 'Où ont lieu les cours', 
   function init(rootEl: HTMLElement, data: { reponses: Reponse[]; documents: Doc[] }) {
     const input = rootEl.querySelector<HTMLInputElement>('#q')!;
     const out = rootEl.querySelector<HTMLElement>('.results')!;
+    const statut = rootEl.querySelector<HTMLElement>('[data-statut]')!;
     let filtre: 'tout' | 'cfc' | 'afp' = 'tout';
     let pagefind: Pagefind | null | undefined;
     let seq = 0;
@@ -85,7 +87,7 @@ const suggestions = ['AFP ou CFC', 'Diplôme adulte', 'Où ont lieu les cours', 
     async function render() {
       const brut = input.value.trim();
       const mine = ++seq;
-      if (!brut) { out.innerHTML = ''; return; }
+      if (!brut) { out.innerHTML = ''; statut.textContent = ''; return; }
       const ts = terms(brut);
       // Une réponse directe n'est proposée que si la plupart des mots utiles tapés figurent dans la fiche.
       const reps = classerReponses(data.reponses, brut);
@@ -114,6 +116,9 @@ const suggestions = ['AFP ou CFC', 'Diplôme adulte', 'Où ont lieu les cours', 
       if (docs.length) h += `<p class="group-title">Documents officiels</p>` + docs.map(([, d]) => `<a class="hit" href="${d.url}" target="_blank" rel="noopener">${badge(d.formation)}<strong>${esc(d.titre)}</strong><span class="meta">${esc(d.editeur)}${d.date ? ` · ${esc(d.date)}` : ''} · s'ouvre dans un nouvel onglet</span></a>`).join('');
       if (!total) h += `<div class="empty">Aucun résultat pour « ${esc(brut)} ». Essayez un mot plus simple, par exemple « examen », « adulte » ou « cours ».</div>`;
       out.innerHTML = h;
+      statut.textContent = total
+        ? `${total} résultat${total > 1 ? 's' : ''}${reps.length ? ', dont une réponse directe' : ''}.`
+        : 'Aucun résultat.';
       noterRecherche(brut, total, reps.length ? reps[0].url : '');
     }
 
@@ -149,10 +154,6 @@ const suggestions = ['AFP ou CFC', 'Diplôme adulte', 'Où ont lieu les cours', 
       input.value = b.dataset.q ?? ''; filtre = 'tout'; render(); input.focus({ preventScroll: true });
       rootEl.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
     }));
-    document.addEventListener('keydown', (e) => {
-      const t = document.activeElement?.tagName ?? '';
-      if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(t)) { e.preventDefault(); input.focus(); }
-    });
     const initial = new URLSearchParams(location.search).get('q');
     if (initial) { input.value = initial; render(); }
   }
@@ -164,8 +165,6 @@ const suggestions = ['AFP ou CFC', 'Diplôme adulte', 'Où ont lieu les cours', 
   .search svg { flex: none; color: var(--muted) }
   .search input { flex: 1; min-width: 0; font: inherit; font-size: 1.15rem; color: var(--ink); background: transparent; border: 0; padding: 14px 4px; outline: none }
   .search input::placeholder { color: var(--muted) }
-  .kbd { flex: none; font-size: .75rem; color: var(--muted); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px }
-  @media (hover: none), (max-width: 600px) { .kbd { display: none } }
   .btn { font: inherit; font-weight: 650; background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 14px; padding: 14px 24px; cursor: pointer; transition: transform var(--dur-fast) var(--ease), filter var(--dur-fast) var(--ease) }
   .btn:hover { filter: brightness(1.08) }
   .btn:active { transform: scale(.97) }

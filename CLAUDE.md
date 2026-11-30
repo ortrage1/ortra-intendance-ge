@@ -52,6 +52,8 @@ Les demandes viennent d'une personne bénévole non technicienne. Elle valide ch
   le nombre de résultats est annoncé aux lecteurs d'écran (`role="status"`), jamais la liste entière.
 - Toucher : tout élément cliquable réagit dès l'appui (`:active`, léger `scale` de .97 à .985) ; le survol (`:hover`) est
   toujours dans `@media (hover: hover)`, sinon il reste affiché sur téléphone après un appui (test dans `tests/site.test.ts`).
+- Contraste élevé : `global.css` redéfinit `--line` et `--muted` quand le visiteur demande plus de contraste
+  (`prefers-contrast: more`, clair et sombre). Une nouvelle couleur de bord ou de texte gris doit y avoir sa version renforcée.
 - Poids : HTML ≤ 160 Ko et scripts ≤ 25 Ko par page (`tests/site.test.ts`). Le CSS est intégré à chaque page.
 - Tableaux Markdown : la case en haut à gauche n'est jamais vide (sinon les lecteurs d'écran perdent l'en-tête).
 - Images : `alt`, `width` et `height` ; la grande image en haut d'une page peut être préchargée

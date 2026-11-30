@@ -68,9 +68,11 @@ const donnees = { questions: QUESTIONS, departements: DEPARTEMENTS, max: MAX, se
       question(0);
     }
 
-    function question(n: number) {
+    // « avant » : la question arrive par la droite ; « arriere » (question précédente) : par la gauche.
+    function question(n: number, sens: 'avant' | 'arriere' = 'avant') {
       const q = d.questions[n];
       zone.replaceChildren();
+      zone.dataset.sens = sens;
 
       const tete = el('div', 'quiz-tete');
       const compteur = el('p', 'quiz-compteur', `Question ${n + 1} sur ${d.questions.length}`);
@@ -103,7 +105,7 @@ const donnees = { questions: QUESTIONS, departements: DEPARTEMENTS, max: MAX, se
       if (n > 0) {
         const retour = el('button', 'quiz-lien', '← Question précédente');
         retour.type = 'button';
-        retour.addEventListener('click', () => question(n - 1));
+        retour.addEventListener('click', () => question(n - 1, 'arriere'));
         pied.append(retour);
       }
 
@@ -229,8 +231,10 @@ const donnees = { questions: QUESTIONS, departements: DEPARTEMENTS, max: MAX, se
   .quiz .quiz-choix:active { scale: .985; border-color: var(--accent); background: var(--soft) }
   .quiz .quiz-aucune { margin-top: 6px; color: var(--muted); background: transparent; border-style: dashed }
   .quiz .quiz-choix[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent) }
-  .quiz .quiz-rep li { animation: quiz-entree var(--dur) var(--ease) both; animation-delay: calc(var(--i, 0) * 40ms) }
-  @keyframes quiz-entree { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
+  .quiz .quiz-rep li { animation: quiz-avance var(--dur) var(--ease) both; animation-delay: calc(var(--i, 0) * 40ms) }
+  .quiz [data-sens='arriere'] .quiz-rep li { animation-name: quiz-recule }
+  @keyframes quiz-avance { from { opacity: 0; transform: translateX(12px) } to { opacity: 1; transform: none } }
+  @keyframes quiz-recule { from { opacity: 0; transform: translateX(-12px) } to { opacity: 1; transform: none } }
 
   .quiz .quiz-pied { margin: 18px 0 0 }
   .quiz .quiz-lien { min-height: var(--tap); padding: 0; font: inherit; color: var(--accent); background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer }

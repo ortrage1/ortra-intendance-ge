@@ -202,7 +202,8 @@ test('le champ de recherche a un contour visible (WCAG 1.4.11, 3:1), en clair et
   const recherche = readFileSync(new URL('../src/components/Search.astro', import.meta.url), 'utf8');
   const part = Number(recherche.match(/\.search \{[^}]*border: 2px solid color-mix\(in srgb, var\(--ink\) (\d+)%, var\(--line\)\)/)?.[1]);
   assert.ok(part > 0, 'Search.astro : bordure du champ introuvable');
-  for (const [theme, bloc] of [['clair', clair], ['sombre', sombre]] as const) {
+  // Thème sombre seul : le bloc s'arrête avant les réglages « contraste élevé » qui suivent.
+  for (const [theme, bloc] of [['clair', clair], ['sombre', sombre.split('}\n}')[0]]] as const) {
     const t = { ...couleurs(clair), ...couleurs(bloc) };
     const bord = t.ink.map((c, i) => c * (part / 100) + t.line[i] * (1 - part / 100));
     for (const voisin of ['surface', 'bg']) {
@@ -240,4 +241,46 @@ test('recherche : les résultats n’apparaissent en fondu qu’une fois, pas à
   const recherche = readFileSync(new URL('../src/components/Search.astro', import.meta.url), 'utf8');
   assert.match(recherche, /toggleAttribute\('data-apparition'/, 'le script doit signaler la première apparition');
   assert.match(recherche, /\.results:not\(\[data-apparition\]\)[^{]*\{\s*animation: none/, 'les mises à jour ne rejouent pas le fondu');
+});
+
+// --- Lot 2 du design (30.11.2026) ---
+
+test('titres : plus le titre est grand, plus les lettres et les lignes sont serrées', () => {
+  const css = readFileSync(new URL('../src/styles/global.css', import.meta.url), 'utf8');
+  const valeur = (titre: string, propriete: string) =>
+    Number(css.match(new RegExp(`^${titre} \\{[^}]*${propriete}: (-?[\\d.]+)`, 'm'))?.[1]);
+  const [e1, e2, e3] = ['h1', 'h2', 'h3'].map((h) => valeur(h, 'letter-spacing'));
+  const [i1, i2, i3] = ['h1', 'h2', 'h3'].map((h) => valeur(h, 'line-height'));
+  assert.ok(e1 < e2 && e2 < e3 && e3 <= 0, `interlettrage h1 ${e1}, h2 ${e2}, h3 ${e3}`);
+  assert.ok(i1 < i2 && i2 < i3, `interligne h1 ${i1}, h2 ${i2}, h3 ${i3}`);
+});
+
+test('contraste élevé demandé par le visiteur : bords à 3:1 et textes gris renforcés, en clair et en sombre', () => {
+  const css = readFileSync(new URL('../src/styles/global.css', import.meta.url), 'utf8');
+  const [clair, sombre] = css.split('@media (prefers-color-scheme: dark)');
+  const bloc = (entete: string) => css.split(entete)[1]?.split('}\n')[0] ?? '';
+  const renfortClair = bloc('@media (prefers-contrast: more) {');
+  const renfortSombre = bloc('@media (prefers-contrast: more) and (prefers-color-scheme: dark) {');
+  assert.ok(renfortClair && renfortSombre, 'global.css : blocs « prefers-contrast: more » absents');
+  for (const [theme, t] of [['clair', { ...couleurs(clair), ...couleurs(renfortClair) }],
+    ['sombre', { ...couleurs(clair), ...couleurs(sombre.split('}\n}')[0]), ...couleurs(renfortSombre) }]] as const) {
+    for (const fond of ['bg', 'surface']) {
+      assert.ok(contraste(t.line, t[fond]) >= 3, `${theme} : --line contre --${fond}`);
+      assert.ok(contraste(t.muted, t[fond]) >= 7, `${theme} : --muted contre --${fond}`);
+    }
+  }
+});
+
+test('menu mobile : s’ouvre depuis le bouton et se ferme en touchant ailleurs', () => {
+  const base = readFileSync(new URL('../src/layouts/Base.astro', import.meta.url), 'utf8');
+  assert.match(base, /transform-origin: top right/, 'le menu grandit depuis le bouton (en haut à droite)');
+  assert.match(base, /@starting-style/, 'apparition en douceur');
+  assert.match(base, /!zone\.contains\(e\.target as Node\)/, 'un appui hors du menu le ferme');
+});
+
+test('questionnaire : la question suivante arrive de droite, la précédente de gauche', () => {
+  const quiz = readFileSync(new URL('../src/components/Quiz.astro', import.meta.url), 'utf8');
+  assert.match(quiz, /question\(n - 1, 'arriere'\)/, '« Question précédente » recule');
+  assert.match(quiz, /@keyframes quiz-avance[^}]*translateX\(12px\)/, 'question suivante : depuis la droite');
+  assert.match(quiz, /@keyframes quiz-recule[^}]*translateX\(-12px\)/, 'question précédente : depuis la gauche');
 });

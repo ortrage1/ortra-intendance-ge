@@ -113,6 +113,11 @@ const nav = [
         menu?.classList.toggle('open', ouvrir);
       };
       btn?.addEventListener('click', () => basculer(btn.getAttribute('aria-expanded') !== 'true'));
+      // Un appui ailleurs sur la page, ou le focus clavier qui sort du menu, le referme.
+      const zone = btn?.closest('nav');
+      const ouvert = () => btn?.getAttribute('aria-expanded') === 'true';
+      document.addEventListener('click', (e) => { if (ouvert() && zone && !zone.contains(e.target as Node)) basculer(false); });
+      zone?.addEventListener('focusout', (e) => { if (ouvert() && e.relatedTarget && !zone.contains(e.relatedTarget as Node)) basculer(false); });
       // Échap ferme le menu et ramène le focus sur le bouton « Menu ».
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && btn?.getAttribute('aria-expanded') === 'true') { basculer(false); btn.focus(); }
@@ -139,6 +144,12 @@ const nav = [
     .menu-btn { display: inline-block }
     .nav { display: none; position: absolute; right: max(16px, env(safe-area-inset-right, 0px)); top: calc(100% + 6px); flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px; min-width: 14rem; box-shadow: 0 16px 32px -18px rgb(0 0 0 / .35); z-index: 20 }
     .nav.open { display: flex }
+    /* Le menu grandit depuis le bouton et se referme par le même chemin (navigateurs récents ; sinon il apparaît d'un coup). */
+    .nav { transform-origin: top right; opacity: 0; scale: .96; transition: opacity var(--dur-fast) var(--ease), scale var(--dur-fast) var(--ease), display var(--dur-fast) allow-discrete }
+    .nav.open { opacity: 1; scale: 1 }
+    @starting-style { .nav.open { opacity: 0; scale: .96 } }
+    /* Le bouton garde le mot « Menu » (lu et prononcé par les commandes vocales) et montre qu'il est ouvert. */
+    .menu-btn[aria-expanded='true'] { background: var(--soft); border-color: var(--accent); color: var(--accent) }
   }
   .site-foot { border-top: 1px solid var(--line); margin-top: 48px; font-size: .92rem; color: var(--muted) }
   .foot-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding-block: 32px 16px }

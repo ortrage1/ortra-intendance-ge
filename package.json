@@ -17,6 +17,7 @@
   "dependencies": {
     "@fontsource-variable/atkinson-hyperlegible-next": "5.3.0",
     "@fontsource-variable/hanken-grotesk": "5.3.0",
+    "@sveltia/cms": "5.1.0",
     "astro": "7.4.13"
   },
   "devDependencies": {

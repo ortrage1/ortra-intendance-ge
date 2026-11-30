@@ -24,10 +24,32 @@ const planDuSite = {
   },
 };
 
+/**
+ * Après la construction : copie l'outil d'édition Sveltia CMS (version figée dans package.json)
+ * dans dist/admin/, avec ses morceaux (chunks/), au lieu de le charger depuis unpkg.com.
+ * Les fichiers .map (aide au débogage, plus de 12 Mo) ne sont pas copiés.
+ * Pour essayer /admin/ sur l'ordinateur : npm run build, puis npm run preview.
+ */
+const SVELTIA = new URL('./node_modules/@sveltia/cms/dist/', import.meta.url);
+const outilEdition = {
+  name: 'outil-edition',
+  hooks: {
+    /** @param {{ dir: URL }} options */
+    'astro:build:done': async ({ dir }) => {
+      const admin = new URL('admin/', dir);
+      await fs.copyFile(new URL('sveltia-cms.js', SVELTIA), new URL('sveltia-cms.js', admin));
+      await fs.cp(new URL('chunks/', SVELTIA), new URL('chunks/', admin), {
+        recursive: true,
+        filter: (source) => !source.endsWith('.map'),
+      });
+    },
+  },
+};
+
 export default defineConfig({
   site: SITE,
   trailingSlash: 'ignore',
-  integrations: [planDuSite],
+  integrations: [planDuSite, outilEdition],
   // CSS intégré à chaque page (quelques Ko) : le texte s'affiche sans attendre un fichier de plus.
   build: { format: 'directory', inlineStylesheets: 'always' },
   // Pas de bloc de code dans les fiches : la coloration syntaxique (Shiki, incompatible avec la CSP) est inutile.

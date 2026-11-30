@@ -25,6 +25,8 @@
 # Outil d'édition (/admin) : politique de sécurité du générateur officiel de Sveltia CMS
 # (options GitHub et Netlify), plus object-src, base-uri, frame-ancestors et le cadre Netlify.
 # Un script détourné ne pourrait pas envoyer l'accès GitHub vers un autre site.
+# unpkg.com reste autorisé : Sveltia CMS, servi par le site, y charge en version fixe
+# ses traductions et, au besoin, quelques bibliothèques (aperçu des PDF, images, dates, code).
 # Nouvelle fonction du CMS (images externes, carte, IA…) : refaire la politique avec
 # https://sveltiacms.app/en/docs/security#setting-up-content-security-policy
 [[headers]]

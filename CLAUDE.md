@@ -41,6 +41,9 @@ Les demandes viennent d'une personne bénévole non technicienne. Elle valide ch
 - Sécurité de l'outil d'édition : `netlify.toml`, bloc `/admin/*`. Toute nouvelle fonction du CMS dans `public/admin/config.yml`
   (images externes, carte, IA, autre connexion) demande de refaire cette politique avec le générateur de Sveltia CMS
   (https://sveltiacms.app/en/docs/security), puis un test de connexion sur l'aperçu.
+- Outil d'édition servi par le site : paquet `@sveltia/cms` en version exacte dans `package.json`, copié dans `dist/admin/`
+  à la construction (`astro.config.mjs`). Il ne se met pas à jour seul : `npm install --save-exact @sveltia/cms@latest`,
+  puis build, tests et écran de connexion de `/admin/` sur l'aperçu (notes de version : github.com/sveltia/sveltia-cms/releases).
 - Poids : HTML ≤ 160 Ko et scripts ≤ 25 Ko par page (`tests/site.test.ts`). Le CSS est intégré à chaque page.
 - Tableaux Markdown : la case en haut à gauche n'est jamais vide (sinon les lecteurs d'écran perdent l'en-tête).
 - Images : `alt`, `width` et `height` ; la grande image en haut d'une page peut être préchargée

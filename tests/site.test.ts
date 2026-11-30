@@ -118,3 +118,14 @@ test('outil d’édition (/admin) : la politique de sécurité reste en place', 
   assert.doesNotMatch(directive('connect-src'), /(^|\s)(\*|https:|https:\/\/\*)(\s|$)/, 'connexions : pas de joker');
   assert.match(directive('object-src'), /'none'/);
 });
+
+test('outil d’édition (/admin) : Sveltia CMS est servi par le site, en version figée', options, () => {
+  const version = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).dependencies['@sveltia/cms'];
+  assert.match(version ?? '', /^\d+\.\d+\.\d+$/, 'package.json : @sveltia/cms en version exacte');
+  const page = readFileSync(join(DIST, 'admin/index.html'), 'utf8');
+  assert.match(page, /<script src="\/admin\/sveltia-cms\.js"><\/script>/, '/admin/ : le script vient du site');
+  assert.doesNotMatch(page, /unpkg\.com/, '/admin/ : plus de script chargé depuis unpkg');
+  const script = readFileSync(join(DIST, 'admin/sveltia-cms.js'), 'utf8');
+  assert.ok(script.includes(`@sveltia/cms@${version}/`), 'dist/admin/sveltia-cms.js : pas la version de package.json');
+  assert.ok(existsSync(join(DIST, 'admin/chunks/gitlab.js')), 'dist/admin/chunks/ : morceaux du CMS absents');
+});

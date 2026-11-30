@@ -180,3 +180,34 @@ test('chaque mise en ligne Netlify passe par les tests', () => {
   const verification = readFileSync(new URL('../.github/workflows/verification.yml', import.meta.url), 'utf8');
   assert.match(verification, /push:\s*\n\s*branches: \[main\]/, 'verification.yml : vérifier aussi chaque enregistrement sur main');
 });
+
+/** Couleurs « --nom: #rrggbb » d'un bloc CSS. */
+function couleurs(css: string): Record<string, number[]> {
+  return Object.fromEntries([...css.matchAll(/--([a-z-]+):\s*#([0-9a-f]{6})/gi)]
+    .map((m) => [m[1], [0, 2, 4].map((i) => parseInt(m[2].slice(i, i + 2), 16))]));
+}
+/** Rapport de contraste WCAG entre deux couleurs sRGB (0-255). */
+function contraste(a: number[], b: number[]): number {
+  const lum = (c: number[]) => {
+    const [r, g, v] = c.map((x) => { const s = x / 255; return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * v;
+  };
+  const [claire, sombre] = [lum(a), lum(b)].sort((x, y) => y - x);
+  return (claire + 0.05) / (sombre + 0.05);
+}
+
+test('le champ de recherche a un contour visible (WCAG 1.4.11, 3:1), en clair et en sombre', () => {
+  const css = readFileSync(new URL('../src/styles/global.css', import.meta.url), 'utf8');
+  const [clair, sombre] = css.split('@media (prefers-color-scheme: dark)');
+  const recherche = readFileSync(new URL('../src/components/Search.astro', import.meta.url), 'utf8');
+  const part = Number(recherche.match(/\.search \{[^}]*border: 2px solid color-mix\(in srgb, var\(--ink\) (\d+)%, var\(--line\)\)/)?.[1]);
+  assert.ok(part > 0, 'Search.astro : bordure du champ introuvable');
+  for (const [theme, bloc] of [['clair', clair], ['sombre', sombre]] as const) {
+    const t = { ...couleurs(clair), ...couleurs(bloc) };
+    const bord = t.ink.map((c, i) => c * (part / 100) + t.line[i] * (1 - part / 100));
+    for (const voisin of ['surface', 'bg']) {
+      const r = contraste(bord, t[voisin]);
+      assert.ok(r >= 3, `${theme} : bordure contre --${voisin} = ${r.toFixed(2)}:1, il faut 3:1`);
+    }
+  }
+});

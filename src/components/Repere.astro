@@ -28,8 +28,8 @@ const housekeeping = tot.find((t) => t.d === 'C')!.semaines;
       <a class="btn btn-ghost" href={`/former/repere-${id === 'cfc' ? 'afp' : 'cfc'}/`}>Voir les repères {autre.sigle}</a>
     </div>
 
-    <aside class="cle">
-      <h2>Pas seulement du housekeeping</h2>
+    <aside class="cle" aria-labelledby="t-cle">
+      <h2 id="t-cle">Pas seulement du housekeeping</h2>
       <p>L'apprentissage couvre <strong>quatre domaines</strong> avec une durée indicative : l'accueil, le service, le nettoyage et le linge. S'y ajoute l'organisation du travail, présente dans tous les services. Le nettoyage ne représente qu'environ <strong>{housekeeping} semaines sur {totalSemaines}</strong> en entreprise. Prévoyez dès le départ un passage dans chaque département, avec une personne pour encadrer l'apprenti.</p>
     </aside>
 
@@ -113,7 +113,7 @@ const housekeeping = tot.find((t) => t.d === 'C')!.semaines;
       <p>{r.examen} Voir <a href="/reponses/examen-final/">L'examen final</a>.</p>
     </section>
 
-    <aside class="source">
+    <aside class="source" aria-label="Source">
       <p><strong>Source :</strong> factsheet {r.sigle} de Hotel & Gastro formation Suisse et OrTra intendance Suisse, révisée en {r.revision}. <a href={r.factsheet} target="_blank" rel="noopener">Ouvrir la factsheet officielle (PDF)</a>. Les durées sont indicatives ; le plan de formation fait foi.</p>
     </aside>
   </article>

@@ -61,11 +61,13 @@ const nav = [
     <slot name="head" />
     <script>
       // Comptage des visites (GoatCounter, sans cookie), seulement sur le site public.
+      // Le compteur est hébergé avec le site (src/scripts/goatcounter-count.js), pas chargé depuis gc.zgo.at.
       import { statsActives, GOATCOUNTER } from '../scripts/stats';
+      import compteur from '../scripts/goatcounter-count.js?url';
       if (statsActives()) {
         const s = document.createElement('script');
         s.async = true;
-        s.src = 'https://gc.zgo.at/count.js';
+        s.src = compteur;
         s.dataset.goatcounter = GOATCOUNTER;
         document.head.append(s);
       }

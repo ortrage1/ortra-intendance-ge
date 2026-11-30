@@ -44,6 +44,12 @@ Les demandes viennent d'une personne bénévole non technicienne. Elle valide ch
 - Outil d'édition servi par le site : paquet `@sveltia/cms` en version exacte dans `package.json`, copié dans `dist/admin/`
   à la construction (`astro.config.mjs`). Il ne se met pas à jour seul : `npm install --save-exact @sveltia/cms@latest`,
   puis build, tests et écran de connexion de `/admin/` sur l'aperçu (notes de version : github.com/sveltia/sveltia-cms/releases).
+- Tests avant chaque mise en ligne : Netlify lance `npm run build && npm test` (`netlify.toml`), car l'outil d'édition
+  et les robots hebdomadaires écrivent directement sur `main`. Ne pas retirer `npm test` de cette commande.
+- GoatCounter est hébergé avec le site (`src/scripts/goatcounter-count.js`, copie du fichier officiel) : aucun script
+  d'un autre site dans la CSP. Ne pas revenir à `gc.zgo.at`.
+- Clavier : pas de raccourci d'une seule touche (« / », lettres) actif hors d'un champ (WCAG 2.1.4). Recherche : seul
+  le nombre de résultats est annoncé aux lecteurs d'écran (`role="status"`), jamais la liste entière.
 - Poids : HTML ≤ 160 Ko et scripts ≤ 25 Ko par page (`tests/site.test.ts`). Le CSS est intégré à chaque page.
 - Tableaux Markdown : la case en haut à gauche n'est jamais vide (sinon les lecteurs d'écran perdent l'en-tête).
 - Images : `alt`, `width` et `height` ; la grande image en haut d'une page peut être préchargée

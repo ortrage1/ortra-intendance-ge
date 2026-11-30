@@ -133,7 +133,7 @@ const housekeeping = tot.find((t) => t.d === 'C')!.semaines;
   @media (prefers-color-scheme: dark) { .repere { --dA: #7FC3CF; --dB: #E5B46A; --dC: #A9C97A; --dD: #D49BC6; --dE: #A3AFB2 } }
 
   .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px }
-  .btn { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 18px; font: inherit; font-weight: 700; color: var(--accent-ink); background: var(--accent); border: 1px solid var(--accent); border-radius: 999px; text-decoration: none; cursor: pointer }
+  .btn { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 18px; font: inherit; font-weight: 700; color: var(--accent-ink); background: var(--accent); border: 1px solid var(--accent); border-radius: 999px; text-decoration: none; cursor: pointer; transition: scale var(--dur-fast) var(--ease) }
   .btn-ghost { color: var(--accent); background: transparent }
   .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px }
 
@@ -156,8 +156,9 @@ const housekeeping = tot.find((t) => t.d === 'C')!.semaines;
   .txt-A { color: var(--dA); font-weight: 700 } .txt-B { color: var(--dB); font-weight: 700 } .txt-C { color: var(--dC); font-weight: 700 } .txt-D { color: var(--dD); font-weight: 700 }
 
   .sauts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px }
-  .sauts a { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 14px; color: var(--accent); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; text-decoration: none; font-weight: 700 }
-  .sauts a:hover { border-color: var(--accent) }
+  .sauts a { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 14px; color: var(--accent); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; text-decoration: none; font-weight: 700; transition: scale var(--dur-fast) var(--ease) }
+  @media (hover: hover) { .sauts a:hover { border-color: var(--accent) } }
+  .sauts a:active, .btn:active { scale: .97 }
   .sem { scroll-margin-top: 16px }
   .semestres { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 16px }
   .sem { padding: 18px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); break-inside: avoid }

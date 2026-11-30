@@ -30,8 +30,9 @@ import RubriqueParcours from '../../components/RubriqueParcours.astro';
   .reperes p { margin: 0 }
   .reperes-liens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px }
   @media (max-width: 600px) { .reperes-liens { grid-template-columns: 1fr } }
-  .reperes-liens a { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; color: var(--ink); text-decoration: none; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; transition: border-color var(--dur-fast) var(--ease) }
-  .reperes-liens a:hover { border-color: var(--accent) }
+  .reperes-liens a { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; color: var(--ink); text-decoration: none; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; transition: border-color var(--dur-fast) var(--ease), scale var(--dur-fast) var(--ease) }
+  @media (hover: hover) { .reperes-liens a:hover { border-color: var(--accent) } }
+  .reperes-liens a:active { scale: .985; border-color: var(--accent) }
   .reperes-liens .badge { align-self: flex-start }
   .reperes-liens span:last-child { font-size: .9rem; color: var(--muted) }
 </style>

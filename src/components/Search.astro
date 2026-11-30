@@ -28,7 +28,7 @@ const suggestions = ['AFP ou CFC', 'Diplôme adulte', 'Où ont lieu les cours', 
   <form class="search" role="search">
     <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     <label class="sr" for="q">Rechercher sur le site</label>
-    <input id="q" name="q" type="search" autocomplete="off" placeholder="Ex. : examen, cours, adulte" />
+    <input id="q" name="q" type="search" autocomplete="off" placeholder="Ex. : examen, CFC" />
     <button class="btn" type="submit">Rechercher</button>
   </form>
   <div class="chips">
@@ -115,7 +115,10 @@ const suggestions = ['AFP ou CFC', 'Diplôme adulte', 'Où ont lieu les cours', 
       if (pages.length) h += `<p class="group-title">Pages</p>` + pages.map((p) => `<a class="hit" href="${p.url}">${badge((p.filters.formation?.[0] ?? 'les-deux') as Formation)}<strong>${esc(p.meta.title ?? p.url)}</strong><span class="meta">${p.excerpt}</span></a>`).join('');
       if (docs.length) h += `<p class="group-title">Documents officiels</p>` + docs.map(([, d]) => `<a class="hit" href="${d.url}" target="_blank" rel="noopener">${badge(d.formation)}<strong>${esc(d.titre)}</strong><span class="meta">${esc(d.editeur)}${d.date ? ` · ${esc(d.date)}` : ''} · s'ouvre dans un nouvel onglet</span></a>`).join('');
       if (!total) h += `<div class="empty">Aucun résultat pour « ${esc(brut)} ». Essayez un mot plus simple, par exemple « examen », « adulte » ou « cours ».</div>`;
+      // Fondu seulement quand les résultats apparaissent (liste vide avant) ; ensuite, mise à jour sans clignoter.
+      const apparition = out.childElementCount === 0;
       out.innerHTML = h;
+      out.toggleAttribute('data-apparition', apparition);
       statut.textContent = total
         ? `${total} résultat${total > 1 ? 's' : ''}${reps.length ? ', dont une réponse directe' : ''}.`
         : 'Aucun résultat.';
@@ -166,19 +169,21 @@ const suggestions = ['AFP ou CFC', 'Diplôme adulte', 'Où ont lieu les cours', 
   .search input { flex: 1; min-width: 0; font: inherit; font-size: 1.15rem; color: var(--ink); background: transparent; border: 0; padding: 14px 4px; outline: none }
   .search input::placeholder { color: var(--muted) }
   .btn { font: inherit; font-weight: 650; background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 14px; padding: 14px 24px; cursor: pointer; transition: transform var(--dur-fast) var(--ease), filter var(--dur-fast) var(--ease) }
-  .btn:hover { filter: brightness(1.08) }
+  @media (hover: hover) { .btn:hover { filter: brightness(1.08) } }
   .btn:active { transform: scale(.97) }
   @media (max-width: 480px) { .btn { padding: 12px 14px } .search { padding-left: 14px } .search input { font-size: 1rem } }
   /* Petits téléphones : la loupe (décorative) laisse la place à l'exemple complet. */
   @media (max-width: 400px) { .search svg { display: none } .search { gap: 4px } .btn { padding: 12px } }
   .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; max-width: 44rem }
   .chips > span { font-size: .875rem; color: var(--muted); margin-right: 4px }
-  .chip { font: inherit; font-size: .9rem; font-weight: 500; min-height: var(--tap); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 0 16px; cursor: pointer; transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease) }
-  .chip:hover { border-color: var(--accent); background: var(--soft) }
+  .chip { font: inherit; font-size: .9rem; font-weight: 500; min-height: var(--tap); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 0 16px; cursor: pointer; transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease), scale var(--dur-fast) var(--ease) }
+  @media (hover: hover) { .chip:hover { border-color: var(--accent); background: var(--soft) } }
+  .chip:active { scale: .97; border-color: var(--accent); background: var(--soft) }
   .results { max-width: 44rem; margin-top: 16px }
   .results :global(.results-head) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: .9rem; color: var(--muted); margin-bottom: 10px; animation: fade var(--dur) var(--ease) both }
   .results :global(.filters) { display: flex; gap: 6px }
   .results :global(.filters button) { font: inherit; font-size: .85rem; font-weight: 650; min-height: var(--tap); min-width: var(--tap); color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 0 14px; cursor: pointer }
+  .results :global(.filters button:active) { scale: .97 }
   .results :global(.filters button[aria-pressed='true']) { color: var(--accent-ink); background: var(--accent); border-color: var(--accent) }
   .results :global(.answer) { background: var(--surface); border: 1.5px solid var(--accent); border-radius: var(--radius); padding: 18px 20px; margin-bottom: 14px; animation: fade var(--dur) var(--ease) both }
   .results :global(.answer h3) { margin: 6px 0 8px }
@@ -188,10 +193,13 @@ const suggestions = ['AFP ou CFC', 'Diplôme adulte', 'Où ont lieu les cours', 
   .results :global(.tag) { font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent) }
   .results :global(.group-title) { font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 16px 0 6px }
   .results :global(.hit) { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 12px; align-items: baseline; padding: 12px 10px; border-radius: 10px; color: inherit; text-decoration: none; transition: background var(--dur-fast) var(--ease); animation: fade var(--dur) var(--ease) both }
-  .results :global(.hit:hover), .results :global(.hit:focus-visible) { background: var(--soft) }
+  .results :global(.hit:focus-visible) { background: var(--soft) }
+  @media (hover: hover) { .results :global(.hit:hover) { background: var(--soft) } }
+  .results :global(.hit:active) { background: var(--soft) }
   .results :global(.hit strong) { font-weight: 650 }
   .results :global(.hit .meta) { grid-column: 2; font-size: .85rem; color: var(--muted) }
   .results :global(mark) { background: var(--mark); color: inherit; border-radius: 3px; padding: 0 1px }
   .results :global(.empty) { padding: 14px; color: var(--muted); background: var(--surface); border-radius: var(--radius); border: 1px dashed var(--line) }
+  .results:not([data-apparition]) :global(.results-head), .results:not([data-apparition]) :global(.answer), .results:not([data-apparition]) :global(.hit) { animation: none }
   @keyframes fade { from { opacity: 0; transform: translateY(4px) } to { opacity: 1; transform: none } }
 </style>

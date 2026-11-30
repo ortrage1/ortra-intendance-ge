@@ -211,3 +211,33 @@ test('le champ de recherche a un contour visible (WCAG 1.4.11, 3:1), en clair et
     }
   }
 });
+
+/** Fichiers de style et composants (src/**.astro, src/**.css). */
+function sources(extensions: RegExp): string[] {
+  const racine = new URL('../src/', import.meta.url).pathname;
+  const parcourir = (d: string): string[] => readdirSync(d, { withFileTypes: true })
+    .flatMap((e) => (e.isDirectory() ? parcourir(join(d, e.name)) : extensions.test(e.name) ? [join(d, e.name)] : []));
+  return parcourir(racine);
+}
+
+test('les effets de survol sont réservés aux appareils avec souris (pas de survol « collé » sur téléphone)', () => {
+  const fautifs = sources(/\.(astro|css)$/).flatMap((f) => {
+    const texte = readFileSync(f, 'utf8');
+    // Zones « @media (hover: hover) { … } », délimitées en comptant les accolades.
+    const zones: [number, number][] = [];
+    for (const m of texte.matchAll(/@media \(hover: hover\)\s*\{/g)) {
+      let profondeur = 1, i = m.index! + m[0].length;
+      while (profondeur && i < texte.length) { if (texte[i] === '{') profondeur++; if (texte[i] === '}') profondeur--; i++; }
+      zones.push([m.index!, i]);
+    }
+    return [...texte.matchAll(/:hover/g)].filter((m) => !zones.some(([a, b]) => m.index! > a && m.index! < b))
+      .map((m) => `${f.split('/src/')[1]} : ${texte.slice(texte.lastIndexOf('\n', m.index!) + 1, m.index! + 6).trim()}`);
+  });
+  assert.deepEqual(fautifs, []);
+});
+
+test('recherche : les résultats n’apparaissent en fondu qu’une fois, pas à chaque lettre tapée', () => {
+  const recherche = readFileSync(new URL('../src/components/Search.astro', import.meta.url), 'utf8');
+  assert.match(recherche, /toggleAttribute\('data-apparition'/, 'le script doit signaler la première apparition');
+  assert.match(recherche, /\.results:not\(\[data-apparition\]\)[^{]*\{\s*animation: none/, 'les mises à jour ne rejouent pas le fondu');
+});

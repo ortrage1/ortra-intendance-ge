@@ -160,6 +160,66 @@
       "statut": 200,
       "empreinte": null
     },
+    "https://www.formationprof.ch/fr/documents/contrat-dapprentissage-formulaire-interactif": {
+      "titre": "Contrat d'apprentissage : formulaire interactif",
+      "statut": 200,
+      "empreinte": "99f0bfeab678d06c"
+    },
+    "https://www.formationprof.ch/fr/preparation/le-contrat-dapprentissage": {
+      "titre": "Le contrat d'apprentissage de A à Z",
+      "statut": 200,
+      "empreinte": null
+    },
+    "https://www.formationprof.ch/fr/documents/modele-rapport-entretien-de-periode-dessai": {
+      "titre": "Modèle : rapport d'entretien de période d'essai",
+      "statut": 200,
+      "empreinte": "a016ca1eb88f3d4e"
+    },
+    "https://www.ge.ch/document/rapport-stage-orientation": {
+      "titre": "Rapport de stage (stage d'essai ou d'orientation)",
+      "statut": 200,
+      "empreinte": null
+    },
+    "https://www.formationprof.ch/fr/documents/aide-memoire-23-resiliation-de-contrats-dapprentissage": {
+      "titre": "Aide-mémoire 23 : résiliation de contrats d'apprentissage",
+      "statut": 200,
+      "empreinte": "7b4ced4ef59c00b3"
+    },
+    "https://www.formationprof.ch/fr/documents/qualicarte-formulaire-interactif-pour-les-entreprises-formatrices": {
+      "titre": "QualiCarte : formulaire interactif pour les entreprises formatrices",
+      "statut": 200,
+      "empreinte": "a9f4fe34badab4e2"
+    },
+    "https://www.formationprof.ch/fr/documents/qualicarte-manuel-avec-explications-sur-les-exigences-de-qualite": {
+      "titre": "QualiCarte : manuel avec explications sur les exigences",
+      "statut": 200,
+      "empreinte": "9bd2ea572c71760f"
+    },
+    "https://www.formationprof.ch/fr/documents/qualicarte-questionnaire-pour-les-personnes-en-formation-0": {
+      "titre": "QualiCarte : questionnaire pour les personnes en formation",
+      "statut": 200,
+      "empreinte": "cf1ad96bcba30483"
+    },
+    "https://www.ge.ch/document/10519/telecharger": {
+      "titre": "Comment financer sa formation après l'école obligatoire (bourses et prêts)",
+      "statut": 200,
+      "empreinte": "1862d93f04428c78"
+    },
+    "https://www.ge.ch/beneficier-cheque-annuel-formation": {
+      "titre": "Chèque annuel de formation (CAF) : conditions et demande",
+      "statut": 200,
+      "empreinte": "maj:10 décembre 2024"
+    },
+    "https://www.citedesmetiers.ch/app/uploads/2026/03/FORMULAIRE_NB_2026.pdf": {
+      "titre": "Certification professionnelle pour adultes (article 32) : formulaire d'inscription",
+      "statut": 200,
+      "empreinte": "ca2355d28c8be4e6"
+    },
+    "https://www.citedesmetiers.ch/app/uploads/2025/08/4-voies-de-formation-2025.pdf": {
+      "titre": "Quatre voies pour obtenir un AFP ou un CFC à l'âge adulte",
+      "statut": 200,
+      "empreinte": "7fbd041c1069f776"
+    },
     "https://www.citedesmetiers.ch/thematiques/apprentissage-afp-cfc/reussir-son-apprentissage/": {
       "titre": "Source de la fiche « aide-et-soutien »",
       "statut": 200,
@@ -195,7 +255,7 @@
       "statut": 200,
       "empreinte": null
     },
-    "https://www.citedesmetiers.ch": {
+    "https://www.citedesmetiers.ch/thematiques/certification-pour-adulte/obtenir-un-titre-afp-cfc-sur-la-base-de-votre-experience-professionnelle/": {
       "titre": "Source de la fiche « diplome-adulte »",
       "statut": 200,
       "empreinte": null
@@ -208,7 +268,17 @@
     "https://www.ge.ch/devenir-entreprise-formatrice-engager-apprenti/engager-apprenti-apprentie": {
       "titre": "Source de la fiche « engager-un-apprenti »",
       "statut": 200,
-      "empreinte": "maj:6 octobre 2026"
+      "empreinte": "maj:24 novembre 2026"
+    },
+    "https://www.citedesmetiers.ch/thematiques/bourses-et-financements/": {
+      "titre": "Source de la fiche « financer-sa-formation »",
+      "statut": 200,
+      "empreinte": null
+    },
+    "https://www.ge.ch/fonds-cantonal-compensation-assurance-maternite": {
+      "titre": "Source de la fiche « grossesse-apprentissage »",
+      "statut": 200,
+      "empreinte": "maj:27 août 2026"
     },
     "https://www.fedlex.admin.ch/eli/cc/2011/251/fr#art_2": {
       "titre": "Source de la fiche « horaires-et-vacances »",
@@ -230,13 +300,43 @@
       "statut": 200,
       "empreinte": "maj:12 novembre 2026"
     },
+    "https://www.formationprof.ch/fr/deroulement-de-lapprentissage/garantir-la-qualite-de-la-formation": {
+      "titre": "Source de la fiche « qualicarte »",
+      "statut": 200,
+      "empreinte": null
+    },
+    "https://www.citedesmetiers.ch": {
+      "titre": "Source de la fiche « qui-contacter »",
+      "statut": 200,
+      "empreinte": null
+    },
+    "https://www.fedlex.admin.ch/eli/cc/2000/243/fr#art_73": {
+      "titre": "Source de la fiche « releve-des-heures »",
+      "statut": 200,
+      "empreinte": null
+    },
+    "https://www.fedlex.admin.ch/eli/cc/63/1185_1183_1185/fr#art_11": {
+      "titre": "Source de la fiche « remplir-contrat-apprentissage »",
+      "statut": 200,
+      "empreinte": null
+    },
     "https://www.ge.ch/document/9412/telecharger": {
       "titre": "Source de la fiche « salaire-apprentis »",
       "statut": 200,
       "empreinte": "c348171d45838ae5"
     },
+    "https://www.ge.ch/devenir-entreprise-formatrice-engager-apprenti/obtenir-aide": {
+      "titre": "Source de la fiche « se-faire-accompagner »",
+      "statut": 200,
+      "empreinte": "maj:6 octobre 2026"
+    },
     "https://www.formationprof.ch/fr/bases/formation-professionnelle-initiale": {
       "titre": "Source de la fiche « service-militaire »",
+      "statut": 200,
+      "empreinte": null
+    },
+    "https://edu.ge.ch/site/elem/stage-professionnel-intra-formation-en-suisse/": {
+      "titre": "Source de la fiche « stage-a-l-etranger »",
       "statut": 200,
       "empreinte": null
     },
@@ -245,7 +345,7 @@
       "statut": 200,
       "empreinte": "maj:29 octobre 2026"
     },
-    "https://www.orientation.ch/fr/professions/gestionnaire-en-hotellerie-intendance-cfc": {
+    "https://www.orientation.ch/fr/accueil-recherche/apprentissages": {
       "titre": "Source de la fiche « trouver-une-place »",
       "statut": 200,
       "empreinte": null
@@ -330,5 +430,5 @@
     "https://hotelgastro.ch/wp-content/uploads/2026/10/Tache-6-VPA-CDO-AB-Cand.pdf",
     "https://hotelgastro.ch/wp-content/uploads/2026/10/Tache-6-VPA-CDO-AB-PEX.pdf"
   ],
-  "verifieLe": "2026-11-24"
+  "verifieLe": "2026-11-30"
 }

@@ -292,4 +292,6 @@ test('recherche : réponses directes affichées sans attendre l’index des page
   const avant = rendu.indexOf('afficher(brut, reps, docs, [], false)');
   const attente = rendu.indexOf('await chargerPagefind()');
   assert.ok(avant > 0 && attente > 0 && avant < attente, 'les résultats locaux s’affichent avant d’attendre Pagefind');
+  // Même chargé, l'index télécharge les morceaux du mot tapé : l'affichage immédiat ne dépend pas de son chargement.
+  assert.doesNotMatch(rendu.slice(0, attente), /pagefind === undefined/, 'affichage immédiat à chaque recherche, index chargé ou non');
 });

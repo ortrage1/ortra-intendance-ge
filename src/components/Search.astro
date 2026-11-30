@@ -100,8 +100,9 @@ const suggestions = ['AFP ou CFC', 'Diplôme adulte', 'Où ont lieu les cours', 
       const reps = classerReponses(data.reponses, brut);
       const docs = data.documents.map((d) => [score(d.mots, ts), d] as const).filter(([s, d]) => s >= 2 && garde(d.formation)).sort((a, b) => b[0] - a[0]).slice(0, 5);
 
-      // 1. Réponses directes et documents (déjà dans la page) : affichés tout de suite si l'index n'est pas encore prêt.
-      if (pagefind === undefined && (reps.length || docs.length)) afficher(brut, reps, docs, [], false);
+      // 1. Réponses directes et documents (déjà dans la page) : affichés tout de suite. Même chargé,
+      //    l'index doit encore télécharger les morceaux du mot tapé, ce qui prend du temps sur mobile.
+      if (reps.length || docs.length) afficher(brut, reps, docs, [], false);
 
       // 2. Pages du site : dès que l'index répond.
       let pages: PagefindHit[] = [];

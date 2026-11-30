@@ -53,11 +53,12 @@ a:active { text-decoration-thickness: 2px }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px }
 ::selection { background: var(--mark); color: var(--ink) }
 html { scrollbar-color: color-mix(in srgb, var(--accent) 45%, var(--line)) var(--bg); caret-color: var(--accent) }
-h1, h2, h3 { font-family: var(--f-display); line-height: 1.12; text-wrap: balance; letter-spacing: -0.015em }
+/* Plus le titre est grand, plus les lettres et les lignes se resserrent (le texte courant reste à 0). */
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance }
 table, .num { font-variant-numeric: tabular-nums }
-h1 { font-size: var(--h1); font-weight: 750; margin: 0 0 14px }
-h2 { font-size: var(--h2); font-weight: 700; margin: 0 0 16px }
-h3 { font-size: 1.15rem; font-weight: 700; margin: 0 0 8px }
+h1 { font-size: var(--h1); font-weight: 750; margin: 0 0 14px; line-height: 1.1; letter-spacing: -0.022em }
+h2 { font-size: var(--h2); font-weight: 700; margin: 0 0 16px; line-height: 1.15; letter-spacing: -0.015em }
+h3 { font-size: 1.15rem; font-weight: 700; margin: 0 0 8px; line-height: 1.25; letter-spacing: -0.005em }
 p { text-wrap: pretty }
 
 .wrap { max-width: var(--maxw); margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
@@ -104,5 +105,13 @@ p { text-wrap: pretty }
 .table-scroll { overflow-x: auto }
 .prose ul { padding-left: 1.2em }
 .prose li + li { margin-top: 4px }
+
+/* Contraste élevé demandé dans les réglages du téléphone ou de l'ordinateur : bords à 3:1 au moins, textes gris plus foncés. */
+@media (prefers-contrast: more) {
+  :root { --line: #857C71; --muted: #3E494F }
+}
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root { --line: #738589; --muted: #C5CED0 }
+}
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important } }

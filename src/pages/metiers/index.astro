@@ -71,8 +71,9 @@ const TEXTE_VIDEO = [
   .lede { font-size: 1.15rem; color: var(--muted); max-width: var(--measure) }
   .duo { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 52rem }
   @media (max-width: 720px) { .duo { grid-template-columns: 1fr } }
-  .metier { display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); color: inherit; text-decoration: none; transition: border-color var(--dur-fast) var(--ease) }
-  .metier:hover { border-color: var(--accent) }
+  .metier { display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); color: inherit; text-decoration: none; transition: border-color var(--dur-fast) var(--ease), scale var(--dur-fast) var(--ease) }
+  @media (hover: hover) { .metier:hover { border-color: var(--accent) } }
+  .metier:active { scale: .985; border-color: var(--accent) }
   .metier .badge { align-self: flex-start }
   .metier strong { font-family: var(--f-display); font-size: 1.2rem; line-height: 1.2 }
   .video { max-width: 52rem; margin-top: 28px }
@@ -80,9 +81,11 @@ const TEXTE_VIDEO = [
   .video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius) }
   .video details { margin-top: 10px; color: var(--muted) }
   .video summary { cursor: pointer; color: var(--accent); font-weight: 700 }
+  .video summary:active { text-decoration: underline }
   .video details p { max-width: var(--measure) }
-  .quiz-appel { display: grid; gap: 4px; max-width: 52rem; margin-top: 24px; padding: 18px 20px; color: inherit; text-decoration: none; background: var(--soft); border: 1px solid transparent; border-radius: var(--radius); transition: border-color var(--dur-fast) var(--ease) }
-  .quiz-appel:hover { border-color: var(--accent) }
+  .quiz-appel { display: grid; gap: 4px; max-width: 52rem; margin-top: 24px; padding: 18px 20px; color: inherit; text-decoration: none; background: var(--soft); border: 1px solid transparent; border-radius: var(--radius); transition: border-color var(--dur-fast) var(--ease), scale var(--dur-fast) var(--ease) }
+  @media (hover: hover) { .quiz-appel:hover { border-color: var(--accent) } }
+  .quiz-appel:active { scale: .985; border-color: var(--accent) }
   .quiz-appel strong { font-family: var(--f-display); font-size: 1.15rem }
   .quiz-appel .go { color: var(--accent); font-weight: 700 }
   .metier .meta { color: var(--muted); font-size: .95rem }

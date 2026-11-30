@@ -49,7 +49,7 @@ const suggestions = ['AFP ou CFC', 'Diplôme adulte', 'Où ont lieu les cours', 
   interface Reponse { url: string; titre: string; resume: string; mots: string; ordre: number; formation: Formation; source: string; verifie: string; statut: string }
   interface Doc { url: string; titre: string; editeur: string; date: string; formation: Formation; mots: string }
   interface PagefindHit { url: string; excerpt: string; meta: { title?: string }; filters: Record<string, string[]> }
-  interface Pagefind { search: (q: string) => Promise<{ results: { data: () => Promise<PagefindHit> }[] }> }
+  interface Pagefind { init?: () => Promise<void>; search: (q: string) => Promise<{ results: { data: () => Promise<PagefindHit> }[] }> }
 
   // Classement des réponses directes : src/scripts/recherche.ts (mots de question ignorés, équivalents, tests dans tests/).
 
@@ -70,17 +70,24 @@ const suggestions = ['AFP ou CFC', 'Diplôme adulte', 'Où ont lieu les cours', 
     const statut = rootEl.querySelector<HTMLElement>('[data-statut]')!;
     let filtre: 'tout' | 'cfc' | 'afp' = 'tout';
     let pagefind: Pagefind | null | undefined;
+    let chargement: Promise<Pagefind | null> | undefined;
     let seq = 0;
 
-    async function loadPagefind() {
-      if (pagefind !== undefined) return pagefind;
-      try {
-        const path = '/pagefind/pagefind.js';
-        pagefind = (await import(/* @vite-ignore */ path)) as Pagefind;
-      } catch {
-        pagefind = null; // en développement, l'index n'existe pas encore
-      }
-      return pagefind;
+    // L'index des pages (Pagefind) se charge une seule fois, dès que la personne touche le champ :
+    // il est souvent prêt avant la fin de la première frappe.
+    function chargerPagefind(): Promise<Pagefind | null> {
+      chargement ??= (async () => {
+        try {
+          const path = '/pagefind/pagefind.js';
+          const pf = (await import(/* @vite-ignore */ path)) as Pagefind;
+          await pf.init?.();
+          pagefind = pf;
+        } catch {
+          pagefind = null; // en développement, l'index n'existe pas encore
+        }
+        return pagefind ?? null;
+      })();
+      return chargement;
     }
     const garde = (f: Formation) => filtre === 'tout' || f === filtre || f === 'les-deux';
 
@@ -93,8 +100,12 @@ const suggestions = ['AFP ou CFC', 'Diplôme adulte', 'Où ont lieu les cours', 
       const reps = classerReponses(data.reponses, brut);
       const docs = data.documents.map((d) => [score(d.mots, ts), d] as const).filter(([s, d]) => s >= 2 && garde(d.formation)).sort((a, b) => b[0] - a[0]).slice(0, 5);
 
+      // 1. Réponses directes et documents (déjà dans la page) : affichés tout de suite si l'index n'est pas encore prêt.
+      if (pagefind === undefined && (reps.length || docs.length)) afficher(brut, reps, docs, [], false);
+
+      // 2. Pages du site : dès que l'index répond.
       let pages: PagefindHit[] = [];
-      const pf = await loadPagefind();
+      const pf = await chargerPagefind();
       if (pf) {
         const res = await pf.search(brut);
         pages = (await Promise.all(res.results.slice(0, 8).map((r) => r.data())))
@@ -103,7 +114,11 @@ const suggestions = ['AFP ou CFC', 'Diplôme adulte', 'Où ont lieu les cours', 
           .slice(0, 4);
       }
       if (mine !== seq) return;
+      afficher(brut, reps, docs, pages, true);
+    }
 
+    /** Affiche les résultats. « complet » : l'index des pages a répondu ; seul ce rendu est annoncé et compté. */
+    function afficher(brut: string, reps: Reponse[], docs: (readonly [number, Doc])[], pages: PagefindHit[], complet: boolean) {
       const total = (reps.length ? 1 : 0) + pages.length + docs.length;
       let h = `<div class="results-head"><span>${total ? `${total} résultat${total > 1 ? 's' : ''} pour « ${esc(brut)} »` : ''}</span>
         <div class="filters" role="group" aria-label="Filtrer par formation">${(['tout', 'cfc', 'afp'] as const).map((k) => `<button type="button" data-f="${k}" aria-pressed="${filtre === k}">${k === 'tout' ? 'Tout' : k.toUpperCase()}</button>`).join('')}</div></div>`;
@@ -119,6 +134,7 @@ const suggestions = ['AFP ou CFC', 'Diplôme adulte', 'Où ont lieu les cours', 
       const apparition = out.childElementCount === 0;
       out.innerHTML = h;
       out.toggleAttribute('data-apparition', apparition);
+      if (!complet) return;
       statut.textContent = total
         ? `${total} résultat${total > 1 ? 's' : ''}${reps.length ? ', dont une réponse directe' : ''}.`
         : 'Aucun résultat.';
@@ -143,6 +159,7 @@ const suggestions = ['AFP ou CFC', 'Diplôme adulte', 'Où ont lieu les cours', 
     }
 
     let timer: number | undefined;
+    input.addEventListener('focus', () => { void chargerPagefind(); }, { once: true });
     input.addEventListener('input', () => { clearTimeout(timer); timer = window.setTimeout(render, 120); });
     rootEl.querySelector('form')!.addEventListener('submit', (e) => { e.preventDefault(); render(); });
     out.addEventListener('click', (e) => {

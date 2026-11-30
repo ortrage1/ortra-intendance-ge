@@ -284,3 +284,12 @@ test('questionnaire : la question suivante arrive de droite, la précédente de 
   assert.match(quiz, /@keyframes quiz-avance[^}]*translateX\(12px\)/, 'question suivante : depuis la droite');
   assert.match(quiz, /@keyframes quiz-recule[^}]*translateX\(-12px\)/, 'question précédente : depuis la gauche');
 });
+
+test('recherche : réponses directes affichées sans attendre l’index des pages, index chargé dès qu’on touche le champ', () => {
+  const recherche = readFileSync(new URL('../src/components/Search.astro', import.meta.url), 'utf8');
+  assert.match(recherche, /input\.addEventListener\('focus', \(\) => \{ void chargerPagefind\(\); \}/, 'l’index se charge dès que le champ reçoit le focus');
+  const rendu = recherche.slice(recherche.indexOf('async function render()'));
+  const avant = rendu.indexOf('afficher(brut, reps, docs, [], false)');
+  const attente = rendu.indexOf('await chargerPagefind()');
+  assert.ok(avant > 0 && attente > 0 && avant < attente, 'les résultats locaux s’affichent avant d’attendre Pagefind');
+});

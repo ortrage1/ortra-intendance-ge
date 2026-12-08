@@ -1,0 +1,255 @@
+---
+// Page « Préparer l'examen » pour le CFC ou l'AFP : déroulement, où sont les points, exercices,
+// documents officiels et calculateur de note. Données : src/lib/examen.ts.
+import Base from '../layouts/Base.astro';
+import { EXAMEN_CFC, EXAMEN_AFP, pointsPour4 } from '../lib/examen';
+
+interface Props { id: 'cfc' | 'afp' }
+const { id } = Astro.props;
+const x = id === 'cfc' ? EXAMEN_CFC : EXAMEN_AFP;
+const autre = id === 'cfc' ? 'afp' : 'cfc';
+const NOMS = { A: 'Accueil', B: 'Service', C: 'Nettoyage', D: 'Linge', E: 'Organisation', N: 'Normes' } as const;
+const totalBlocs = (b: { points: number }[]) => b.reduce((n, y) => n + y.points, 0);
+const largeur = (n: number, de: number) => `${Math.round((n / de) * 1000) / 10}%`;
+// Épreuves qui dépendent d'un choix : seules celles-là ont un sélecteur dans le calculateur.
+const variantes = new Set(x.choix.flatMap((c) => c.options.map(([, e]) => e)));
+const nomComplet = id === 'cfc' ? 'gestionnaire en hôtellerie-intendance CFC' : 'employé·e en hôtellerie-intendance AFP';
+---
+<Base title={`Préparer l'examen ${x.sigle}`} description={`Examen final ${nomComplet} : déroulement, où sont les points, exercices d'entraînement, séries zéro officielles et calcul de la note.`}>
+  <article class="wrap page examen" data-pagefind-body data-pagefind-filter={`formation:${id}`}>
+    <nav class="crumbs" aria-label="Fil d'Ariane"><ol><li><a href="/">Accueil</a></li><li><a href="/examen/">L’examen</a></li><li aria-current="page">{x.sigle}</li></ol></nav>
+    <h1>Préparer l’examen final {x.sigle}</h1>
+    <p class="lede">Le travail pratique dure {x.duree}. Il compte pour <strong>60 % de la note finale</strong> et il faut au moins 4 pour réussir. Voici comment il se déroule, où se gagnent les points et comment vous entraîner avec les exemples officiels (séries zéro).</p>
+
+    <dl class="chiffres">
+      {x.positions.map((p) => (
+        <div><dt>{p.poids} %</dt><dd>Position {p.n} · {p.titre}, {p.duree}</dd></div>
+      ))}
+    </dl>
+    <div class="poids" aria-hidden="true">
+      {x.positions.map((p) => <span class={`pos-${p.n}`} style={`width:${p.poids}%`}>{p.titre} {p.poids} %</span>)}
+    </div>
+
+    <nav class="sommaire no-print" aria-label="Sur cette page">
+      {x.positions.map((p) => <a href={`#position-${p.n}`}>{p.titre}</a>)}
+      <a href="#calcul">Calculer ma note</a>
+    </nav>
+
+    <section aria-labelledby="t-jour">
+      <h2 id="t-jour">Le jour de l’examen</h2>
+      <p class="note">{id === 'cfc' ? 'Exemple de déroulement tiré des dispositions d’exécution. L’entretien peut avoir lieu jusqu’à deux semaines plus tard.' : 'Les durées de chaque partie, d’après la factsheet AFP. L’ordre peut changer selon le lieu d’examen.'}</p>
+      <ol class="journee">
+        {x.journee.map(([d, q]) => <li class:list={{ pause: q.startsWith('Pause') }}><span>{d}</span>{q}</li>)}
+      </ol>
+    </section>
+
+    {x.positions.map((p) => (
+      <section class="position" id={`position-${p.n}`} aria-labelledby={`t-pos-${p.n}`}>
+        <h2 id={`t-pos-${p.n}`}><span class="pos-n">Position {p.n}</span> {p.titre} <span class="pos-meta">{p.poids} % · {p.duree}</span></h2>
+        <p>{p.resume}</p>
+        {p.epreuves.map((e) => (
+          <article class="epreuve" id={e.id} aria-labelledby={`t-${e.id}`}>
+            <header>
+              <h3 id={`t-${e.id}`}>{e.titre}</h3>
+              <p class="ep-meta"><span>{e.duree}</span><span>{e.max} points</span><span><strong>Pour un 4 : {pointsPour4(e.max)} points</strong></span></p>
+            </header>
+            <p class="exemple"><strong>Dans la série zéro :</strong> {e.exemple}</p>
+            {e.blocs && (
+              <div class="points">
+                <h4>Où sont les points</h4>
+                <div class="pile" aria-hidden="true">
+                  {e.blocs.map((b) => <span class={`dom-${b.d}`} style={`width:${largeur(b.points, totalBlocs(e.blocs!))}`} title={`${b.nom} : ${b.points}`}>{b.points >= 4 ? b.points : ''}</span>)}
+                </div>
+                <ul class="blocs">
+                  {e.blocs.map((b) => <li><span class={`carre dom-${b.d}`} aria-hidden="true"></span><span class="b-nom">{b.nom}</span><span class="b-pts">{b.points} pts</span></li>)}
+                </ul>
+              </div>
+            )}
+            {!e.blocs && <p class="note">La grille de cette épreuve n’est pas encore publiée : la série zéro donne le maximum ({e.max} points) et les tâches.</p>}
+            {e.grosPoints && (
+              <div class="gros">
+                <h4>Les gros points</h4>
+                <ul>{e.grosPoints.map((g) => <li>{g}</li>)}</ul>
+              </div>
+            )}
+            {e.note && <p class="note">{e.note}</p>}
+            <div class="entrainement">
+              <h4>S’entraîner</h4>
+              <ul>{e.entrainement.map((t) => <li>{t}</li>)}</ul>
+            </div>
+            <p class="docs"><strong>Documents officiels :</strong> {e.docs.map((d, i) => <>{i > 0 && ' · '}<a href={d.url} target="_blank" rel="noopener">{d.label}</a></>)}</p>
+          </article>
+        ))}
+      </section>
+    ))}
+
+    <section class="calcul no-print" id="calcul" aria-labelledby="t-calcul">
+      <h2 id="t-calcul">Calculer ma note</h2>
+      <p>Entrez les points obtenus à un examen blanc, noté avec les grilles officielles. Chaque position reçoit une note calculée sur le total de ses points, comme le prévoient les dispositions d’exécution. Le résultat est une estimation.</p>
+      <form class="calc" data-calc>
+        {x.choix.map((c, i) => (
+          <label class="choix">{c.label}
+            <select data-choix={i}>{c.options.map(([l, e]) => <option value={e}>{l}</option>)}</select>
+          </label>
+        ))}
+        {x.positions.map((p) => (
+          <fieldset data-position={p.n} data-poids={p.poids}>
+            <legend>Position {p.n} · {p.titre} ({p.poids} %)</legend>
+            {p.epreuves.map((e) => (
+              <label data-epreuve={e.id} data-variante={variantes.has(e.id) ? '' : undefined}>
+                <span>{e.titre}</span>
+                <span class="champ"><input type="number" inputmode="decimal" min="0" max={e.max} step={e.demiPoints ? '0.5' : '1'} data-max={e.max} /> / {e.max}</span>
+              </label>
+            ))}
+            <p class="res">Note : <output data-note-pos={p.n}>–</output></p>
+          </fieldset>
+        ))}
+        <div class="totaux">
+          <p class="tpp">Note du travail pratique : <output data-tpp>–</output></p>
+          <label><span>Culture générale (note)</span><span class="champ"><input type="number" inputmode="decimal" min="1" max="6" step="0.1" data-cg /></span></label>
+          <label><span>Note d’expérience (moyenne de l’école)</span><span class="champ"><input type="number" inputmode="decimal" min="1" max="6" step="0.1" data-exp /></span></label>
+          <p class="tpp">Note globale : <output data-globale>–</output></p>
+          <p class="verdict" data-verdict aria-live="polite"></p>
+        </div>
+      </form>
+      <p class="note">Pour réussir : au moins 4 au travail pratique et au moins 4 de note globale (60 % pratique, 20 % culture générale, 20 % expérience). Pour les adultes sans note d’expérience (article 32), le calcul change : voir <a href="/reponses/examen-final/">L’examen final</a>.</p>
+    </section>
+
+    <p class="suite no-print"><a href="/examen/">Conseils pour tous les candidats</a> · <a href={`/examen/${autre}/`}>L’examen {autre.toUpperCase()}</a> · <a href={id === 'cfc' ? '/former/guide-formateur/' : '/former/guide-formateur-afp/'}>Guide du formateur {x.sigle}</a> · <a href="/reponses/echec-examen/">En cas d’échec</a></p>
+
+    <aside class="source" aria-label="Source">
+      <p><strong>Sources :</strong> <a href={x.dispositions.url} target="_blank" rel="noopener">{x.dispositions.label}</a>, factsheet {x.sigle} (mai 2025), séries zéro et grilles d’évaluation publiées par Hotel &amp; Gastro formation Suisse sur la <a href="https://hotelgastro.ch/fr/ausbildung/hotellerie-intendance-afp-cfc/" target="_blank" rel="noopener">page de l’hôtellerie-intendance</a>. Les points par thème additionnent les critères des grilles de la série zéro ; les épreuves réelles changent chaque année. La convocation et les directives de la commission d’examen font foi.</p>
+    </aside>
+  </article>
+</Base>
+
+<script>
+  // Calculateur : barème fédéral linéaire (note = points / max × 5 + 1, arrondie au demi-point),
+  // note de position sur le total des points de la position, moyennes arrondies au dixième.
+  const form = document.querySelector<HTMLFormElement>('[data-calc]');
+  if (form) {
+    const demi = (n: number) => Math.round(n * 2) / 2;
+    const dixieme = (n: number) => Math.round(n * 10) / 10;
+    const virgule = (n: number) => n.toFixed(1).replace('.', ',');
+    const choisies = () => new Set([...form.querySelectorAll<HTMLSelectElement>('[data-choix]')].map((s) => s.value));
+    const afficherVariantes = () => {
+      const ok = choisies();
+      form.querySelectorAll<HTMLElement>('[data-variante]').forEach((l) => { l.hidden = !ok.has(l.dataset.epreuve!); });
+    };
+    const calculer = () => {
+      let tpp = 0; let complet = true;
+      form.querySelectorAll<HTMLFieldSetElement>('[data-position]').forEach((fs) => {
+        let pts = 0; let max = 0; let vide = false;
+        fs.querySelectorAll<HTMLLabelElement>('[data-epreuve]').forEach((l) => {
+          if (l.hidden) return;
+          const input = l.querySelector('input')!;
+          const m = Number(input.dataset.max);
+          if (input.value === '') { vide = true; return; }
+          pts += Math.min(Math.max(Number(input.value), 0), m); max += m;
+        });
+        const out = fs.querySelector('output')!;
+        if (vide || max === 0) { out.textContent = '–'; complet = false; return; }
+        const note = demi((pts / max) * 5 + 1);
+        out.textContent = virgule(note);
+        tpp += (note * Number(fs.dataset.poids)) / 100;
+      });
+      const outTpp = form.querySelector('[data-tpp]')!;
+      const outGlob = form.querySelector('[data-globale]')!;
+      const verdict = form.querySelector('[data-verdict]')!;
+      if (!complet) { outTpp.textContent = '–'; outGlob.textContent = '–'; verdict.textContent = ''; return; }
+      const noteTpp = dixieme(tpp);
+      outTpp.textContent = virgule(noteTpp);
+      const cg = Number(form.querySelector<HTMLInputElement>('[data-cg]')!.value);
+      const ex = Number(form.querySelector<HTMLInputElement>('[data-exp]')!.value);
+      if (!cg || !ex) {
+        outGlob.textContent = '–';
+        verdict.textContent = noteTpp >= 4 ? 'Travail pratique : au moins 4, condition remplie.' : 'Travail pratique sous 4 : l’examen ne serait pas réussi.';
+        return;
+      }
+      const globale = dixieme(noteTpp * 0.6 + cg * 0.2 + ex * 0.2);
+      outGlob.textContent = virgule(globale);
+      verdict.textContent = noteTpp >= 4 && globale >= 4 ? 'Les deux conditions sont remplies : examen réussi selon cette estimation.' : 'Une condition n’est pas remplie : examen non réussi selon cette estimation.';
+    };
+    form.addEventListener('input', calculer);
+    form.addEventListener('change', () => { afficherVariantes(); calculer(); });
+    form.addEventListener('submit', (ev) => ev.preventDefault());
+    afficherVariantes();
+  }
+</script>
+
+<style>
+  .page { padding-block: 40px 0; max-width: 62rem }
+  .lede { font-size: 1.12rem; color: var(--muted); max-width: 66ch }
+  .lede strong { color: var(--ink) }
+  .examen > section { margin-top: 44px }
+  .note { color: var(--muted); font-size: .92rem; max-width: 72ch }
+  .carre { display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: var(--dom); flex: none }
+  .dom-N { --dom: var(--line) }
+
+  .chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(11em, 1fr)); gap: 14px; margin: 24px 0 0 }
+  .chiffres div { border-top: 3px solid var(--ink); padding-top: 8px }
+  .chiffres dt { font-family: var(--f-display); font-weight: 800; font-size: 2.1rem; line-height: 1 }
+  .chiffres dd { margin: 4px 0 0; font-size: .95rem; color: var(--muted) }
+  .poids { display: flex; gap: 2px; height: 36px; margin-top: 14px; border-radius: 8px; overflow: hidden }
+  .poids span { display: flex; align-items: center; justify-content: center; padding: 0 6px; font-size: .82rem; font-weight: 700; color: var(--surface); white-space: nowrap; overflow: hidden }
+  .pos-1 { background: var(--dA) } .pos-2 { background: var(--dC) } .pos-3 { background: var(--dE) }
+
+  .sommaire { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px }
+  .sommaire a { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 14px; font-weight: 700; color: var(--accent); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; text-decoration: none; transition: scale var(--dur-fast) var(--ease) }
+  @media (hover: hover) { .sommaire a:hover { border-color: var(--accent) } }
+  .sommaire a:active { scale: .97 }
+
+  .journee { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; max-width: 40rem }
+  .journee li { display: grid; grid-template-columns: 5.5em minmax(0, 1fr); gap: 12px; padding: 8px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px }
+  .journee li span { font-weight: 800; font-variant-numeric: tabular-nums }
+  .journee .pause { background: transparent; border-style: dashed; color: var(--muted) }
+
+  .position { scroll-margin-top: 16px }
+  .position h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px }
+  .pos-n { font-size: .8rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--accent) }
+  .pos-meta { font-size: 1rem; font-weight: 600; color: var(--muted) }
+  .position > p { max-width: 70ch }
+  .epreuve { margin-top: 18px; padding: 20px 22px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); scroll-margin-top: 16px }
+  .epreuve h3 { margin: 0; font-size: 1.25rem }
+  .ep-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 4px 0 0; color: var(--muted) }
+  .ep-meta strong { color: var(--ink) }
+  .exemple { margin: 12px 0 0; max-width: 72ch }
+  .epreuve h4 { margin: 18px 0 8px; font-size: .9rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted) }
+  .pile { display: flex; height: 30px; gap: 2px; border-radius: 6px; overflow: hidden }
+  .pile span { display: flex; align-items: center; justify-content: center; min-width: 0; font-size: .82rem; font-weight: 700; color: var(--surface); background: var(--dom) }
+  .blocs { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 4px 20px; font-size: .94rem }
+  .blocs li { display: flex; align-items: center; gap: 8px; padding: 3px 0; border-bottom: 1px solid var(--line) }
+  .b-nom { flex: 1 }
+  .b-pts { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap }
+  .gros { padding: 12px 16px; margin-top: 16px; background: var(--soft); border-radius: 12px }
+  .gros h4 { margin-top: 0 }
+  .gros ul, .entrainement ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 4px }
+  .docs { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: .94rem }
+
+  .calcul { padding: 22px; background: var(--soft); border-radius: var(--radius) }
+  .calc { display: grid; gap: 14px; margin-top: 12px }
+  .calc fieldset { margin: 0; padding: 12px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px }
+  .calc legend { padding: 0 6px; font-weight: 800 }
+  .calc label { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; padding: 6px 0 }
+  .calc label[hidden] { display: none }
+  .champ { display: inline-flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums }
+  .calc input, .calc select { font: inherit; min-height: var(--tap); padding: 0 10px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px }
+  .calc input { width: 6.5em }
+  .calc input:focus-visible, .calc select:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px }
+  .choix { font-weight: 700 }
+  .res, .tpp { margin: 6px 0 0; font-weight: 700 }
+  .calc output { font-family: var(--f-display); font-size: 1.3rem; font-variant-numeric: tabular-nums }
+  .totaux { padding: 12px 16px; background: var(--surface); border: 2px solid var(--accent); border-radius: 12px }
+  .verdict { margin: 8px 0 0; font-weight: 700 }
+
+  .suite { margin-top: 36px; font-weight: 600 }
+  .source { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); font-size: .92rem; color: var(--muted) }
+
+  @media (max-width: 560px) { .epreuve, .calcul { padding: 16px } }
+  @media print {
+    .no-print, .crumbs, .suite { display: none !important }
+    .page { padding: 0; max-width: none }
+    .epreuve { break-inside: avoid }
+    .pile span, .poids span, .carre { -webkit-print-color-adjust: exact; print-color-adjust: exact }
+  }
+</style>

@@ -45,4 +45,6 @@ Les poids se rapportent à la note de travail pratique. Au CFC, la partie accuei
 
 **Documents de référence.** Les dispositions d'exécution détaillent le déroulement : [CFC](https://hotelgastro.ch/wp-content/uploads/2026/02/01_Dispositions_dexecution_relatives_a_la_procedure_de_qualification_avec_examen_final-1.pdf) · [AFP](https://hotelgastro.ch/wp-content/uploads/2026/02/01_Dispositions_dexecution_relatives_a_la_procedure_de_qualification_avec_examen_final.pdf). Le guide de l'entretien professionnel prépare à l'oral : [CFC](https://hotelgastro.ch/wp-content/uploads/2026/10/Guide-de-lentretien-prof.-CFC.pdf) · [AFP](https://hotelgastro.ch/wp-content/uploads/2026/02/02_Guide_de_lentretien_professionnel.pdf).
 
+**Se préparer.** La rubrique [Préparer l'examen final](/examen/) montre où sont les points, épreuve par épreuve, avec des exercices et un calculateur de note.
+
 **S'entraîner avec les séries zéro.** Ce sont des exemples d'examen, avec les consignes pour le candidat et pour les expert·es. Elles sont publiées par Hotel & Gastro formation Suisse, sur la [page de l'hôtellerie-intendance](https://hotelgastro.ch/fr/ausbildung/hotellerie-intendance-afp-cfc/), et la série zéro AFP est aussi dans la bibliothèque.

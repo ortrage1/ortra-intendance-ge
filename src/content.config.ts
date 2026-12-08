@@ -16,6 +16,8 @@ const reponses = defineCollection({
     resume: z.string(),
     motsCles: z.array(z.string()).default([]),
     formation,
+    // Affiche en tête un choix CFC / AFP qui masque, dans les tableaux, la colonne de l'autre diplôme.
+    choixFormation: z.boolean().default(false),
     public: z.array(z.enum(['decouvrir', 'reconversion', 'former', 'evaluer'])).default([]),
     // Rubrique du menu où la fiche apparaît (pages « Les métiers », « Se former »…).
     rubrique: z.enum(RUBRIQUES).optional(),

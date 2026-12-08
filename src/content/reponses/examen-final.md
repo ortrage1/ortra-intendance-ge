@@ -3,6 +3,7 @@ titre: "L'examen final (procédure de qualification)"
 resume: "L'examen comprend un travail pratique, avec un entretien professionnel, et la culture générale. Pour les apprentis s'ajoute une note d'expérience ; pour les adultes en article 32, il n'y en a pas et le calcul change."
 motsCles: ["série zéro", "séries zéro", "exemple d'examen", "s'entraîner", "examen", "examen final", "procédure de qualification", "PQ", "notes", "grille", "évaluation", "entretien professionnel", "travail pratique", "TPP", "expert", "série zéro", "note d'expérience", "culture générale", "article 32", "adulte", "réussite"]
 formation: les-deux
+choixFormation: true
 public: [evaluer, former, reconversion]
 rubrique: evaluer
 aussiDans: [apprentis]
@@ -37,13 +38,19 @@ statut: verifie
 | Entretien | 30 min | 30 min | 20 % |
 | **Total** | **6 h** | **4 h 30** | |
 
-Les poids se rapportent à la note de travail pratique. Au CFC, la partie accueil et service comprend le domaine spécifique. Au CFC, le dossier de formation peut servir d'aide pendant l'examen.
+Les poids se rapportent à la note de travail pratique. Au CFC, la partie accueil et service comprend l'option du contrat (domaine spécifique). Le dossier de formation peut servir d'aide pendant l'examen, au CFC comme à l'AFP.
 
 **Pour réussir**, il faut à la fois une note de travail pratique d'au moins 4 et une note globale d'au moins 4.
 
 **Quelles règles s'appliquent à vous ?** Les règles ci-dessus s'appliquent aux examens dès le 1er janvier 2026 pour l'AFP et dès le 1er janvier 2027 pour le CFC. Les personnes formées selon l'ancien droit, ou qui répètent l'examen, sont expliquées dans [Où trouver le plan de formation ?](/reponses/plan-de-formation/).
 
-**Documents de référence.** Les dispositions d'exécution détaillent le déroulement : [CFC](https://hotelgastro.ch/wp-content/uploads/2026/02/01_Dispositions_dexecution_relatives_a_la_procedure_de_qualification_avec_examen_final-1.pdf) · [AFP](https://hotelgastro.ch/wp-content/uploads/2026/02/01_Dispositions_dexecution_relatives_a_la_procedure_de_qualification_avec_examen_final.pdf). Le guide de l'entretien professionnel prépare à l'oral : [CFC](https://hotelgastro.ch/wp-content/uploads/2026/10/Guide-de-lentretien-prof.-CFC.pdf) · [AFP](https://hotelgastro.ch/wp-content/uploads/2026/02/02_Guide_de_lentretien_professionnel.pdf).
+**Documents de référence**
+
+| Document | CFC | AFP |
+|---|---|---|
+| Dispositions d'exécution : le déroulement de l'examen | [PDF CFC](https://hotelgastro.ch/wp-content/uploads/2026/02/01_Dispositions_dexecution_relatives_a_la_procedure_de_qualification_avec_examen_final-1.pdf) | [PDF AFP](https://hotelgastro.ch/wp-content/uploads/2026/02/01_Dispositions_dexecution_relatives_a_la_procedure_de_qualification_avec_examen_final.pdf) |
+| Guide de l'entretien professionnel | [PDF CFC](https://hotelgastro.ch/wp-content/uploads/2026/10/Guide-de-lentretien-prof.-CFC.pdf) | [PDF AFP](https://hotelgastro.ch/wp-content/uploads/2026/02/02_Guide_de_lentretien_professionnel.pdf) |
+| Où sont les points, exercices et calcul de la note | [L'examen CFC](/examen/cfc/) | [L'examen AFP](/examen/afp/) |
 
 **Se préparer.** La rubrique [Préparer l'examen final](/examen/) montre où sont les points, épreuve par épreuve, avec des exercices et un calculateur de note.
 

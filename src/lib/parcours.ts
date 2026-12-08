@@ -34,11 +34,15 @@ export const PROFILS: ProfilParcours[] = [
   { id: 'entreprise', label: 'Mon entreprise veut former', detail: 'Hôtel, EMS, hôpital, foyer, crèche', rubrique: '/former/', themes: [
     { id: 'commencer', label: 'Devenir entreprise formatrice', detail: 'Le rôle, les devoirs, l’autorisation de former' },
     { id: 'engager', label: 'Engager un apprenti', detail: 'Recruter, signer le contrat, le salaire' },
-    { id: 'preparer', label: 'Préparer la formation', detail: 'Programme, départements, dossier numérique' },
+    { id: 'preparer', label: 'Préparer la formation', detail: 'Programme, départements, dossier numérique', liens: [
+      { href: '/former/guide-formateur/', label: 'Le guide du formateur CFC', resume: 'Semestre par semestre : où placer l’apprenti, quoi enseigner, quels mandats. En ligne ou à imprimer.' },
+    ] },
     { id: 'accompagner', label: 'Me faire accompagner', detail: 'Mentorat de l’OFPC, rendez-vous des formateurs' },
   ] },
   { id: 'formateur', label: 'Je forme déjà un apprenti', detail: 'Formatrice, formateur en entreprise', rubrique: '/former/', themes: [
-    { id: 'suivi', label: 'Le suivi au quotidien' },
+    { id: 'suivi', label: 'Le suivi au quotidien', liens: [
+      { href: '/former/guide-formateur/', label: 'Le guide du formateur CFC', resume: 'Semestre par semestre : où placer l’apprenti, quoi enseigner, quels mandats. En ligne ou à imprimer.' },
+    ] },
     { id: 'contrat', label: 'Contrat, horaires et frais' },
     { id: 'difficulte', label: 'Un apprenti en difficulté' },
     { id: 'examen', label: "L'examen final" },

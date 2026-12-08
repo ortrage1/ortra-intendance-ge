@@ -25,6 +25,7 @@ const housekeeping = tot.find((t) => t.d === 'C')!.semaines;
 
     <div class="actions no-print">
       <button type="button" class="btn" data-imprimer>Imprimer ou enregistrer en PDF</button>
+      {id === 'cfc' && <a class="btn btn-ghost" href="/former/guide-formateur/">Guide du formateur, semestre par semestre</a>}
       <a class="btn btn-ghost" href={`/former/repere-${id === 'cfc' ? 'afp' : 'cfc'}/`}>Voir les repères {autre.sigle}</a>
     </div>
 

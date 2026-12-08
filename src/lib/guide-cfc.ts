@@ -227,3 +227,42 @@ export const JARGON: [string, string][] = [
   ['Documents de référence', 'Des situations types, 5 établissements fictifs (hôpital, hôtels, home…) et des listes de machines, boissons et mets, nettoyages et réparations. Les mandats s’appuient dessus.'],
   ['QP · TPP', 'Procédure de qualification (l’examen final) · travail pratique prescrit (les 6 heures sur le terrain).'],
 ];
+
+/** Tout ce qu'une page « guide du formateur » affiche, pour une formation. */
+export interface Guide {
+  id: 'cfc' | 'afp';
+  objectifs: Record<string, [string, string]>;
+  /** Objectifs réservés à une option du contrat ; vide si la formation n'a pas d'option. */
+  optionDe: Record<string, Option>;
+  semestres: SemestreGuide[];
+  paperasse: (n: number) => [string, string][];
+  routine: typeof ROUTINE;
+  examen: {
+    duree: string;
+    /** Texte HTML simple (strong). */
+    texte: string;
+    temps: { minutes: number; quoi: string; d: 'A' | 'B' | 'C' | 'D' | 'E' }[];
+    poids: { part: number; quoi: string }[];
+    conseil: string;
+  };
+  equipement: [string, string?][];
+  jargon: [string, string][];
+}
+
+export const GUIDE_CFC: Guide = {
+  id: 'cfc',
+  objectifs: OBJECTIFS,
+  optionDe: OPTION_DE,
+  semestres: SEMESTRES,
+  paperasse,
+  routine: ROUTINE,
+  examen: {
+    duree: '6 heures',
+    texte: 'Le travail pratique (TPP) compte pour 60 % de la note finale et c’est une <strong>note éliminatoire</strong> : insuffisante, l’apprenti échoue. Il reçoit plusieurs mandats qu’il planifie et exécute. Dans la partie nettoyage ou linge, il doit aussi <strong>instruire quelqu’un</strong>.',
+    temps: EXAMEN_TEMPS as Guide['examen']['temps'],
+    poids: EXAMEN_POIDS,
+    conseil: 'Le <strong>dossier de formation est autorisé</strong> pendant l’examen : bien tenu pendant 3 ans, c’est une vraie préparation. Entraînez l’apprenti à instruire un collègue : c’est exigé à l’examen et au programme dès le semestre 4.',
+  },
+  equipement: EQUIPEMENT,
+  jargon: JARGON,
+};

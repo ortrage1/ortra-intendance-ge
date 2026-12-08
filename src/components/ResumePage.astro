@@ -1,0 +1,241 @@
+---
+// « La formation en résumé » : le CFC ou l'AFP en une page, pour les RH, les parents et toute personne
+// qui découvre le métier. Chiffres calculés à partir des repères (src/content/reperes/*.json),
+// textes dans src/lib/resume-formation.ts.
+import Base from '../layouts/Base.astro';
+import { getEntry } from 'astro:content';
+import { totaux, semainesDu, type Domaine } from '../lib/reperes';
+import { RESUME_CFC, RESUME_AFP } from '../lib/resume-formation';
+
+interface Props { id: 'cfc' | 'afp' }
+const { id } = Astro.props;
+const t = id === 'cfc' ? RESUME_CFC : RESUME_AFP;
+const r = (await getEntry('reperes', id))!.data;
+const tot = totaux(r).sort((a, b) => b.semaines - a.semaines);
+const totalSemaines = tot.reduce((n, x) => n + x.semaines, 0);
+const nbMandats = r.semestres.reduce((n, s) => n + s.mandats.length, 0);
+const joursCie = r.cie.reduce((n, c) => n + c.jours, 0);
+const parSemestre = r.semestres.map((s) => ({ s, parts: semainesDu(s), total: semainesDu(s).reduce((a, [, n]) => a + n, 0) }));
+const maxSemestre = Math.max(...parSemestre.map((p) => p.total));
+const pctDe = (n: number, de: number) => Math.round((n / de) * 100);
+const largeur = (n: number, de: number) => `${Math.round((n / de) * 1000) / 10}%`;
+const SECTEURS = t.secteurs;
+const COURT: Record<Domaine, string> = { A: 'Accueil', B: 'Service', C: 'Nettoyage', D: 'Linge', E: 'Organisation' };
+const autre = id === 'cfc' ? 'afp' : 'cfc';
+---
+<Base title={`La formation ${r.sigle} en résumé`} description={`${r.titre} en une page : ${t.ans} ans, environ ${totalSemaines} semaines en entreprise réparties par secteur, ${nbMandats} mandats pratiques, examen pratique de ${t.examenHeures}.`}>
+  <article class="wrap page resume" data-pagefind-body data-pagefind-filter={`formation:${id}`}>
+    <nav class="crumbs" aria-label="Fil d'Ariane"><ol><li><a href="/">Accueil</a></li><li><a href="/metiers/">Les métiers</a></li><li><a href={`/metiers/${id}/`}>{r.sigle}</a></li><li aria-current="page">En résumé</li></ol></nav>
+    <h1>{t.titre}</h1>
+    <p class="lede" set:html={t.lede} />
+
+    <dl class="chiffres">
+      <div><dt>{t.ans} ans</dt><dd>{r.semestres.length} semestres, titre fédéral ({r.sigle})</dd></div>
+      <div><dt>3 lieux</dt><dd>entreprise, école, cours interentreprises</dd></div>
+      <div><dt>{totalSemaines}</dt><dd>semaines environ en entreprise, réparties par secteur</dd></div>
+      <div><dt>{nbMandats}</dt><dd>travaux guidés (mandats pratiques) dans l’entreprise</dd></div>
+      <div><dt>{t.examenHeures}</dt><dd>d’examen pratique final</dd></div>
+    </dl>
+
+    <div class="actions no-print">
+      <button type="button" class="btn" data-imprimer>Imprimer ou enregistrer en PDF</button>
+      <a class="btn btn-ghost" href={id === 'cfc' ? '/former/guide-formateur/' : '/former/guide-formateur-afp/'}>Vous formez ? Le guide du formateur {r.sigle}</a>
+    </div>
+
+    <section class="temps" aria-labelledby="t-temps">
+      <h2 id="t-temps">Où l’apprenti passe son temps dans l’entreprise</h2>
+      <p set:html={t.temps} />
+      <div class="total" aria-hidden="true">
+        {tot.map((x) => <span class={`dom-${x.d}`} style={`width:${largeur(x.semaines, totalSemaines)}`}>{pctDe(x.semaines, totalSemaines)} %</span>)}
+      </div>
+      <ul class="legende">
+        {tot.map((x) => <li><span class={`carre dom-${x.d}`} aria-hidden="true"></span>{SECTEURS[x.d as Exclude<Domaine, 'E'>].nom} : {pctDe(x.semaines, totalSemaines)} % ({x.semaines} semaines)</li>)}
+      </ul>
+      <ol class="semestres">
+        {parSemestre.map(({ s, parts, total }) => (
+          <li>
+            <span class="sem-nom"><strong>Semestre {s.numero}</strong><span>année {Math.ceil(s.numero / 2)} · {total} sem.</span></span>
+            <span class="sem-barre">
+              <span class="pile" aria-hidden="true" style={`width:${largeur(total, maxSemestre)}`}>
+                {parts.map(([d, n]) => <span class={`dom-${d}`} style={`width:${largeur(n, total)}`}>{n >= 3 ? n : ''}</span>)}
+              </span>
+              <span class="sem-texte">{parts.map(([d, n], i) => <>{i > 0 && ' · '}{COURT[d]} {n} sem.</>)}</span>
+            </span>
+          </li>
+        ))}
+      </ol>
+      <p class="note">Les semaines sont des ordres de grandeur officiels (« env. »). {id === 'cfc' && 'Le dernier semestre est plus court à cause de l’examen. '}Pour le linge, l’entreprise peut répartir le temps à sa façon : la répartition officielle est une recommandation.</p>
+    </section>
+
+    <section aria-labelledby="t-secteurs">
+      <h2 id="t-secteurs">Les 4 secteurs, en mots simples</h2>
+      <div class="secteurs">
+        {tot.map((y) => {
+          const x = SECTEURS[y.d as Exclude<Domaine, 'E'>];
+          return (
+            <div class={`dom-${y.d}`}>
+              <h3>{x.nom} · {pctDe(y.semaines, totalSemaines)} %</h3>
+              <p>{x.texte}</p>
+              <p class="eg">Concrètement : {x.exemple}</p>
+            </div>
+          );
+        })}
+      </div>
+      <div class="fil dom-E">
+        <h3>Et un fil rouge : l’organisation</h3>
+        <p set:html={t.fil} />
+      </div>
+    </section>
+
+    <div class="deux">
+      <section aria-labelledby="t-annees">
+        <h2 id="t-annees">Les {t.ans} années</h2>
+        <ol class="annees">
+          {t.annees.map((a) => <li><b set:html={a.n} /><span><strong>{a.titre}</strong> {a.texte}</span></li>)}
+        </ol>
+        <div class="boite">
+          <h3>{t.encadre.titre}</h3>
+          <p set:html={t.encadre.texte} />
+        </div>
+      </section>
+
+      <section aria-labelledby="t-entreprise">
+        <h2 id="t-entreprise">Ce que l’entreprise doit faire</h2>
+        <div class="boite">
+          <ul>
+            {t.entreprise.map((e) => <li set:html={e} />)}
+            <li>Libérer l’apprenti pour l’<strong>école professionnelle</strong> (100 leçons par semestre) et les <strong>{r.cie.length} cours interentreprises</strong> ({joursCie} jours en tout).</li>
+          </ul>
+        </div>
+        {t.equipement && (
+          <div class="boite">
+            <h3>L’équipement minimum exigé</h3>
+            <p set:html={t.equipement} />
+          </div>
+        )}
+      </section>
+    </div>
+
+    <section class="examen" aria-labelledby="t-examen">
+      <div>
+        <h2 id="t-examen">L’examen final</h2>
+        <p set:html={t.examen[0]} />
+        <p><Fragment set:html={t.examen[1]} /> Voir <a href="/reponses/examen-final/">L’examen final</a>.</p>
+      </div>
+      <div>
+        <h3>Ce qui est évalué</h3>
+        <ul class="evalue">
+          {t.evalue.map((e) => (
+            <li>
+              <span class="ev-nom"><strong>{e.part} %</strong><span>{e.quoi}, {e.duree}</span></span>
+              <span class="ev-barre" aria-hidden="true"><span class={`dom-${e.d}`} style={`width:${largeur(e.part, 50)}`}></span></span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section aria-labelledby="t-mots">
+      <h2 id="t-mots">Les mots que vous entendrez</h2>
+      <dl class="mots">
+        {t.mots.map(([mot, sens]) => <div><dt>{mot}</dt><dd>{sens}</dd></div>)}
+      </dl>
+    </section>
+
+    <p class="suite no-print"><a href={`/metiers/${id}/`}>La fiche métier {r.sigle}</a> · <a href={`/metiers/${autre}/en-resume/`}>La formation {autre.toUpperCase()} en résumé</a> · <a href="/reponses/cfc-ou-afp/">Comparer le CFC et l’AFP</a> · <a href="/metiers/quiz/">Ce métier vous correspond-il ?</a></p>
+
+    <aside class="source" aria-label="Source">
+      <p><strong>Sources :</strong> <Fragment set:html={t.sources} /> (<a href={r.factsheet} target="_blank" rel="noopener">factsheet {r.sigle}</a>, {r.revision}). Les semaines par secteur sont des ordres de grandeur ; le texte officiel fait foi.</p>
+    </aside>
+  </article>
+</Base>
+
+<script>
+  document.querySelector<HTMLButtonElement>('[data-imprimer]')?.addEventListener('click', () => window.print());
+</script>
+
+<style>
+  .page { padding-block: 40px 0; max-width: 60rem }
+  .lede { font-size: 1.15rem; color: var(--muted); max-width: 62ch }
+  .resume section { margin-top: 44px }
+  .note { color: var(--muted); font-size: .92rem; margin-top: 14px; max-width: 70ch }
+
+  .chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5em, 1fr)); gap: 14px; margin: 24px 0 0 }
+  .chiffres div { border-top: 3px solid var(--ink); padding-top: 8px }
+  .chiffres dt { font-family: var(--f-display); font-weight: 800; font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.5rem); line-height: 1; font-variant-numeric: tabular-nums }
+  .chiffres dd { margin: 4px 0 0; font-size: .95rem; color: var(--muted) }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px }
+  .btn { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 18px; font: inherit; font-weight: 700; color: var(--accent-ink); background: var(--accent); border: 1px solid var(--accent); border-radius: 999px; text-decoration: none; cursor: pointer; transition: scale var(--dur-fast) var(--ease) }
+  .btn-ghost { color: var(--accent); background: transparent }
+  .btn:active { scale: .97 }
+
+  .temps { padding: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius) }
+  .total { display: flex; height: 52px; gap: 2px; border-radius: 8px; overflow: hidden; margin-top: 8px }
+  .total span, .pile span { display: flex; align-items: center; justify-content: center; min-width: 0; color: var(--surface); background: var(--dom); font-weight: 700; white-space: nowrap; overflow: hidden }
+  .legende { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 10px 0 0; padding: 0; font-size: .95rem }
+  .legende li { display: flex; align-items: center; gap: 8px }
+  .carre { width: 14px; height: 14px; border-radius: 3px; background: var(--dom); flex: none }
+  .semestres { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 12px }
+  .semestres li { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 12px; align-items: center }
+  .sem-nom { display: flex; flex-direction: column; line-height: 1.2 }
+  .sem-nom span { font-size: .88rem; color: var(--muted) }
+  .pile { display: flex; height: 30px; gap: 2px; border-radius: 6px; overflow: hidden }
+  .pile span { font-size: .85rem }
+  .sem-texte { display: block; margin-top: 3px; font-size: .85rem; color: var(--muted) }
+
+  .secteurs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14em), 1fr)); gap: 20px }
+  .secteurs > div { border-top: 6px solid var(--dom); padding-top: 10px }
+  .secteurs h3, .fil h3, .boite h3 { font-size: 1.1rem; margin: 0 0 6px }
+  .secteurs p { margin: 0 0 8px; font-size: .97rem }
+  .eg { color: var(--muted) }
+  .fil { margin-top: 22px; border-left: 6px solid var(--dom); padding: 4px 0 4px 16px }
+  .fil p { margin: 0; max-width: 70ch }
+
+  .deux { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 40px) }
+  @media (max-width: 760px) { .deux { grid-template-columns: minmax(0, 1fr) } }
+  .annees { list-style: none; margin: 0; padding: 0 }
+  .annees li { display: grid; grid-template-columns: 3.5em minmax(0, 1fr); gap: 12px; padding: 12px 0; border-top: 1px solid var(--line) }
+  .annees b { font-family: var(--f-display); font-weight: 800; font-size: 1.6rem; line-height: 1 }
+  .annees strong { font-weight: 700 }
+  .boite { margin-top: 14px; padding: 16px 18px; background: var(--soft); border-radius: 12px }
+  .deux section > .boite:first-of-type { margin-top: 0 }
+  .boite p { margin: 0 }
+  .boite ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 6px }
+
+  .examen { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 40px); padding: 22px; background: var(--soft); border-radius: var(--radius) }
+  @media (max-width: 760px) { .examen { grid-template-columns: minmax(0, 1fr) } }
+  .examen h2 { margin-bottom: 10px }
+  .examen p { max-width: 62ch }
+  .examen h3 { font-size: 1.1rem; margin: 0 0 10px }
+  .evalue { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px }
+  .ev-nom { display: flex; gap: 10px; align-items: baseline }
+  .ev-nom strong { font-family: var(--f-display); font-size: 1.3rem; min-width: 2.6em }
+  .ev-barre { display: block; height: 12px; margin-top: 4px; background: var(--surface); border-radius: 99px; overflow: hidden }
+  .ev-barre span { display: block; height: 100%; background: var(--dom); border-radius: 99px }
+
+  .mots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16em), 1fr)); gap: 12px 28px; margin: 0 }
+  .mots dt { font-family: var(--f-display); font-weight: 750 }
+  .mots dd { margin: 2px 0 0; font-size: .95rem; color: var(--muted) }
+
+  .suite { margin-top: 36px; font-weight: 600 }
+  .source { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); font-size: .92rem; color: var(--muted) }
+
+  @media (max-width: 560px) {
+    .semestres li { grid-template-columns: minmax(0, 1fr); gap: 4px }
+    .temps, .examen { padding: 18px 16px }
+  }
+  @media print {
+    .no-print { display: none !important }
+    .page { padding: 0; max-width: none }
+    .resume section { margin-top: 18px; break-inside: avoid }
+    .total span, .pile span, .carre, .ev-barre span, .secteurs > div, .fil { -webkit-print-color-adjust: exact; print-color-adjust: exact }
+  }
+</style>
+
+<style is:global>
+  @media print {
+    .site-head, .site-foot, .skip { display: none !important }
+    body { background: #fff !important; color: #000 !important }
+  }
+</style>

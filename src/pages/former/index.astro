@@ -8,12 +8,15 @@ import ResumeFormation from '../../components/ResumeFormation.astro';
     <nav class="crumbs" aria-label="Fil d'Ariane"><ol><li><a href="/">Accueil</a></li><li aria-current="page">Former</li></ol></nav>
     <h1>Former des apprentis</h1>
     <p class="lede">Hôtel, EMS, hôpital, foyer ou crèche : votre établissement peut former des gestionnaires et des employé·es en hôtellerie-intendance. Voici les étapes pour commencer, puis l'essentiel pour accompagner vos apprentis au quotidien.</p>
-    <a class="guide-appel" href="/former/guide-formateur/">
-      <span class="ga-sur">Outil pour les formateurs CFC</span>
-      <strong>Le guide du formateur, semestre par semestre</strong>
-      <span class="ga-texte">Où placer l'apprenti, quoi lui enseigner, quels mandats donner et quelle paperasse faire. À utiliser en ligne, à imprimer pour le poste ou à afficher au bureau.</span>
-      <span class="ga-go">Ouvrir le guide →</span>
-    </a>
+    <section class="guide-appel" aria-labelledby="t-guide">
+      <span class="ga-sur">Outil pour les formateurs</span>
+      <h2 id="t-guide">Le guide du formateur, semestre par semestre</h2>
+      <p class="ga-texte">Où placer l'apprenti, quoi lui enseigner, quels mandats donner et quelle paperasse faire. À utiliser en ligne, à imprimer pour le poste ou à afficher au bureau.</p>
+      <div class="ga-liens">
+        <a href="/former/guide-formateur/">Guide CFC <span>3 ans</span></a>
+        <a href="/former/guide-formateur-afp/">Guide AFP <span>2 ans</span></a>
+      </div>
+    </section>
     <section class="reperes" aria-labelledby="t-reperes">
       <h2 id="t-reperes">Repères pratiques</h2>
       <p>Où l'apprenti doit passer, combien de semaines dans chaque département, et les mandats de chaque semestre. À imprimer ou à garder sous la main.</p>
@@ -22,7 +25,7 @@ import ResumeFormation from '../../components/ResumeFormation.astro';
         <a href="/former/repere-afp/"><span class="badge afp">AFP</span><strong>Employé·e en hôtellerie-intendance</strong><span>2 ans, 4 semestres</span></a>
       </div>
     </section>
-    <ResumeFormation texte="Pour un service RH ou une direction qui découvre la formation : le CFC en une page, avec les obligations de l'entreprise et l'équipement minimum. À imprimer pour une séance." />
+    <ResumeFormation texte="Pour un service RH ou une direction qui découvre la formation : le CFC et l'AFP en une page, avec les obligations de l'entreprise. À imprimer pour une séance." />
     <RubriqueParcours profil="entreprise" rubrique="former" titre="Mon entreprise veut former" />
     <RubriqueParcours profil="formateur" rubrique="formateurs" titre="Vous formez déjà un apprenti" />
     <p class="more">Plans, programmes et grilles : tout est dans la <a href="/documents/">bibliothèque de documents</a>.</p>
@@ -33,14 +36,15 @@ import ResumeFormation from '../../components/ResumeFormation.astro';
   .page { padding-block: 40px 0 }
   .lede { font-size: 1.15rem; color: var(--muted); max-width: var(--measure) }
   .more { margin-top: 24px; color: var(--muted) }
-  .guide-appel { display: grid; gap: 4px; margin-top: 28px; padding: 22px; max-width: 52rem; color: var(--accent-ink); text-decoration: none; background: var(--accent); border-radius: var(--radius); transition: scale var(--dur-fast) var(--ease) }
-  .guide-appel:active { scale: .99 }
+  .guide-appel { display: grid; gap: 4px; margin-top: 28px; padding: 22px; max-width: 52rem; color: var(--accent-ink); background: var(--accent); border-radius: var(--radius) }
   .ga-sur { font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; opacity: .85 }
-  .guide-appel strong { font-family: var(--f-display); font-size: 1.45rem; line-height: 1.15 }
-  .ga-texte { max-width: 60ch }
-  .ga-go { margin-top: 6px; font-weight: 700; text-decoration: underline; text-underline-offset: .18em }
-  @media (hover: hover) { .guide-appel:hover .ga-go { text-decoration-thickness: 2px } }
-  .guide-appel:focus-visible { outline-offset: 4px }
+  .guide-appel h2 { margin: 0; font-size: 1.45rem; line-height: 1.15; color: inherit }
+  .ga-texte { margin: 0; max-width: 60ch }
+  .ga-liens { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px }
+  .ga-liens a { display: inline-flex; align-items: center; gap: 8px; min-height: var(--tap); padding: 0 18px; font-weight: 700; color: var(--accent); background: var(--accent-ink); border-radius: 999px; text-decoration: none; transition: scale var(--dur-fast) var(--ease) }
+  .ga-liens a span { font-weight: 500; opacity: .8 }
+  .ga-liens a:active { scale: .97 }
+  .ga-liens a:focus-visible { outline: 3px solid var(--accent-ink); outline-offset: 3px }
   .reperes { margin-top: 20px; padding: 20px 22px; background: var(--soft); border-radius: var(--radius); max-width: 52rem }
   .reperes h2 { margin: 0 0 6px; font-size: 1.3rem }
   .reperes p { margin: 0 }

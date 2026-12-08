@@ -1,39 +1,62 @@
 ---
-// Encadré « La formation en résumé » : quelques chiffres clés du CFC et un lien vers la page en une page.
-// Les chiffres viennent des repères CFC, comme la page elle-même.
+// Encadré « La formation en résumé » : chiffres clés du CFC et de l'AFP, avec un lien vers chaque page en une page.
+// Avec « id », un seul diplôme (fiche métier). Les chiffres viennent des repères, comme les pages elles-mêmes.
 import { getEntry } from 'astro:content';
 import { totaux } from '../lib/reperes';
+import { RESUME_CFC, RESUME_AFP } from '../lib/resume-formation';
 
-interface Props { texte?: string }
-const { texte = 'Les 3 ans du CFC sur une seule page : le temps passé dans chaque secteur, les étapes de chaque année et l’examen final.' } = Astro.props;
-const r = (await getEntry('reperes', 'cfc'))!.data;
-const semaines = totaux(r).reduce((n, t) => n + t.semaines, 0);
-const mandats = r.semestres.reduce((n, s) => n + s.mandats.length, 0);
+interface Props { id?: 'cfc' | 'afp'; texte?: string }
+const { id, texte = 'Chaque formation sur une seule page : le temps passé dans chaque secteur, les étapes de chaque année et l’examen final. À lire, imprimer ou partager.' } = Astro.props;
+const ids = id ? [id] : (['cfc', 'afp'] as const);
+const formations = await Promise.all(ids.map(async (f) => {
+  const r = (await getEntry('reperes', f))!.data;
+  const t = f === 'cfc' ? RESUME_CFC : RESUME_AFP;
+  return {
+    f,
+    sigle: r.sigle,
+    nom: f === 'cfc' ? 'Gestionnaire' : 'Employé·e',
+    chiffres: [
+      [`${t.ans} ans`, `${r.semestres.length} semestres`],
+      [String(totaux(r).reduce((n, x) => n + x.semaines, 0)), 'semaines en entreprise'],
+      [String(r.semestres.reduce((n, s) => n + s.mandats.length, 0)), 'mandats pratiques'],
+      [t.examenHeures, 'd’examen pratique'],
+    ],
+  };
+}));
 ---
-<aside class="resume-encadre" aria-labelledby="resume-encadre-titre">
+<aside class:list={['resume-encadre', { seul: !!id }]} aria-labelledby="resume-encadre-titre">
   <div class="re-texte">
-    <p class="re-sur">Gestionnaire CFC</p>
     <h2 id="resume-encadre-titre">La formation en résumé</h2>
     <p>{texte}</p>
-    <a class="re-lien" href="/metiers/cfc/en-resume/">Voir la formation en une page <span aria-hidden="true">→</span></a>
   </div>
-  <dl class="re-chiffres">
-    <div><dt>3 ans</dt><dd>en entreprise, à l’école et en cours</dd></div>
-    <div><dt>{semaines}</dt><dd>semaines environ en entreprise</dd></div>
-    <div><dt>{mandats}</dt><dd>mandats pratiques</dd></div>
-    <div><dt>6 h</dt><dd>d’examen pratique</dd></div>
-  </dl>
+  <div class="re-formations">
+    {formations.map((x) => (
+      <a class={`re-carte re-${x.f}`} href={`/metiers/${x.f}/en-resume/`}>
+        <span class="re-tete"><span class={`badge ${x.f}`}>{x.sigle}</span><strong>{x.nom}</strong></span>
+        <dl class="re-chiffres">
+          {x.chiffres.map(([v, l]) => <div><dt>{v}</dt><dd>{l}</dd></div>)}
+        </dl>
+        <span class="re-go">Voir {x.f === 'afp' ? 'l’AFP' : 'le CFC'} en une page <span aria-hidden="true">→</span></span>
+      </a>
+    ))}
+  </div>
 </aside>
 
 <style>
-  .resume-encadre { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px clamp(20px, 3vw, 40px); align-items: center; margin-top: 28px; padding: 22px; background: var(--surface); border: 1px solid var(--line); border-left: 6px solid var(--cfc); border-radius: var(--radius); max-width: 60rem }
-  @media (max-width: 720px) { .resume-encadre { grid-template-columns: minmax(0, 1fr); padding: 18px 16px } }
-  .re-sur { margin: 0 0 2px; font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--cfc) }
-  .resume-encadre h2 { margin: 0 0 6px; font-size: 1.35rem }
-  .re-texte p:not(.re-sur) { margin: 0; max-width: 46ch }
-  .re-lien { display: inline-flex; align-items: center; gap: 6px; min-height: var(--tap); margin-top: 6px; font-weight: 700 }
-  .re-chiffres { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0 }
-  .re-chiffres div { border-top: 3px solid var(--ink); padding-top: 6px }
-  .re-chiffres dt { font-family: var(--f-display); font-weight: 800; font-size: 1.7rem; line-height: 1; font-variant-numeric: tabular-nums }
-  .re-chiffres dd { margin: 3px 0 0; font-size: .88rem; color: var(--muted) }
+  .resume-encadre { margin-top: 28px; padding: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); max-width: 60rem }
+  .resume-encadre h2 { margin: 0 0 4px; font-size: 1.35rem }
+  .re-texte p { margin: 0; max-width: 60ch; color: var(--muted) }
+  .re-formations { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 14px; margin-top: 16px }
+  .re-carte { --c: var(--cfc); display: flex; flex-direction: column; gap: 12px; padding: 16px; color: var(--ink); text-decoration: none; background: var(--bg); border: 1px solid var(--line); border-left: 5px solid var(--c); border-radius: 12px; transition: border-color var(--dur-fast) var(--ease), scale var(--dur-fast) var(--ease) }
+  .re-afp { --c: var(--afp) }
+  @media (hover: hover) { .re-carte:hover { border-color: var(--c) } }
+  .re-carte:active { scale: .99 }
+  .re-tete { display: flex; align-items: center; gap: 10px }
+  .re-chiffres { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; margin: 0 }
+  .re-chiffres div { border-top: 2px solid var(--ink); padding-top: 4px }
+  .re-chiffres dt { font-family: var(--f-display); font-weight: 800; font-size: 1.5rem; line-height: 1.05; font-variant-numeric: tabular-nums }
+  .re-chiffres dd { margin: 2px 0 0; font-size: .85rem; color: var(--muted) }
+  .re-go { margin-top: auto; font-weight: 700; color: var(--accent); text-decoration: underline; text-underline-offset: .18em }
+  .seul .re-formations { grid-template-columns: minmax(0, 1fr) }
+  @media (min-width: 720px) { .seul { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 20px; align-items: center } .seul .re-formations { margin-top: 0 } }
 </style>

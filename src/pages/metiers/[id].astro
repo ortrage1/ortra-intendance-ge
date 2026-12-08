@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import SourceBox from '../../components/SourceBox.astro';
 import Illustration from '../../components/Illustration.astro';
+import ResumeFormation from '../../components/ResumeFormation.astro';
 
 export async function getStaticPaths() {
   const metiers = await getCollection('metiers');
@@ -26,6 +27,7 @@ const autre = metier.data.sigle === 'CFC' ? { href: '/metiers/afp/', label: 'Voi
     )}
     <Illustration nom={metier.data.formation === 'afp' ? 'afp' : 'cfc'} class="fiche-illu" />
     <div class="prose"><Content /></div>
+    {metier.data.sigle === 'CFC' && <ResumeFormation texte="Tout le CFC sur une seule page, à imprimer ou à partager : le temps dans chaque secteur, les 3 années, ce que fait l'entreprise et l'examen final." />}
     <p class="next"><a href="/reponses/cfc-ou-afp/">Comparer le CFC et l'AFP</a> · <a href={autre.href}>{autre.label}</a> · <a href="/metiers/quiz/">Faire le questionnaire (12 questions)</a></p>
     <SourceBox libelle={metier.data.source.libelle} url={metier.data.source.url} verifieLe={metier.data.verifieLe} />
   </article>

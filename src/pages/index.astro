@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import Search from '../components/Search.astro';
 import Illustration from '../components/Illustration.astro';
 import Parcours from '../components/Parcours.astro';
+import ResumeFormation from '../components/ResumeFormation.astro';
 import populaires from '../content/populaires.json';
 
 const reponses = (await getCollection('reponses')).sort((a, b) => a.data.ordre - b.data.ordre);
@@ -32,6 +33,7 @@ const badge = (f: string) => (f === 'les-deux' ? 'CFC·AFP' : f.toUpperCase());
   <section class="block">
     <div class="wrap">
       <Parcours />
+      <ResumeFormation />
     </div>
   </section>
 

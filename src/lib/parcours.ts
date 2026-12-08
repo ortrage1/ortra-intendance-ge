@@ -28,7 +28,9 @@ export const PROFILS: ProfilParcours[] = [
     { id: 'droits', label: 'Mon contrat et mes droits' },
     { id: 'formation', label: 'Mon dossier de formation', detail: 'WIGL, le rapport de chaque semestre, mes objectifs' },
     { id: 'horaires', label: 'Mes horaires et mes frais' },
-    { id: 'cours', label: "Les cours et l'examen" },
+    { id: 'cours', label: "Les cours et l'examen", liens: [
+      { href: '/examen/', label: 'Préparer l’examen final', resume: 'Où sont les points, les exemples officiels pour s’entraîner et le calcul de la note, CFC et AFP.' },
+    ] },
     { id: 'aide', label: "J'ai besoin d'aide" },
   ] },
   { id: 'entreprise', label: 'Mon entreprise veut former', detail: 'Hôtel, EMS, hôpital, foyer, crèche', rubrique: '/former/', themes: [
@@ -47,7 +49,9 @@ export const PROFILS: ProfilParcours[] = [
     ] },
     { id: 'contrat', label: 'Contrat, horaires et frais' },
     { id: 'difficulte', label: 'Un apprenti en difficulté' },
-    { id: 'examen', label: "L'examen final" },
+    { id: 'examen', label: "L'examen final", liens: [
+      { href: '/examen/', label: 'Préparer l’examen final', resume: 'Où sont les points, organiser un examen blanc avec les séries zéro, calculer la note.' },
+    ] },
   ] },
   { id: 'evaluer', label: 'Je suis expert·e ou commissaire', detail: 'Ou je souhaite le devenir', rubrique: '/evaluer/', themes: [
     { id: 'devenir', label: 'Devenir expert·e ou commissaire' },

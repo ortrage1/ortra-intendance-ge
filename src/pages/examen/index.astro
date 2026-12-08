@@ -1,0 +1,140 @@
+---
+// Rubrique « L'examen » : ce qui vaut pour le CFC et l'AFP, puis une page par diplôme.
+import Base from '../../layouts/Base.astro';
+import { EXAMEN_CFC, EXAMEN_AFP, pointsPour4 } from '../../lib/examen';
+
+const cartes = [EXAMEN_CFC, EXAMEN_AFP].map((x) => ({
+  id: x.id,
+  sigle: x.sigle,
+  nom: x.id === 'cfc' ? 'Gestionnaire, 3 ans' : 'Employé·e, 2 ans',
+  duree: x.duree,
+  // Épreuves pratiques d'un candidat : celles sans variante, plus une par choix (option, lieu de l'instruction).
+  epreuves: x.positions.filter((p) => p.n !== 3).reduce((n, p) => n + p.epreuves.filter((e) => !e.variante).length, 0) + x.choix.length,
+}));
+---
+<Base title="Préparer l'examen final" description="Préparer l'examen final CFC ou AFP en hôtellerie-intendance : comment les points sont donnés, où ils se gagnent, s'entraîner avec les séries zéro et calculer sa note.">
+  <div class="wrap page examen-hub" data-pagefind-body>
+    <nav class="crumbs" aria-label="Fil d'Ariane"><ol><li><a href="/">Accueil</a></li><li aria-current="page">L’examen</li></ol></nav>
+    <h1>Préparer l’examen final</h1>
+    <p class="lede">L’examen pratique se prépare comme un match : en connaissant les règles, en sachant où sont les points et en s’entraînant dans les conditions réelles. Cette rubrique s’appuie sur les exemples d’examen officiels (séries zéro) et leurs grilles d’évaluation.</p>
+
+    <div class="cartes">
+      {cartes.map((c) => (
+        <a class={`carte carte-${c.id}`} href={`/examen/${c.id}/`}>
+          <span class="tete"><span class={`badge ${c.id}`}>{c.sigle}</span><strong>{c.nom}</strong></span>
+          <span class="val">{c.duree}</span>
+          <span class="txt">de travail pratique, en {c.epreuves} épreuves et un entretien</span>
+          <span class="go">Préparer l’examen {c.sigle} →</span>
+        </a>
+      ))}
+    </div>
+
+    <section aria-labelledby="t-note">
+      <h2 id="t-note">Comment la note finale est calculée</h2>
+      <div class="formule" aria-hidden="true">
+        <span class="f-tpp" style="width:60%">Pratique 60 %</span><span class="f-cg" style="width:20%">Culture 20 %</span><span class="f-exp" style="width:20%">École 20 %</span>
+      </div>
+      <p>Le <strong>travail pratique</strong> compte pour 60 %, la <strong>culture générale</strong> pour 20 % et la <strong>note d’expérience</strong> (la moyenne de vos notes à l’école professionnelle) pour 20 %. Pour réussir, il faut <strong>au moins 4 au travail pratique</strong> et <strong>au moins 4 de note globale</strong>. Un travail pratique sous 4 fait échouer l’examen, même avec de très bonnes notes à l’école.</p>
+      <p>Le travail pratique lui-même a trois parties : accueil et service (30 %), nettoyage et linge (50 %), entretien professionnel (20 %). <strong>La moitié se joue donc au nettoyage et au linge.</strong></p>
+    </section>
+
+    <section aria-labelledby="t-points">
+      <h2 id="t-points">Comment les expert·es donnent les points</h2>
+      <div class="deux">
+        <div>
+          <p>Deux expert·es vous observent et remplissent une grille. Chaque ligne de la grille est un critère :</p>
+          <ul class="echelle">
+            <li><strong>Critères à 3 points</strong> : entièrement atteint 3, majoritairement 2, partiellement 1, pas atteint 0. Un travail incomplet rapporte encore des points.</li>
+            <li><strong>Critères à 1 point</strong> : fait ou pas fait. Ce sont souvent des gestes simples : se laver les mains, porter des gants, saluer.</li>
+            <li>À l’AFP, au nettoyage, les critères valent 2 points (complet), 1 (partiel) ou 0.</li>
+          </ul>
+        </div>
+        <div class="seuil">
+          <p class="gros-chiffre">55 à 58 %</p>
+          <p>des points suffisent pour un 4. La note suit un barème linéaire : par exemple {pointsPour4(54)} points sur 54, {pointsPour4(30)} sur 30, {pointsPour4(24)} sur 24 à l’entretien.</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="t-faciles">
+      <h2 id="t-faciles">Les points à ne jamais perdre</h2>
+      <p>Ils reviennent dans presque chaque épreuve et ne demandent aucune difficulté technique, seulement de l’attention.</p>
+      <ul class="faciles">
+        <li><strong>Les normes professionnelles, 3 points par épreuve</strong> : poste de travail rangé et propre ; politesse et termes techniques ; hygiène, sécurité, ergonomie, économie et écologie respectées.</li>
+        <li><strong>La présentation</strong> : tenue et chaussures propres, cheveux attachés, pas de bijoux, mains lavées avant, pendant et après.</li>
+        <li><strong>La protection</strong> : gants et chaussures fermées pour nettoyer, lunettes et gants pour doser la lessive, panneau d’avertissement sur un sol mouillé.</li>
+        <li><strong>Les machines</strong> : vérifier qu’elles marchent, les nettoyer et les ranger après usage, signaler une panne sur le bon formulaire.</li>
+        <li><strong>Les déchets</strong> : trier correctement, même en fin d’épreuve quand le temps presse.</li>
+        <li><strong>Contrôler son travail</strong> avant de dire « terminé » et corriger ce qui manque.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="t-regles">
+      <h2 id="t-regles">Les règles qui surprennent</h2>
+      <ul class="regles">
+        <li>La lecture des consignes <strong>compte dans le temps</strong> de l’épreuve. La visite des locaux, non.</li>
+        <li><strong>Vous choisissez l’ordre</strong> des exercices : commencez par ce qui doit tremper, sécher ou tourner en machine.</li>
+        <li>Les produits se dosent <strong>à la main</strong>.</li>
+        <li>La préparation et le rangement du poste font partie de l’examen.</li>
+        <li>Le <strong>dossier de formation</strong> et les documents des cours interentreprises sont en général autorisés : un dossier bien tenu est une vraie aide. Vérifiez votre convocation.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="t-entretien">
+      <h2 id="t-entretien">L’entretien professionnel en 5 conseils</h2>
+      <ol class="conseils">
+        <li><strong>Utilisez les 5 minutes de lecture</strong> : notez un mot-clé par sujet. Vous pouvez poser des questions de compréhension.</li>
+        <li><strong>Choisissez l’ordre</strong> des sujets : commencez par celui que vous maîtrisez le mieux.</li>
+        <li><strong>Répondez en phrases complètes</strong>, avec vos mots et les termes techniques : pas une liste de mots-clés.</li>
+        <li><strong>Expliquez le pourquoi</strong> : la sécurité, l’hygiène, le contrôle de qualité. C’est ce qui fait passer de 2 à 3 points.</li>
+        <li><strong>Un blanc n’est pas grave</strong> : prenez quelques secondes, ou proposez de revenir au sujet plus tard.</li>
+      </ol>
+      <p><a href="https://hotelgastro.ch/video-zum-fachgespraech-hotellerie-hauswirtschaft/" target="_blank" rel="noopener">Voir la vidéo officielle d’un entretien professionnel</a></p>
+    </section>
+
+    <section class="formateurs" aria-labelledby="t-form">
+      <h2 id="t-form">Pour les formatrices et formateurs : organiser un examen blanc</h2>
+      <ol>
+        <li>Choisissez une épreuve de la série zéro et préparez le matériel prévu.</li>
+        <li>Donnez la consigne et chronométrez, lecture comprise.</li>
+        <li>Notez avec la grille officielle, puis convertissez les points avec le calculateur de la page CFC ou AFP.</li>
+        <li>Débriefez critère par critère : les points perdus montrent ce qu’il reste à entraîner.</li>
+      </ol>
+    </section>
+
+    <p class="suite"><a href="/reponses/examen-final/">L’examen final en détail</a> · <a href="/reponses/echec-examen/">En cas d’échec</a> · <a href="https://hotelgastro.ch/fr/ausbildung/hotellerie-intendance-afp-cfc/" target="_blank" rel="noopener">Toutes les séries zéro (Hotel &amp; Gastro formation)</a></p>
+  </div>
+</Base>
+
+<style>
+  .page { padding-block: 40px 0; max-width: 60rem }
+  .lede { font-size: 1.12rem; color: var(--muted); max-width: 64ch }
+  .examen-hub > section { margin-top: 44px }
+  .examen-hub section p, .examen-hub li { max-width: 72ch }
+
+  .cartes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 14px; margin-top: 24px }
+  .carte { --c: var(--cfc); display: flex; flex-direction: column; gap: 6px; padding: 18px; color: var(--ink); text-decoration: none; background: var(--surface); border: 1px solid var(--line); border-left: 6px solid var(--c); border-radius: var(--radius); transition: border-color var(--dur-fast) var(--ease), scale var(--dur-fast) var(--ease) }
+  .carte-afp { --c: var(--afp) }
+  @media (hover: hover) { .carte:hover { border-color: var(--c) } }
+  .carte:active { scale: .99 }
+  .tete { display: flex; align-items: center; gap: 10px }
+  .val { margin-top: 6px; font-family: var(--f-display); font-weight: 800; font-size: 2.2rem; line-height: 1 }
+  .txt { color: var(--muted) }
+  .go { margin-top: 8px; font-weight: 700; color: var(--accent); text-decoration: underline; text-underline-offset: .18em }
+
+  .formule { display: flex; gap: 2px; height: 40px; border-radius: 8px; overflow: hidden; margin-bottom: 12px }
+  .formule span { display: flex; align-items: center; justify-content: center; padding: 0 6px; font-size: .85rem; font-weight: 700; color: var(--surface); white-space: nowrap; overflow: hidden }
+  .f-tpp { background: var(--accent) } .f-cg { background: var(--dB) } .f-exp { background: var(--dE) }
+
+  .deux { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(16px, 3vw, 36px); align-items: start }
+  @media (max-width: 720px) { .deux { grid-template-columns: minmax(0, 1fr) } }
+  .echelle, .faciles, .regles { display: grid; gap: 8px; padding-left: 1.1rem }
+  .seuil { padding: 18px; background: var(--soft); border-radius: var(--radius) }
+  .seuil p { margin: 0 }
+  .gros-chiffre { font-family: var(--f-display); font-weight: 800; font-size: 2.6rem; line-height: 1; margin-bottom: 6px !important }
+  .conseils { display: grid; gap: 8px; padding-left: 1.3rem }
+  .formateurs { padding: 20px 22px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius) }
+  .formateurs h2 { font-size: 1.3rem }
+  .formateurs ol { display: grid; gap: 6px; padding-left: 1.3rem; margin: 0 }
+  .suite { margin-top: 36px; font-weight: 600 }
+</style>

@@ -33,8 +33,16 @@ const autres = (await getCollection('reponses'))
     <nav class="crumbs" aria-label="Fil d'Ariane"><ol><li><a href="/">Accueil</a></li>{rubrique ? <li><a href={rubrique.href}>{rubrique.label}</a></li> : <li>Questions fréquentes</li>}</ol></nav>
     <h1 data-pagefind-meta="title">{reponse.data.titre}</h1>
     {reponse.data.statut === 'a-confirmer' && <p class="a-confirmer"><strong>À confirmer.</strong> Cette réponse attend encore la validation d'OrTra intendance Genève.</p>}
+    {reponse.data.choixFormation && (
+      <div class="choix-formation" role="group" aria-label="Afficher pour quel diplôme" data-choix-formation hidden>
+        <span>Afficher pour :</span>
+        <button type="button" data-f="les-deux" aria-pressed="true">CFC et AFP</button>
+        <button type="button" data-f="cfc" aria-pressed="false">CFC <span>3 ans</span></button>
+        <button type="button" data-f="afp" aria-pressed="false">AFP <span>2 ans</span></button>
+      </div>
+    )}
     <p class="lede"><strong>En bref.</strong> {reponse.data.resume}</p>
-    <div class="prose table-scroll"><Content /></div>
+    <div class="prose table-scroll" data-contenu><Content /></div>
     <SourceBox libelle={reponse.data.source.libelle} url={reponse.data.source.url} verifieLe={reponse.data.verifieLe} statut={reponse.data.statut} />
   </article>
   <aside class="wrap narrow others" aria-label="Autres questions">
@@ -53,8 +61,48 @@ const autres = (await getCollection('reponses'))
   </aside>
 </Base>
 
+<script>
+  // Choix CFC / AFP : masque, dans les tableaux, la colonne intitulée exactement « CFC » ou « AFP » de l'autre diplôme.
+  // Sans JavaScript, le choix reste caché et la page montre les deux diplômes.
+  const groupe = document.querySelector<HTMLElement>('[data-choix-formation]');
+  const contenu = document.querySelector<HTMLElement>('[data-contenu]');
+  if (groupe && contenu) {
+    const CLE = 'choix-formation';
+    const colonnes = [...contenu.querySelectorAll('table')].flatMap((t) =>
+      [...t.querySelectorAll('thead th')].map((th, i) => ({ t, i, sigle: th.textContent?.trim().toLowerCase() }))
+        .filter((c) => c.sigle === 'cfc' || c.sigle === 'afp'));
+    const appliquer = (f: string) => {
+      groupe.querySelectorAll<HTMLButtonElement>('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.f === f)));
+      for (const c of colonnes) {
+        const cacher = f !== 'les-deux' && c.sigle !== f;
+        c.t.querySelectorAll('tr').forEach((tr) => { const cell = tr.children[c.i] as HTMLElement | undefined; if (cell) cell.hidden = cacher; });
+      }
+      try { localStorage.setItem(CLE, f); } catch { /* stockage indisponible */ }
+    };
+    groupe.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-f]');
+      if (b) appliquer(b.dataset.f!);
+    });
+    const demande = new URLSearchParams(location.search).get('formation');
+    let memo: string | null = null;
+    try { memo = localStorage.getItem(CLE); } catch { memo = null; }
+    const depart = [demande, memo].find((f) => f === 'cfc' || f === 'afp' || f === 'les-deux') ?? 'les-deux';
+    groupe.hidden = false;
+    appliquer(depart);
+  }
+</script>
+
 <style>
   .page { padding-block: 40px 0 }
+  .choix-formation { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px }
+  .choix-formation[hidden] { display: none }
+  .choix-formation > span { font-weight: 700; margin-right: 2px }
+  .choix-formation button { display: inline-flex; align-items: center; gap: 6px; min-height: var(--tap); padding: 0 16px; font: inherit; font-weight: 700; color: var(--ink); background: var(--surface); border: 2px solid var(--line); border-radius: 999px; cursor: pointer; transition: scale var(--dur-fast) var(--ease) }
+  .choix-formation button span { font-weight: 500; color: var(--muted) }
+  .choix-formation button[aria-pressed="true"] { border-color: var(--accent); background: var(--soft) }
+  .choix-formation button:active { scale: .97 }
+  .choix-formation button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px }
+  .prose :global([hidden]) { display: none }
   .a-confirmer { margin: 0 0 12px; padding: 10px 14px; color: var(--ink); background: var(--warn-bg); border-radius: 10px; max-width: var(--measure) }
   .lede { font-size: 1.12rem; background: var(--soft); border-radius: 12px; padding: 14px 16px; max-width: var(--measure) }
   .others { padding-block: 40px 0 }

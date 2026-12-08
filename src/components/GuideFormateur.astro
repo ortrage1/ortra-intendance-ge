@@ -1,0 +1,424 @@
+---
+// Guide du formateur (CFC ou AFP) : à utiliser en ligne (semestre, option du contrat, cases mémorisées)
+// ou à imprimer de trois façons : le semestre choisi, le guide complet, ou l'affiche du planning.
+import Base from '../layouts/Base.astro';
+import { getEntry } from 'astro:content';
+import { semainesDu, totaux, type Domaine } from '../lib/reperes';
+import { GUIDE_CFC } from '../lib/guide-cfc';
+import { GUIDE_AFP } from '../lib/guide-afp';
+
+interface Props { id: 'cfc' | 'afp' }
+const { id } = Astro.props;
+const g = id === 'cfc' ? GUIDE_CFC : GUIDE_AFP;
+const { objectifs: OBJECTIFS, optionDe: OPTION_DE, semestres: SEMESTRES, paperasse, routine: ROUTINE, jargon: JARGON, equipement: EQUIPEMENT } = g;
+const avecOption = Object.keys(OPTION_DE).length > 0;
+const PREMIER_SEMESTRE = SEMESTRES.reduce<Record<string, number>>((acc, s) => {
+  for (const o of s.objectifs) acc[o] ??= s.numero;
+  return acc;
+}, {});
+const r = (await getEntry('reperes', id))!.data;
+const SIGLE = r.sigle;
+const METIER = id === 'cfc' ? 'un·e gestionnaire en hôtellerie-intendance CFC' : 'un·e employé·e en hôtellerie-intendance AFP';
+const ANS = id === 'cfc' ? '3 ans' : '2 ans';
+const NOMS: Record<Domaine, string> = { A: 'Accueil et communication', B: 'Service et restauration', C: 'Nettoyage et locaux', D: 'Linge', E: 'Organisation' };
+const COURT: Record<Domaine, string> = { A: 'Accueil', B: 'Service', C: 'Nettoyage', D: 'Linge', E: 'Organisation' };
+const DOMAINES: Domaine[] = ['A', 'B', 'C', 'D', 'E'];
+const tot = totaux(r);
+const totalSemaines = tot.reduce((n, t) => n + t.semaines, 0);
+const sems = SEMESTRES.map((g) => {
+  const rep = r.semestres.find((s) => s.numero === g.numero)!;
+  const parts = semainesDu(rep);
+  return { ...g, rep, parts, total: parts.reduce((a, [, n]) => a + n, 0) };
+});
+const maxSem = Math.max(...sems.map((s) => s.total));
+const largeur = (n: number, de: number) => `${Math.round((n / de) * 1000) / 10}%`;
+const domaineDe = (code: string) => code[0].toUpperCase() as Domaine;
+const etiquetteOption = (code: string) => (OPTION_DE[code] === 'h' ? 'Option hôtellerie' : OPTION_DE[code] === 'i' ? 'Option intendance' : '');
+---
+<Base title={`Guide du formateur ${SIGLE}`} description={`Le guide pratique pour former ${METIER} : semestre par semestre, où placer l'apprenti, quoi enseigner, quels mandats et quelle paperasse. À utiliser en ligne ou à imprimer.`}>
+  <article class="wrap page guide" data-pagefind-body data-pagefind-filter={`formation:${id}`} data-cle={`guide-${id}`} style={`--n:${SEMESTRES.length}`}>
+    <nav class="crumbs" aria-label="Fil d'Ariane"><ol><li><a href="/">Accueil</a></li><li><a href="/former/">Former</a></li><li aria-current="page">Guide du formateur {SIGLE}</li></ol></nav>
+    <h1>Guide du formateur {SIGLE} : former sans se noyer dans le papier</h1>
+    <p class="lede"><strong>Le principe :</strong> le nettoyage revient tous les semestres, le reste arrive par étapes. Chaque semestre a ses semaines conseillées par secteur, ses mandats pratiques et ses objectifs. Choisissez un semestre pour voir où placer l’apprenti, quoi lui enseigner et quelle paperasse faire.</p>
+
+    <div class="outils no-print">
+      {avecOption && (
+        <div class="option" role="group" aria-label="Option inscrite dans votre contrat d'apprentissage">
+          <span>Option du contrat :</span>
+          <button type="button" data-option="toutes" aria-pressed="true">Pas encore choisie</button>
+          <button type="button" data-option="h" aria-pressed="false">Hôtellerie (langue)</button>
+          <button type="button" data-option="i" aria-pressed="false">Intendance (cuisine simple)</button>
+        </div>
+      )}
+      <div class="imprimer" role="group" aria-label="Imprimer">
+        <span>Imprimer :</span>
+        <button type="button" class="btn" data-imprimer="semestre">Ce semestre</button>
+        <button type="button" class="btn btn-ghost" data-imprimer="tout">Le guide complet</button>
+        <button type="button" class="btn btn-ghost" data-imprimer="affiche">L’affiche du bureau</button>
+      </div>
+      <p class="aide-imp">« Ce semestre » tient sur 2 à 3 pages, à garder au poste. « L’affiche du bureau » met sur une page le planning de rotation et la routine. Les cases cochées{avecOption && ' et l’option choisie'} restent mémorisées sur cet appareil, et s’impriment aussi.</p>
+    </div>
+
+    <section class="rail-zone" aria-labelledby="t-rail">
+      <h2 id="t-rail" class="sr-only">Les {SEMESTRES.length} semestres</h2>
+      <ol class="rail">
+        {sems.map((s) => (
+          <li>
+            <a class="ticket" href={`#s${s.numero}`} data-ticket={s.numero}>
+              <span class="tk-num">S{s.numero}</span>
+              <span class="tk-theme">{s.theme}</span>
+              <span class="tk-meta">{s.periode}<br />{s.total} semaines · {s.rep.mandats.length} mandats</span>
+              <span class="tk-strip" aria-hidden="true">{s.parts.map(([d, n]) => <span class={`dom-${d}`} style={`width:${largeur(n, s.total)}`}></span>)}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+      <ul class="legende" aria-hidden="true">{(['A', 'B', 'C', 'D'] as Domaine[]).map((d) => <li><span class={`carre dom-${d}`}></span>{NOMS[d]}</li>)}</ul>
+    </section>
+
+    {sems.map((s) => {
+      const nouveaux = (d: Domaine) => s.objectifs.filter((o) => domaineDe(o) === d && PREMIER_SEMESTRE[o] === s.numero);
+      const suite = (d: Domaine) => s.objectifs.filter((o) => domaineDe(o) === d && PREMIER_SEMESTRE[o] < s.numero);
+      return (
+        <section class="fiche" id={`s${s.numero}`} data-fiche={s.numero} aria-labelledby={`t-s${s.numero}`}>
+          <div class="fiche-gauche">
+            <h2 id={`t-s${s.numero}`}>Semestre {s.numero} : {s.theme.toLowerCase()}</h2>
+            <p class="periode">{s.periode[0].toUpperCase() + s.periode.slice(1)}</p>
+            <p class="dire">{s.resume}</p>
+            <div class="carte">
+              <h3>Où le placer chez vous</h3>
+              <dl class="semaines">
+                {(['A', 'B', 'C', 'D'] as Domaine[]).map((d) => {
+                  const n = s.parts.find(([x]) => x === d)?.[1];
+                  return <div><dt><span class={`carre dom-${d}`} aria-hidden="true"></span>{NOMS[d]}</dt><dd>{n ? `env. ${n} sem.` : '—'}</dd></div>;
+                })}
+              </dl>
+              <p class="note">{s.noteSemaines ?? 'Ordres de grandeur officiels. L’organisation (qualité, sécurité, stock, déchets) s’apprend dans chaque secteur.'}</p>
+            </div>
+            <div class="carte">
+              <h3>Ce qu’il voit ailleurs ce semestre</h3>
+              <p><strong>École professionnelle (100 leçons) :</strong> {s.ecole}</p>
+              <p><strong>Cours interentreprises :</strong> {s.cie}</p>
+            </div>
+            <div class="carte">
+              <h3>Mandats pratiques à donner</h3>
+              <p class="note">Vous les donnez, il les réalise et les documente dans le dossier de formation, vous les évaluez.</p>
+              {s.rep.mandats.map((m) => (
+                <label class="case"><input type="checkbox" data-memo={`s${s.numero}-${m.code.replace(/\s/g, '')}`} /><span><strong>{m.code}</strong> {m.texte}</span></label>
+              ))}
+            </div>
+            <div class="carte">
+              <h3>Votre paperasse du semestre</h3>
+              {paperasse(s.numero).map(([id, texte]) => (
+                <label class="case"><input type="checkbox" data-memo={`s${s.numero}-${id}`} /><span>{texte}</span></label>
+              ))}
+            </div>
+          </div>
+          <div class="fiche-droite">
+            <h3 class="h-ens">À enseigner ce semestre</h3>
+            <p class="note"><span class="tag">Nouveau</span> première fois au programme, à expliquer et faire pratiquer. « À continuer » : déjà vu, encore à entraîner.</p>
+            {DOMAINES.map((d) => {
+              const nv = nouveaux(d);
+              const sv = suite(d);
+              if (!nv.length && !sv.length) return null;
+              return (
+                <div class={`famille dom-${d}`}>
+                  <h4><span class="carre" aria-hidden="true"></span>{d} · {NOMS[d]}</h4>
+                  {nv.map((o) => (
+                    <div class="objectif" data-opt={OPTION_DE[o]}>
+                      <code>{o}</code>
+                      <div><strong>{OBJECTIFS[o][0]}</strong> <span class="tag">Nouveau</span>{etiquetteOption(o) && <span class="tag tag-opt">{etiquetteOption(o)}</span>}<p>{OBJECTIFS[o][1]}</p></div>
+                    </div>
+                  ))}
+                  {sv.length > 0 && (
+                    <p class="continuer"><strong>À continuer :</strong> {sv.map((o, i) => <span data-opt={OPTION_DE[o]}>{i > 0 && ' · '}{OBJECTIFS[o][0]}{OPTION_DE[o] === 'h' ? ' *' : OPTION_DE[o] === 'i' ? ' **' : ''}</span>)}</p>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      );
+    })}
+
+    <section class="rotation" id="rotation" aria-labelledby="t-rotation">
+      <h2 id="t-rotation">Le planning de rotation, semestre par semestre</h2>
+      <p>Les semaines conseillées en entreprise dans chaque secteur, hors école et cours. Ce sont des ordres de grandeur : servez-vous-en pour faire votre plan de rotation. Environ {totalSemaines} semaines sur les {ANS}.</p>
+      <ol class="barres">
+        {sems.map((s) => (
+          <li>
+            <strong>S{s.numero}</strong>
+            <span>
+              <span class="pile" aria-hidden="true" style={`width:${largeur(s.total, maxSem)}`}>{s.parts.map(([d, n]) => <span class={`dom-${d}`} style={`width:${largeur(n, s.total)}`}>{n >= 3 ? n : ''}</span>)}</span>
+              <span class="pile-txt">{s.parts.map(([d, n], i) => <>{i > 0 && ' · '}{COURT[d]} {n}</>)} ({s.total} sem.)</span>
+            </span>
+          </li>
+        ))}
+      </ol>
+      <ul class="totaux">
+        {tot.map((t) => <li><span class={`carre dom-${t.d}`} aria-hidden="true"></span>{NOMS[t.d]} : env. {t.semaines} semaines</li>)}
+        <li><span class="carre dom-E" aria-hidden="true"></span>Organisation : tout au long, dans chaque secteur</li>
+      </ul>
+      <p class="note">{id === 'cfc' && 'Le semestre 6 est plus court à cause de l’examen. '}Pour le linge, la répartition est une recommandation et peut être adaptée à l’entreprise.</p>
+    </section>
+
+    <section class="routine" id="routine" aria-labelledby="t-routine">
+      <h2 id="t-routine">Une routine qui tient dans le plan de travail</h2>
+      <p>Pour que le programme se fasse pendant le travail, pas à côté. Adaptez-la à votre établissement.</p>
+      <div class="routine-grille">
+        {ROUTINE.map((x) => (
+          <div><h3>{x.quand}</h3><p class="duree">{x.duree}</p><ul>{x.faire.map((f) => <li>{f}</li>)}</ul></div>
+        ))}
+      </div>
+    </section>
+
+    <section class="examen" id="examen" aria-labelledby="t-examen">
+      <div>
+        <h2 id="t-examen">L’examen final : {g.examen.duree} de travail pratique</h2>
+        <p set:html={g.examen.texte} />
+        <div class="segments" aria-hidden="true">{g.examen.temps.map((e) => <span class={`dom-${e.d}`} style={`flex:${e.minutes}`}>{e.minutes} min</span>)}</div>
+        <ul class="segments-txt">{g.examen.temps.map((e) => <li><span class={`carre dom-${e.d}`} aria-hidden="true"></span><strong>{e.minutes} min</strong> {e.quoi}</li>)}</ul>
+      </div>
+      <div>
+        <h3>Comment la note est calculée</h3>
+        <ul class="poids">{g.examen.poids.map((p) => <li><span>{p.quoi}</span><span class="poids-barre" aria-hidden="true"><span style={`width:${p.part * 2}%`}></span></span><strong>{p.part} %</strong></li>)}</ul>
+        <p class="carte"><Fragment set:html={g.examen.conseil} /> Voir <a href="/reponses/examen-final/">L’examen final</a>.</p>
+      </div>
+    </section>
+
+    {EQUIPEMENT.length > 0 && <section class="equipement" id="equipement" aria-labelledby="t-equip">
+      <h2 id="t-equip">L’équipement minimum de l’entreprise</h2>
+      <p>À vérifier une fois avant d’engager un apprenti. Une machine manque ? L’apprenti doit quand même l’avoir utilisée : au CIE ou lors d’un <a href={`/former/repere-${id}/#t-ext`}>stage dans une autre entreprise</a>.</p>
+      <div class="equip-liste">
+        {EQUIPEMENT.map(([e, precision], i) => (
+          <label class="case"><input type="checkbox" data-memo={`equip-${i}`} /><span>{e}{precision && <em>{precision}</em>}</span></label>
+        ))}
+      </div>
+    </section>}
+
+    <section class="jargon" id="jargon" aria-labelledby="t-jargon">
+      <h2 id="t-jargon">Décoder le programme officiel</h2>
+      <dl>{JARGON.map(([mot, sens]) => <div><dt>{mot}</dt><dd>{sens}</dd></div>)}</dl>
+    </section>
+
+    <p class="suite no-print"><a href={`/metiers/${id}/en-resume/`}>La formation {SIGLE} en résumé</a> · <a href={`/former/repere-${id}/`}>Repères {SIGLE} et stage externe</a> · <a href={id === 'cfc' ? '/former/guide-formateur-afp/' : '/former/guide-formateur/'}>Guide du formateur {id === 'cfc' ? 'AFP' : 'CFC'}</a> · <a href="/former/">Toutes les questions des entreprises</a></p>
+
+    <aside class="source" aria-label="Source">
+      <p><strong>Sources :</strong> programme de formation pour les entreprises formatrices {r.titre} (ordonnance SEFRI du {id === 'cfc' ? '6' : '10'} juillet 2023, révisé en juillet 2025), <a href={r.factsheet} target="_blank" rel="noopener">factsheet {SIGLE}</a> de l’OrTra intendance suisse et de Hotel &amp; Gastro formation ({r.revision}), documents de référence{id === 'cfc' && ' et liste des équipements minimaux'}. La routine est une aide pratique ; le texte officiel fait foi.</p>
+      <p class="imp-seul">Imprimé depuis le site de l’OrTra intendance Genève : guide du formateur {SIGLE}.</p>
+    </aside>
+  </article>
+</Base>
+
+<script>
+  const racine = document.documentElement;
+  const page = document.querySelector<HTMLElement>('.guide')!;
+  const CLE = page.dataset.cle ?? 'guide';
+  let memo: Record<string, boolean | string> = {};
+  try { memo = JSON.parse(localStorage.getItem(CLE) ?? '{}'); } catch { memo = {}; }
+  const garder = () => { try { localStorage.setItem(CLE, JSON.stringify(memo)); } catch { /* stockage indisponible : rien à garder */ } };
+
+  // Option du contrat : masque les objectifs de l'autre option.
+  const boutonsOption = document.querySelectorAll<HTMLButtonElement>('[data-option]');
+  const choisirOption = (o: string) => {
+    racine.dataset.optionContrat = o;
+    boutonsOption.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.option === o)));
+    memo.option = o; garder();
+  };
+  boutonsOption.forEach((b) => b.addEventListener('click', () => choisirOption(b.dataset.option!)));
+  choisirOption(typeof memo.option === 'string' ? memo.option : 'toutes');
+
+  // Cases à cocher mémorisées sur l'appareil.
+  page.querySelectorAll<HTMLInputElement>('input[data-memo]').forEach((c) => {
+    c.checked = memo[c.dataset.memo!] === true;
+    c.addEventListener('change', () => { memo[c.dataset.memo!] = c.checked; garder(); });
+  });
+
+  // Un seul semestre visible à l'écran ; le lien du ticket garde l'adresse #s1 à #s6.
+  page.classList.add('un-semestre');
+  const fiches = page.querySelectorAll<HTMLElement>('[data-fiche]');
+  const tickets = page.querySelectorAll<HTMLAnchorElement>('[data-ticket]');
+  const montrer = (n: number, defiler = false) => {
+    fiches.forEach((f) => f.classList.toggle('active', f.dataset.fiche === String(n)));
+    tickets.forEach((t) => (t.dataset.ticket === String(n) ? t.setAttribute('aria-current', 'step') : t.removeAttribute('aria-current')));
+    memo.semestre = String(n); garder();
+    if (defiler) document.getElementById(`s${n}`)?.scrollIntoView({ block: 'start' });
+  };
+  const depuisAdresse = () => {
+    const m = /^#s([1-8])$/.exec(location.hash);
+    const ok = !!m && !!page.querySelector(`[data-fiche="${m[1]}"]`);
+    if (ok) montrer(Number(m![1]));
+    return ok;
+  };
+  window.addEventListener('hashchange', () => depuisAdresse());
+  const memorise = Number(memo.semestre);
+  if (!depuisAdresse()) montrer(page.querySelector(`[data-fiche="${memorise}"]`) ? memorise : 1);
+
+  // Impression : le mode choisi décide de ce qui sort sur papier.
+  document.querySelectorAll<HTMLButtonElement>('[data-imprimer]').forEach((b) => b.addEventListener('click', () => {
+    page.dataset.impression = b.dataset.imprimer;
+    window.print();
+  }));
+  window.addEventListener('afterprint', () => { delete page.dataset.impression; });
+  // Lien direct vers un mode d'impression : ?imprimer=semestre, tout ou affiche.
+  const modeDemande = new URLSearchParams(location.search).get('imprimer');
+  if (modeDemande && ['semestre', 'tout', 'affiche'].includes(modeDemande)) page.dataset.impression = modeDemande;
+</script>
+
+<style>
+  .page { padding-block: 40px 0; max-width: 72rem }
+  .lede { font-size: 1.1rem; color: var(--muted); max-width: 68ch }
+  .lede strong { color: var(--ink) }
+  .guide > section { margin-top: 44px }
+  .note { color: var(--muted); font-size: .92rem }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+  .carre { display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: var(--dom); flex: none; margin-right: 8px; vertical-align: -1px }
+
+  .outils { display: grid; gap: 12px; margin-top: 22px; padding: 16px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius) }
+  .option, .imprimer { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+  .option > span, .imprimer > span { font-weight: 700; min-width: 9.5em }
+  .option button { font: inherit; font-weight: 600; min-height: var(--tap); padding: 0 14px; color: var(--ink); background: var(--bg); border: 2px solid var(--line); border-radius: 999px; cursor: pointer; transition: scale var(--dur-fast) var(--ease) }
+  .option button[aria-pressed="true"] { border-color: var(--accent); background: var(--soft) }
+  .option button:active, .btn:active { scale: .97 }
+  .btn { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 18px; font: inherit; font-weight: 700; color: var(--accent-ink); background: var(--accent); border: 1px solid var(--accent); border-radius: 999px; cursor: pointer; transition: scale var(--dur-fast) var(--ease) }
+  .btn-ghost { color: var(--accent); background: transparent }
+  .aide-imp { margin: 0; font-size: .9rem; color: var(--muted); max-width: 80ch }
+
+  .rail { list-style: none; margin: 0; padding: 4px 2px 10px; display: grid; grid-template-columns: repeat(var(--n), minmax(9.5em, 1fr)); gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory }
+  .rail li { scroll-snap-align: start; display: flex }
+  .ticket { display: flex; flex-direction: column; gap: 6px; width: 100%; padding: 14px; color: var(--ink); text-decoration: none; background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--line); border-radius: 10px; transition: border-color var(--dur-fast) var(--ease), translate var(--dur-fast) var(--ease) }
+  @media (hover: hover) { .ticket:hover { border-color: var(--accent) } }
+  .ticket[aria-current] { border-color: var(--accent); border-top-color: var(--accent); background: var(--soft); translate: 0 4px }
+  .tk-num { font-family: var(--f-display); font-weight: 800; font-size: 2rem; line-height: 1; color: var(--accent) }
+  .tk-theme { font-weight: 700; line-height: 1.25 }
+  .tk-meta { margin-top: auto; font-size: .82rem; color: var(--muted); line-height: 1.35 }
+  .tk-strip { display: flex; height: 8px; gap: 1px; border-radius: 3px; overflow: hidden }
+  .tk-strip span { background: var(--dom) }
+  .legende { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 8px 0 0; padding: 0; font-size: .88rem; color: var(--muted) }
+  @media (max-width: 640px) { .rail { grid-template-columns: repeat(var(--n), minmax(62%, 1fr)) } }
+
+  .fiche { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: clamp(20px, 3vw, 40px); align-items: start; scroll-margin-top: 16px }
+  .guide.un-semestre .fiche:not(.active) { display: none }
+  @media (max-width: 880px) { .fiche { grid-template-columns: minmax(0, 1fr) } }
+  .fiche h2 { margin-bottom: 2px }
+  .periode { margin: 0 0 12px; color: var(--muted) }
+  .dire { font-size: 1.08rem; border-left: 4px solid var(--accent); padding-left: 14px; margin: 0 0 16px }
+  .carte { margin: 0; padding: 16px 18px; background: var(--soft); border-radius: 12px }
+  .carte + .carte { margin-top: 14px }
+  .carte h3, .h-ens { font-size: 1.12rem; margin: 0 0 8px }
+  .carte p { margin: 6px 0 0 }
+  .semaines { margin: 0; display: grid; gap: 4px }
+  .semaines div { display: flex; justify-content: space-between; gap: 10px }
+  .semaines dd { margin: 0; font-weight: 700; white-space: nowrap }
+  .case { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-top: 1px solid var(--line); cursor: pointer }
+  .case:first-of-type { border-top: 0 }
+  .case input { width: 22px; height: 22px; margin: 1px 0 0; flex: none; accent-color: var(--accent) }
+  .case em { display: block; font-style: normal; font-size: .88rem; color: var(--muted) }
+  .tag { display: inline-block; margin-left: 6px; padding: 0 7px; font-size: .72rem; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; color: var(--accent-ink); background: var(--accent); border-radius: 4px; vertical-align: 2px }
+  .note .tag { margin: 0 4px 0 0 }
+  .tag-opt { color: var(--ink); background: var(--line) }
+  .famille { margin-top: 18px }
+  .famille h4 { display: flex; align-items: center; margin: 0 0 4px; font-family: var(--f-display); font-size: 1.05rem }
+  .famille .carre { width: 14px; height: 14px }
+  .objectif { display: grid; grid-template-columns: 3.6em minmax(0, 1fr); gap: 10px; padding: 8px 0; border-top: 1px solid var(--line) }
+  .objectif code { font: 600 .85rem/1.5 var(--f-body); color: var(--muted) }
+  .objectif p { margin: 2px 0 0; font-size: .94rem; color: var(--muted) }
+  .continuer { margin: 0; padding-top: 8px; border-top: 1px solid var(--line); font-size: .94rem; color: var(--muted) }
+  .continuer strong { color: var(--ink) }
+  :global(html[data-option-contrat="h"]) [data-opt="i"], :global(html[data-option-contrat="i"]) [data-opt="h"] { display: none }
+
+  .rotation, .examen { padding: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius) }
+  .barres { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px }
+  .barres li { display: grid; grid-template-columns: 2.6em minmax(0, 1fr); gap: 10px; align-items: center }
+  .barres strong { font-family: var(--f-display); font-size: 1.15rem }
+  .pile { display: flex; height: 28px; gap: 2px; border-radius: 6px; overflow: hidden }
+  .pile span { display: flex; align-items: center; justify-content: center; min-width: 0; font-size: .85rem; font-weight: 700; color: var(--surface); background: var(--dom) }
+  .pile-txt { display: block; margin-top: 2px; font-size: .85rem; color: var(--muted) }
+  .totaux { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: .94rem }
+
+  .routine-grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15em), 1fr)); gap: 18px }
+  .routine-grille > div { border-top: 4px solid var(--accent); padding-top: 10px }
+  .routine-grille h3 { font-size: 1.25rem; margin: 0 }
+  .duree { margin: 0 0 6px; font-size: .9rem; color: var(--muted) }
+  .routine-grille ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 4px }
+
+  .examen { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 40px) }
+  @media (max-width: 880px) { .examen { grid-template-columns: minmax(0, 1fr) } }
+  .examen h3 { font-size: 1.12rem; margin: 0 0 8px }
+  .segments { display: flex; height: 52px; gap: 2px; border-radius: 8px; overflow: hidden; margin: 12px 0 8px }
+  .segments span { display: flex; align-items: flex-end; padding: 6px; font-size: .8rem; font-weight: 700; color: var(--surface); background: var(--dom); white-space: nowrap; overflow: hidden }
+  .segments-txt, .poids { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: .94rem }
+  .poids li { display: grid; grid-template-columns: minmax(0, 1fr) 3.2em; gap: 4px 10px; align-items: center }
+  .poids li > span:first-child { grid-column: 1 / -1 }
+  .poids-barre { display: block; height: 12px; background: var(--soft); border-radius: 99px; overflow: hidden }
+  .poids-barre span { display: block; height: 100%; background: var(--accent); border-radius: 99px }
+  .poids strong { text-align: right }
+  .examen .carte { margin-top: 16px }
+
+  .equip-liste { columns: 2 22em; column-gap: 32px }
+  .equip-liste .case { break-inside: avoid; border-top: 1px solid var(--line) }
+  .jargon dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18em), 1fr)); gap: 12px 28px; margin: 0 }
+  .jargon dl div { border-top: 1px solid var(--line); padding-top: 8px }
+  .jargon dt { font-family: var(--f-display); font-weight: 750 }
+  .jargon dd { margin: 2px 0 0; font-size: .94rem; color: var(--muted) }
+
+  .suite { margin-top: 36px; font-weight: 600 }
+  .source { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); font-size: .92rem; color: var(--muted) }
+  .imp-seul { display: none }
+
+  @media (max-width: 560px) {
+    .outils, .rotation, .examen { padding: 16px }
+    .option > span, .imprimer > span { min-width: 0; width: 100% }
+  }
+
+  /* Impression. Sans bouton (Ctrl+P) : le guide complet. */
+  @media print {
+    .no-print, .crumbs, .suite, .rail-zone { display: none !important }
+    .page { padding: 0; max-width: none }
+    .guide > section { margin-top: 18px }
+    .guide.un-semestre .fiche:not(.active) { display: grid }
+    .fiche { break-before: page; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 18px }
+    .rail-zone + .fiche { break-before: auto }
+    .carte { padding: 10px 12px }
+    .carte + .carte { margin-top: 8px }
+    .dire { font-size: 1rem; margin-bottom: 10px }
+    .objectif { padding: 4px 0 }
+    .objectif p { font-size: .88rem }
+    .famille { margin-top: 10px }
+    .case { padding: 4px 0 }
+    .carte, .objectif, .famille h4, .routine-grille > div, .case { break-inside: avoid }
+    .rotation, .examen, .equipement, .jargon, .routine { break-before: page }
+    .imp-seul { display: block }
+    .pile span, .segments span, .carre, .tag, .poids-barre span, .tk-strip span { -webkit-print-color-adjust: exact; print-color-adjust: exact }
+
+    /* Ce semestre : la fiche choisie seulement. */
+    .guide[data-impression="semestre"] .fiche:not(.active),
+    .guide[data-impression="semestre"] > section:not(.fiche) { display: none !important }
+    .guide[data-impression="semestre"] .fiche { break-before: auto }
+
+    /* Affiche du bureau : planning de rotation et routine sur une page. */
+    .guide[data-impression="affiche"] .fiche,
+    .guide[data-impression="affiche"] .lede,
+    .guide[data-impression="affiche"] .examen,
+    .guide[data-impression="affiche"] .equipement,
+    .guide[data-impression="affiche"] .jargon,
+    .guide[data-impression="affiche"] .source { display: none !important }
+    .guide[data-impression="affiche"] .rotation, .guide[data-impression="affiche"] .routine { break-before: auto }
+    .guide[data-impression="affiche"] h1 { font-size: 1.6rem }
+    .guide[data-impression="affiche"] .routine-grille { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; font-size: .82rem }
+    .guide[data-impression="affiche"] .routine-grille h3 { font-size: 1rem }
+    .guide[data-impression="affiche"] .routine > p, .guide[data-impression="affiche"] .rotation > p:first-of-type { margin: 0 0 6px }
+    .guide[data-impression="affiche"] .rotation { padding: 14px 16px }
+    .guide[data-impression="affiche"] .barres { gap: 6px }
+    .guide[data-impression="affiche"] .pile { height: 22px }
+  }
+</style>
+
+<style is:global>
+  @media print {
+    .site-head, .site-foot, .skip { display: none !important }
+    body { background: #fff !important; color: #000 !important }
+    html { font-size: 13px }
+    @page { margin: 12mm }
+  }
+</style>

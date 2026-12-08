@@ -129,9 +129,6 @@ const housekeeping = tot.find((t) => t.d === 'C')!.semaines;
   .repere section { margin-top: 40px }
   .note { color: var(--muted); font-size: .95rem; margin-top: 4px }
 
-  .repere { --dA: #1F5A66; --dB: #8E5A0C; --dC: #4F6B22; --dD: #7A3E6E; --dE: #56636A }
-  @media (prefers-color-scheme: dark) { .repere { --dA: #7FC3CF; --dB: #E5B46A; --dC: #A9C97A; --dD: #D49BC6; --dE: #A3AFB2 } }
-
   .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px }
   .btn { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 18px; font: inherit; font-weight: 700; color: var(--accent-ink); background: var(--accent); border: 1px solid var(--accent); border-radius: 999px; text-decoration: none; cursor: pointer; transition: scale var(--dur-fast) var(--ease) }
   .btn-ghost { color: var(--accent); background: transparent }
@@ -152,7 +149,6 @@ const housekeeping = tot.find((t) => t.d === 'C')!.semaines;
   .barre span { display: block; height: 100%; background: var(--dom); border-radius: 99px }
   .exemples { display: block; margin-left: 44px; font-size: .92rem; color: var(--muted) }
 
-  .dom-A { --dom: var(--dA) } .dom-B { --dom: var(--dB) } .dom-C { --dom: var(--dC) } .dom-D { --dom: var(--dD) } .dom-E { --dom: var(--dE) }
   .txt-A { color: var(--dA); font-weight: 700 } .txt-B { color: var(--dB); font-weight: 700 } .txt-C { color: var(--dC); font-weight: 700 } .txt-D { color: var(--dD); font-weight: 700 }
 
   .sauts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px }
@@ -185,7 +181,6 @@ const housekeeping = tot.find((t) => t.d === 'C')!.semaines;
   }
 
   @media print {
-    .repere { --dA: #1F5A66; --dB: #8E5A0C; --dC: #4F6B22; --dD: #7A3E6E; --dE: #56636A }
     .no-print { display: none !important }
     .page { padding: 0; max-width: none }
     .repere section { margin-top: 20px }

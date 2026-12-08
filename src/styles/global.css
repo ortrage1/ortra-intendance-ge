@@ -41,6 +41,13 @@
   }
 }
 
+/* Couleurs des domaines de formation (A accueil, B service, C nettoyage, D linge, E organisation),
+   partagées par les pages Repères et « La formation en résumé ». */
+:root { --dA: #1F5A66; --dB: #8E5A0C; --dC: #4F6B22; --dD: #7A3E6E; --dE: #56636A }
+@media (prefers-color-scheme: dark) { :root { --dA: #7FC3CF; --dB: #E5B46A; --dC: #A9C97A; --dD: #D49BC6; --dE: #A3AFB2 } }
+@media print { :root { --dA: #1F5A66; --dB: #8E5A0C; --dC: #4F6B22; --dD: #7A3E6E; --dE: #56636A } }
+.dom-A { --dom: var(--dA) } .dom-B { --dom: var(--dB) } .dom-C { --dom: var(--dC) } .dom-D { --dom: var(--dD) } .dom-E { --dom: var(--dE) }
+
 *, *::before, *::after { box-sizing: border-box }
 html { -webkit-text-size-adjust: 100% }
 /* Réaction au toucher : chaque élément cliquable réagit lui-même dès l'appui (:active), sans le voile gris du navigateur. */

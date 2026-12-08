@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import RubriqueParcours from '../../components/RubriqueParcours.astro';
+import ResumeFormation from '../../components/ResumeFormation.astro';
 
 const metiers = (await getCollection('metiers')).sort((a) => (a.data.sigle === 'CFC' ? -1 : 1));
 
@@ -61,6 +62,8 @@ const TEXTE_VIDEO = [
     </ul>
     </div>
     </div>
+
+    <ResumeFormation />
 
     <RubriqueParcours profil="decouvrir" rubrique="metiers" titre="Toutes les questions" masquerThemes={['quiz']} masquerLiens={['/metiers/cfc/', '/metiers/afp/']} />
   </div>

@@ -8,6 +8,12 @@ import ResumeFormation from '../../components/ResumeFormation.astro';
     <nav class="crumbs" aria-label="Fil d'Ariane"><ol><li><a href="/">Accueil</a></li><li aria-current="page">Former</li></ol></nav>
     <h1>Former des apprentis</h1>
     <p class="lede">Hôtel, EMS, hôpital, foyer ou crèche : votre établissement peut former des gestionnaires et des employé·es en hôtellerie-intendance. Voici les étapes pour commencer, puis l'essentiel pour accompagner vos apprentis au quotidien.</p>
+    <a class="guide-appel" href="/former/guide-formateur/">
+      <span class="ga-sur">Outil pour les formateurs CFC</span>
+      <strong>Le guide du formateur, semestre par semestre</strong>
+      <span class="ga-texte">Où placer l'apprenti, quoi lui enseigner, quels mandats donner et quelle paperasse faire. À utiliser en ligne, à imprimer pour le poste ou à afficher au bureau.</span>
+      <span class="ga-go">Ouvrir le guide →</span>
+    </a>
     <section class="reperes" aria-labelledby="t-reperes">
       <h2 id="t-reperes">Repères pratiques</h2>
       <p>Où l'apprenti doit passer, combien de semaines dans chaque département, et les mandats de chaque semestre. À imprimer ou à garder sous la main.</p>
@@ -27,7 +33,15 @@ import ResumeFormation from '../../components/ResumeFormation.astro';
   .page { padding-block: 40px 0 }
   .lede { font-size: 1.15rem; color: var(--muted); max-width: var(--measure) }
   .more { margin-top: 24px; color: var(--muted) }
-  .reperes { margin-top: 28px; padding: 20px 22px; background: var(--soft); border-radius: var(--radius); max-width: 52rem }
+  .guide-appel { display: grid; gap: 4px; margin-top: 28px; padding: 22px; max-width: 52rem; color: var(--accent-ink); text-decoration: none; background: var(--accent); border-radius: var(--radius); transition: scale var(--dur-fast) var(--ease) }
+  .guide-appel:active { scale: .99 }
+  .ga-sur { font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; opacity: .85 }
+  .guide-appel strong { font-family: var(--f-display); font-size: 1.45rem; line-height: 1.15 }
+  .ga-texte { max-width: 60ch }
+  .ga-go { margin-top: 6px; font-weight: 700; text-decoration: underline; text-underline-offset: .18em }
+  @media (hover: hover) { .guide-appel:hover .ga-go { text-decoration-thickness: 2px } }
+  .guide-appel:focus-visible { outline-offset: 4px }
+  .reperes { margin-top: 20px; padding: 20px 22px; background: var(--soft); border-radius: var(--radius); max-width: 52rem }
   .reperes h2 { margin: 0 0 6px; font-size: 1.3rem }
   .reperes p { margin: 0 }
   .reperes-liens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px }

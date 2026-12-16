@@ -7,52 +7,82 @@ import ResumeFormation from '../../components/ResumeFormation.astro';
   <div class="wrap page">
     <nav class="crumbs" aria-label="Fil d'Ariane"><ol><li><a href="/">Accueil</a></li><li aria-current="page">Former</li></ol></nav>
     <h1>Former des apprentis</h1>
-    <p class="lede">Hôtel, EMS, hôpital, foyer ou crèche : votre établissement peut former des gestionnaires et des employé·es en hôtellerie-intendance. Voici les étapes pour commencer, puis l'essentiel pour accompagner vos apprentis au quotidien.</p>
-    <section class="guide-appel" aria-labelledby="t-guide">
-      <span class="ga-sur">Outil pour les formateurs</span>
-      <h2 id="t-guide">Le guide du formateur, semestre par semestre</h2>
-      <p class="ga-texte">Où placer l'apprenti, quoi lui enseigner, quels mandats donner et quelle paperasse faire. À utiliser en ligne, à imprimer pour le poste ou à afficher au bureau.</p>
-      <div class="ga-liens">
-        <a href="/former/guide-formateur/">Guide CFC <span>3 ans</span></a>
-        <a href="/former/guide-formateur-afp/">Guide AFP <span>2 ans</span></a>
-      </div>
-    </section>
-    <section class="reperes" aria-labelledby="t-reperes">
-      <h2 id="t-reperes">Repères pratiques</h2>
-      <p>Où l'apprenti doit passer, combien de semaines dans chaque département, et les mandats de chaque semestre. À imprimer ou à garder sous la main.</p>
-      <div class="reperes-liens">
-        <a href="/former/repere-cfc/"><span class="badge cfc">CFC</span><strong>Gestionnaire en hôtellerie-intendance</strong><span>3 ans, 6 semestres</span></a>
-        <a href="/former/repere-afp/"><span class="badge afp">AFP</span><strong>Employé·e en hôtellerie-intendance</strong><span>2 ans, 4 semestres</span></a>
-      </div>
-    </section>
-    <ResumeFormation texte="Pour un service RH ou une direction qui découvre la formation : le CFC et l'AFP en une page, avec les obligations de l'entreprise. À imprimer pour une séance." />
-    <RubriqueParcours profil="entreprise" rubrique="former" titre="Mon entreprise veut former" />
-    <RubriqueParcours profil="formateur" rubrique="formateurs" titre="Vous formez déjà un apprenti" />
+    <p class="lede">Hôtel, EMS, hôpital, foyer ou crèche : votre établissement peut former des gestionnaires et des employé·es en hôtellerie-intendance.</p>
+
+    <nav class="cotes" aria-label="Votre situation">
+      <a href="#entreprise" data-cote="entreprise" aria-current="true"><strong>Je veux former</strong><span>Autorisation, recrutement, contrat</span></a>
+      <a href="#formateur" data-cote="formateur"><strong>Je forme déjà un apprenti</strong><span>Guide par semestre, suivi, difficultés</span></a>
+    </nav>
+
+    <div id="entreprise" class="cote actif">
+      <RubriqueParcours profil="entreprise" rubrique="former" titre="Mon entreprise veut former" />
+      <ResumeFormation texte="Pour un service RH ou une direction qui découvre la formation : le CFC et l'AFP en une page, avec les obligations de l'entreprise. À imprimer pour une séance." />
+    </div>
+
+    <div id="formateur" class="cote">
+      <section class="guide-appel" aria-labelledby="t-guide">
+        <h2 id="t-guide">Le guide du formateur, semestre par semestre</h2>
+        <p class="ga-texte">Où placer l'apprenti, quoi lui enseigner, quels mandats donner et quelle paperasse faire. À utiliser en ligne, à imprimer pour le poste ou à afficher au bureau.</p>
+        <div class="ga-liens">
+          <a href="/former/guide-formateur/">Guide CFC <span>3 ans</span></a>
+          <a href="/former/guide-formateur-afp/">Guide AFP <span>2 ans</span></a>
+        </div>
+        <p class="ga-court">Version courte, les semaines et les mandats seulement : <a href="/former/repere-cfc/">repères CFC</a> ou <a href="/former/repere-afp/">repères AFP</a>.</p>
+      </section>
+      <RubriqueParcours profil="formateur" rubrique="formateurs" titre="Vous formez déjà un apprenti" masquerLiens={['/former/guide-formateur/', '/former/guide-formateur-afp/']} />
+    </div>
+
     <p class="more">Plans, programmes et grilles : tout est dans la <a href="/documents/">bibliothèque de documents</a>.</p>
   </div>
 </Base>
 
+<script>
+  // Un seul côté visible : celui de l'adresse (#entreprise, #formateur), sinon le dernier choisi sur cet appareil.
+  // Sans JavaScript, les deux restent affichés et les boutons mènent à leur partie.
+  const CLE = 'former-cote';
+  const liens = [...document.querySelectorAll<HTMLAnchorElement>('[data-cote]')];
+  const connus = liens.map((l) => l.dataset.cote!);
+  const montrer = (cote: string) => {
+    liens.forEach((l) => (l.dataset.cote === cote ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current')));
+    document.querySelectorAll('.cote').forEach((c) => c.classList.toggle('actif', c.id === cote));
+    try { localStorage.setItem(CLE, cote); } catch { /* stockage indisponible : rien à garder */ }
+  };
+  const adresse = () => connus.find((c) => location.hash === `#${c}`);
+  liens.forEach((l) => l.addEventListener('click', (e) => {
+    e.preventDefault();
+    history.replaceState(null, '', l.hash);
+    montrer(l.dataset.cote!);
+  }));
+  window.addEventListener('hashchange', () => { const c = adresse(); if (c) montrer(c); });
+  let memo: string | null = null;
+  try { memo = localStorage.getItem(CLE); } catch { memo = null; }
+  const depart = adresse() ?? connus.find((c) => c === memo);
+  if (depart) montrer(depart);
+</script>
+
 <style>
   .page { padding-block: 40px 0 }
-  .lede { font-size: 1.15rem; color: var(--muted); max-width: var(--measure) }
+  .lede { font-size: var(--t-4); color: var(--muted); max-width: var(--measure) }
   .more { margin-top: 24px; color: var(--muted) }
   .guide-appel { display: grid; gap: 4px; margin-top: 28px; padding: 22px; max-width: 52rem; color: var(--accent-ink); background: var(--accent); border-radius: var(--radius) }
-  .ga-sur { font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; opacity: .85 }
-  .guide-appel h2 { margin: 0; font-size: 1.45rem; line-height: 1.15; color: inherit }
+  .guide-appel h2 { margin: 0; font-size: var(--t-6); line-height: 1.15; color: inherit }
   .ga-texte { margin: 0; max-width: 60ch }
   .ga-liens { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px }
-  .ga-liens a { display: inline-flex; align-items: center; gap: 8px; min-height: var(--tap); padding: 0 18px; font-weight: 700; color: var(--accent); background: var(--accent-ink); border-radius: 999px; text-decoration: none; transition: scale var(--dur-fast) var(--ease) }
+  .ga-liens a { display: inline-flex; align-items: center; gap: 8px; min-height: var(--tap); padding: 0 18px; font-weight: 700; color: var(--accent); background: var(--accent-ink); border-radius: var(--r-rond); text-decoration: none; transition: scale var(--dur-fast) var(--ease) }
   .ga-liens a span { font-weight: 500; opacity: .8 }
   .ga-liens a:active { scale: .97 }
   .ga-liens a:focus-visible { outline: 3px solid var(--accent-ink); outline-offset: 3px }
-  .reperes { margin-top: 20px; padding: 20px 22px; background: var(--soft); border-radius: var(--radius); max-width: 52rem }
-  .reperes h2 { margin: 0 0 6px; font-size: 1.3rem }
-  .reperes p { margin: 0 }
-  .reperes-liens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px }
-  @media (max-width: 600px) { .reperes-liens { grid-template-columns: 1fr } }
-  .reperes-liens a { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; color: var(--ink); text-decoration: none; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; transition: border-color var(--dur-fast) var(--ease), scale var(--dur-fast) var(--ease) }
-  @media (hover: hover) { .reperes-liens a:hover { border-color: var(--accent) } }
-  .reperes-liens a:active { scale: .985; border-color: var(--accent) }
-  .reperes-liens .badge { align-self: flex-start }
-  .reperes-liens span:last-child { font-size: .9rem; color: var(--muted) }
+  .ga-court { margin: 12px 0 0; font-size: var(--t-3) }
+  .ga-court a { color: inherit }
+  .cotes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 24px; max-width: 52rem }
+  @media (max-width: 480px) { .cotes { grid-template-columns: minmax(0, 1fr) } }
+  .cotes a { display: grid; gap: 2px; padding: 14px 18px; color: var(--ink); text-decoration: none; background: var(--surface); border: 2px solid var(--line); border-radius: var(--r-3); transition: border-color var(--dur-fast) var(--ease), scale var(--dur-fast) var(--ease) }
+  .cotes strong { font-size: var(--t-4) }
+  .cotes span { font-size: var(--t-3); color: var(--muted) }
+  .cotes a[aria-current] { border-color: var(--accent); background: var(--soft) }
+  @media (hover: hover) { .cotes a:hover { border-color: var(--accent) } }
+  .cotes a:active { scale: .985 }
+  .cote { scroll-margin-top: 16px }
+  /* Un lien vers un côté (#formateur) montre la page depuis le haut : le choix reste visible. */
+  @media (scripting: enabled) { .cote:not(.actif) { display: none } .cote { scroll-margin-top: 100vh } }
 </style>

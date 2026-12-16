@@ -33,7 +33,7 @@ export const PROFILS: ProfilParcours[] = [
     ] },
     { id: 'aide', label: "J'ai besoin d'aide" },
   ] },
-  { id: 'entreprise', label: 'Mon entreprise veut former', detail: 'Hôtel, EMS, hôpital, foyer, crèche', rubrique: '/former/', themes: [
+  { id: 'entreprise', label: 'Mon entreprise veut former', detail: 'Hôtel, EMS, hôpital, foyer, crèche', rubrique: '/former/#entreprise', themes: [
     { id: 'commencer', label: 'Devenir entreprise formatrice', detail: 'Le rôle, les devoirs, l’autorisation de former' },
     { id: 'engager', label: 'Engager un apprenti', detail: 'Recruter, signer le contrat, le salaire' },
     { id: 'preparer', label: 'Préparer la formation', detail: 'Programme, départements, dossier numérique', liens: [
@@ -42,7 +42,7 @@ export const PROFILS: ProfilParcours[] = [
     ] },
     { id: 'accompagner', label: 'Me faire accompagner', detail: 'Mentorat de l’OFPC, rendez-vous des formateurs' },
   ] },
-  { id: 'formateur', label: 'Je forme déjà un apprenti', detail: 'Formatrice, formateur en entreprise', rubrique: '/former/', themes: [
+  { id: 'formateur', label: 'Je forme déjà un apprenti', detail: 'Formatrice, formateur en entreprise', rubrique: '/former/#formateur', themes: [
     { id: 'suivi', label: 'Le suivi au quotidien', liens: [
       { href: '/former/guide-formateur/', label: 'Le guide du formateur CFC', resume: 'Semestre par semestre : où placer l’apprenti, quoi enseigner, quels mandats. En ligne ou à imprimer.' },
       { href: '/former/guide-formateur-afp/', label: 'Le guide du formateur AFP', resume: 'Semestre par semestre pour l’AFP en 2 ans : où placer l’apprenti, quoi enseigner, quels mandats. En ligne ou à imprimer.' },

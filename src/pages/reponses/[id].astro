@@ -13,8 +13,8 @@ const RUBRIQUES = {
   metiers: { href: '/metiers/', label: 'Les métiers' },
   'se-former': { href: '/se-former/', label: 'Se former' },
   apprentis: { href: '/en-apprentissage/', label: 'En apprentissage' },
-  former: { href: '/former/', label: 'Former' },
-  formateurs: { href: '/former/', label: 'Former' },
+  former: { href: '/former/#entreprise', label: 'Former' },
+  formateurs: { href: '/former/#formateur', label: 'Former' },
   evaluer: { href: '/evaluer/', label: 'Évaluer' },
 };
 const rubrique = reponse.data.rubrique ? RUBRIQUES[reponse.data.rubrique] : undefined;
@@ -99,17 +99,17 @@ const autres = (await getCollection('reponses'))
   .choix-formation { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px }
   .choix-formation[hidden] { display: none }
   .choix-formation > span { font-weight: 700; margin-right: 2px }
-  .choix-formation button { display: inline-flex; align-items: center; gap: 6px; min-height: var(--tap); padding: 0 16px; font: inherit; font-weight: 700; color: var(--ink); background: var(--surface); border: 2px solid var(--line); border-radius: 999px; cursor: pointer; transition: scale var(--dur-fast) var(--ease) }
+  .choix-formation button { display: inline-flex; align-items: center; gap: 6px; min-height: var(--tap); padding: 0 16px; font: inherit; font-weight: 700; color: var(--ink); background: var(--surface); border: 2px solid var(--line); border-radius: var(--r-rond); cursor: pointer; transition: scale var(--dur-fast) var(--ease) }
   .choix-formation button span { font-weight: 500; color: var(--muted) }
   .choix-formation button[aria-pressed="true"] { border-color: var(--accent); background: var(--soft) }
   .choix-formation button:active { scale: .97 }
   .choix-formation button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px }
   .prose :global([hidden]) { display: none }
-  .a-confirmer { margin: 0 0 12px; padding: 10px 14px; color: var(--ink); background: var(--warn-bg); border-radius: 10px; max-width: var(--measure) }
-  .lede { font-size: 1.12rem; background: var(--soft); border-radius: 12px; padding: 14px 16px; max-width: var(--measure) }
+  .a-confirmer { margin: 0 0 12px; padding: 10px 14px; color: var(--ink); background: var(--warn-bg); border-radius: var(--r-3); max-width: var(--measure) }
+  .lede { font-size: var(--t-4); background: var(--soft); border-radius: var(--r-3); padding: 14px 16px; max-width: var(--measure) }
   .others { padding-block: 40px 0 }
   .contact { margin-top: 32px; padding: 20px 22px; background: var(--soft); border-radius: var(--radius) }
-  .contact h2 { margin: 0 0 8px; font-size: 1.15rem }
+  .contact h2 { margin: 0 0 8px; font-size: var(--t-4) }
   .contact ul { margin: 0; padding-left: 1.2em; max-width: var(--measure) }
   .contact li + li { margin-top: 6px }
   .contact p { margin: 12px 0 0; font-weight: 700 }

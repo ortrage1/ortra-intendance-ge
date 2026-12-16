@@ -197,78 +197,78 @@ const nomComplet = id === 'cfc' ? 'gestionnaire en hôtellerie-intendance CFC' :
 
 <style>
   .page { padding-block: 40px 0; max-width: 62rem }
-  .lede { font-size: 1.12rem; color: var(--muted); max-width: 66ch }
+  .lede { font-size: var(--t-4); color: var(--muted); max-width: 66ch }
   .lede strong { color: var(--ink) }
   .examen > section { margin-top: 44px }
-  .note { color: var(--muted); font-size: .92rem; max-width: 72ch }
-  .carre { display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: var(--dom); flex: none }
+  .note { color: var(--muted); font-size: var(--t-3); max-width: 72ch }
+  .carre { display: inline-block; width: 12px; height: 12px; border-radius: var(--r-1); background: var(--dom); flex: none }
   .dom-N { --dom: var(--line) }
 
   .chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(11em, 1fr)); gap: 14px; margin: 24px 0 0 }
   .chiffres div { border-top: 3px solid var(--ink); padding-top: 8px }
   .c-1 { border-color: var(--dA) !important } .c-2 { border-color: var(--dC) !important } .c-3 { border-color: var(--dE) !important }
-  .chiffres dt { font-family: var(--f-display); font-weight: 800; font-size: 2.1rem; line-height: 1 }
-  .chiffres dd { margin: 4px 0 0; font-size: .95rem; color: var(--muted) }
+  .chiffres dt { font-family: var(--f-display); font-weight: 800; font-size: var(--t-7); line-height: 1 }
+  .chiffres dd { margin: 4px 0 0; font-size: var(--t-3); color: var(--muted) }
   .p-nom { white-space: pre }
   @media (max-width: 960px) { .p-nom { display: none } }
-  .poids { display: flex; gap: 2px; height: 36px; margin-top: 14px; border-radius: 8px; overflow: hidden }
-  .poids > span { display: flex; align-items: center; justify-content: center; padding: 0 6px; font-size: .82rem; font-weight: 700; color: var(--surface); white-space: nowrap; overflow: hidden }
+  .poids { display: flex; gap: 2px; height: 36px; margin-top: 14px; border-radius: var(--r-2); overflow: hidden }
+  .poids > span { display: flex; align-items: center; justify-content: center; padding: 0 6px; font-size: var(--t-2); font-weight: 700; color: var(--surface); white-space: nowrap; overflow: hidden }
   .pos-1 { background: var(--dA) } .pos-2 { background: var(--dC) } .pos-3 { background: var(--dE) }
 
   .sommaire { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px }
-  .sommaire a { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 14px; font-weight: 700; color: var(--accent); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; text-decoration: none; transition: scale var(--dur-fast) var(--ease) }
+  .sommaire a { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 14px; font-weight: 700; color: var(--accent); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-rond); text-decoration: none; transition: scale var(--dur-fast) var(--ease) }
   @media (hover: hover) { .sommaire a:hover { border-color: var(--accent) } }
   .sommaire a:active { scale: .97 }
 
   .journee { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; max-width: 40rem }
-  .journee li { display: grid; grid-template-columns: 5.5em minmax(0, 1fr); gap: 12px; padding: 8px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px }
+  .journee li { display: grid; grid-template-columns: 5.5em minmax(0, 1fr); gap: 12px; padding: 8px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-3) }
   .journee li span { font-weight: 800; font-variant-numeric: tabular-nums }
   .journee .pause { background: transparent; border-style: dashed; color: var(--muted) }
 
   .position { scroll-margin-top: 16px }
   .position h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px }
-  .pos-n { font-size: .8rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--accent) }
+  .pos-n { font-size: var(--t-2); font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--accent) }
   .pos-meta { font-size: 1rem; font-weight: 600; color: var(--muted) }
   .position > p { max-width: 70ch }
   .epreuve { margin-top: 18px; padding: 20px 22px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); scroll-margin-top: 16px }
-  .epreuve h3 { margin: 0; font-size: 1.25rem }
+  .epreuve h3 { margin: 0; font-size: var(--t-5) }
   .ep-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 4px 0 0; color: var(--muted) }
   .ep-meta strong { color: var(--ink) }
   .exemple { margin: 12px 0 0; max-width: 72ch }
-  .epreuve h4 { margin: 18px 0 8px; font-size: .9rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted) }
-  .pile { display: flex; height: 30px; gap: 2px; border-radius: 6px; overflow: hidden }
-  .pile span { display: flex; align-items: center; justify-content: center; min-width: 0; font-size: .82rem; font-weight: 700; color: var(--surface); background: var(--dom) }
-  .blocs { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 4px 20px; font-size: .94rem }
+  .epreuve h4 { margin: 18px 0 8px; font-size: var(--t-3); text-transform: uppercase; letter-spacing: .05em; color: var(--muted) }
+  .pile { display: flex; height: 30px; gap: 2px; border-radius: var(--r-2); overflow: hidden }
+  .pile span { display: flex; align-items: center; justify-content: center; min-width: 0; font-size: var(--t-2); font-weight: 700; color: var(--surface); background: var(--dom) }
+  .blocs { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 4px 20px; font-size: var(--t-3) }
   .blocs li { display: flex; align-items: center; gap: 8px; padding: 3px 0; border-bottom: 1px solid var(--line) }
   .b-nom { flex: 1 }
   .b-pts { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap }
-  .gros { padding: 12px 16px; margin-top: 16px; background: var(--soft); border-radius: 12px }
+  .gros { padding: 12px 16px; margin-top: 16px; background: var(--soft); border-radius: var(--r-3) }
   .gros h4 { margin-top: 0 }
   .gros ul, .entrainement ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 4px }
-  .docs { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: .94rem }
+  .docs { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: var(--t-3) }
 
   .calcul { padding: 22px; background: var(--soft); border-radius: var(--radius) }
   .calc { display: grid; gap: 14px; margin-top: 12px }
-  .calc fieldset { margin: 0; padding: 12px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px }
+  .calc fieldset { margin: 0; padding: 12px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-3) }
   .calc legend { padding: 0 6px; font-weight: 800 }
   .calc label { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; padding: 6px 0 }
   .calc label[hidden] { display: none }
   .champ { display: inline-flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums }
-  .calc input, .calc select { font: inherit; min-height: var(--tap); padding: 0 10px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px }
+  .calc input, .calc select { font: inherit; min-height: var(--tap); padding: 0 10px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-2) }
   .calc input { width: 6.5em }
   .calc input:focus-visible, .calc select:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px }
   .choix { font-weight: 700 }
   .calc input[aria-invalid='true'] { border: 2px solid var(--warn); background: var(--warn-bg) }
-  .erreur { flex-basis: 100%; text-align: right; font-size: .92rem; font-weight: 700; color: var(--warn) }
+  .erreur { flex-basis: 100%; text-align: right; font-size: var(--t-3); font-weight: 700; color: var(--warn) }
   @media (max-width: 560px) { .erreur { text-align: left } }
   .erreur[hidden] { display: none }
   .res, .tpp { margin: 6px 0 0; font-weight: 700 }
-  .calc output { font-family: var(--f-display); font-size: 1.3rem; font-variant-numeric: tabular-nums }
-  .totaux { padding: 12px 16px; background: var(--surface); border: 2px solid var(--accent); border-radius: 12px }
+  .calc output { font-family: var(--f-display); font-size: var(--t-5); font-variant-numeric: tabular-nums }
+  .totaux { padding: 12px 16px; background: var(--surface); border: 2px solid var(--accent); border-radius: var(--r-3) }
   .verdict { margin: 8px 0 0; font-weight: 700 }
 
   .suite { margin-top: 36px; font-weight: 600 }
-  .source { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); font-size: .92rem; color: var(--muted) }
+  .source { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); font-size: var(--t-3); color: var(--muted) }
 
   @media (max-width: 560px) { .epreuve, .calcul { padding: 16px } }
   @media print {

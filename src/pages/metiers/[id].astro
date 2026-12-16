@@ -35,13 +35,13 @@ const autre = metier.data.sigle === 'CFC' ? { href: '/metiers/afp/', label: 'Voi
 
 <style>
   .page { padding-block: 40px 0 }
-  .facts { display: flex; flex-wrap: wrap; gap: 0; margin: 8px 0 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); width: fit-content; max-width: 100% }
+  .facts { display: flex; flex-wrap: wrap; gap: 0; margin: 8px 0 20px; border: 1px solid var(--line); border-radius: var(--r-3); background: var(--surface); width: fit-content; max-width: 100% }
   .facts div { padding: 10px 18px; display: flex; flex-direction: column; gap: 2px }
   .facts div + div { border-left: 1px solid var(--line) }
-  .facts dt { font-size: .78rem; color: var(--muted) }
+  .facts dt { font-size: var(--t-1); color: var(--muted) }
   .facts dd { margin: 0; font-weight: 700 }
-  .lede { font-size: 1.15rem; color: var(--muted); max-width: var(--measure) }
+  .lede { font-size: var(--t-4); color: var(--muted); max-width: var(--measure) }
   .page :global(.fiche-illu) { max-width: 420px; margin: 8px 0 12px }
-  .aka { font-size: .95rem; background: var(--soft); border-radius: 12px; padding: 12px 16px; max-width: var(--measure) }
+  .aka { font-size: var(--t-3); background: var(--soft); border-radius: var(--r-3); padding: 12px 16px; max-width: var(--measure) }
   .next { margin-top: 28px; font-weight: 600 }
 </style>

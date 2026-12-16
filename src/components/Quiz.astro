@@ -2,6 +2,7 @@
 // Questionnaire « L'hôtellerie-intendance, c'est pour toi ? ».
 // Questions, points et seuils : src/lib/quiz.ts. Rien n'est enregistré : tout se passe dans le navigateur.
 import { QUESTIONS, DEPARTEMENTS, MAX, SEUILS } from '../lib/quiz';
+import { espacesInsecables } from '../lib/espaces.mjs';
 const donnees = { questions: QUESTIONS, departements: DEPARTEMENTS, max: MAX, seuils: SEUILS };
 ---
 <section class="quiz" aria-labelledby="quiz-titre" data-quiz>
@@ -15,7 +16,7 @@ const donnees = { questions: QUESTIONS, departements: DEPARTEMENTS, max: MAX, se
   <p class="sr-only" aria-live="polite" data-annonce></p>
 </section>
 
-<script type="application/json" id="quiz-data" set:html={JSON.stringify(donnees)} />
+<script type="application/json" id="quiz-data" set:html={espacesInsecables(JSON.stringify(donnees))} />
 
 <script>
   import { compterEvenement } from '../scripts/stats';

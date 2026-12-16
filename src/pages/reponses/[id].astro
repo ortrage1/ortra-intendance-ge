@@ -20,6 +20,8 @@ const RUBRIQUES = {
 const rubrique = reponse.data.rubrique ? RUBRIQUES[reponse.data.rubrique] : undefined;
 // « Autres questions » : d'abord les fiches des mêmes sujets du parcours, puis de la même rubrique.
 const NB_AUTRES = 4;
+// « Qui contacter ? » s'adresse aux apprentis : pas de lien depuis la fiche article 32, pour ne pas induire en erreur.
+const SANS_LIEN_CONTACTS = ['diplome-adulte'];
 const sujets = new Set(reponse.data.parcours);
 const proximite = (r: typeof reponse) =>
   r.data.parcours.filter((k) => sujets.has(k)).length * 10 + (r.data.rubrique && r.data.rubrique === reponse.data.rubrique ? 1 : 0);
@@ -57,7 +59,7 @@ const autres = (await getCollection('reponses'))
       <li><strong>Orientation, reconversion, formation des adultes</strong> : la Cité des métiers du Grand Genève, rue Prévost-Martin 6, 1205 Genève.</li>
       <li><strong>Apprentissage en cours, contrat, entreprise formatrice</strong> : le service de la formation professionnelle de l'OFPC, <a href="tel:+41223884656">022 388 46 56</a>.</li>
     </ul>
-    <p><a href="/reponses/qui-contacter/">Toutes les personnes à contacter →</a></p>
+    {!SANS_LIEN_CONTACTS.includes(reponse.id) && <p><a href="/reponses/qui-contacter/">Toutes les personnes à contacter →</a></p>}
   </aside>
 </Base>
 

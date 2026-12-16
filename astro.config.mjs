@@ -1,6 +1,7 @@
 // @ts-check
 import fs from 'node:fs/promises';
 import { defineConfig } from 'astro/config';
+import { espacesInsecablesHtml } from './src/lib/espaces.mjs';
 
 // L'adresse définitive sera renseignée ici au branchement du nom de domaine.
 const SITE = 'https://ortra-intendance-ge.netlify.app';
@@ -46,10 +47,25 @@ const outilEdition = {
   },
 };
 
+/** Après la construction : espaces insécables devant la ponctuation française, sur toutes les pages. */
+const typographie = {
+  name: 'typographie',
+  hooks: {
+    /** @param {{ dir: URL }} options */
+    'astro:build:done': async ({ dir }) => {
+      const fichiers = (await fs.readdir(dir, { recursive: true })).filter((f) => f.endsWith('.html') && !f.startsWith('admin'));
+      await Promise.all(fichiers.map(async (f) => {
+        const page = new URL(f, dir);
+        await fs.writeFile(page, espacesInsecablesHtml(await fs.readFile(page, 'utf8')));
+      }));
+    },
+  },
+};
+
 export default defineConfig({
   site: SITE,
   trailingSlash: 'ignore',
-  integrations: [planDuSite, outilEdition],
+  integrations: [planDuSite, outilEdition, typographie],
   // CSS intégré à chaque page (quelques Ko) : le texte s'affiche sans attendre un fichier de plus.
   build: { format: 'directory', inlineStylesheets: 'always' },
   // Les polices restent des fichiers séparés, jamais intégrées au CSS en « data: » : sinon chaque page

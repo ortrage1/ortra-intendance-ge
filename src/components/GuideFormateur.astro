@@ -57,6 +57,7 @@ const etiquetteOption = (code: string) => (OPTION_DE[code] === 'h' ? 'Option hô
         <button type="button" class="btn btn-ghost" data-imprimer="affiche">L’affiche du bureau</button>
       </div>
       <p class="aide-imp">« Ce semestre » tient sur 2 à 3 pages, à garder au poste. « L’affiche du bureau » met sur une page le planning de rotation et la routine. Les cases cochées{avecOption && ' et l’option choisie'} restent mémorisées sur cet appareil, et s’impriment aussi.</p>
+      <p class="raz" data-raz hidden><button type="button" data-raz-bouton>Décocher toutes les cases</button> <span role="status" data-raz-statut>Pour un nouvel apprenti, repartez à zéro.</span></p>
     </div>
 
     <section class="rail-zone" aria-labelledby="t-rail">
@@ -229,10 +230,32 @@ const etiquetteOption = (code: string) => (OPTION_DE[code] === 'h' ? 'Option hô
   choisirOption(typeof memo.option === 'string' ? memo.option : 'toutes');
 
   // Cases à cocher mémorisées sur l'appareil.
-  page.querySelectorAll<HTMLInputElement>('input[data-memo]').forEach((c) => {
+  const cases = [...page.querySelectorAll<HTMLInputElement>('input[data-memo]')];
+  const raz = page.querySelector<HTMLElement>('[data-raz]')!;
+  const razBouton = page.querySelector<HTMLButtonElement>('[data-raz-bouton]')!;
+  const razStatut = page.querySelector<HTMLElement>('[data-raz-statut]')!;
+  // Remise à zéro, avec retour en arrière possible tant qu'aucune nouvelle case n'est cochée.
+  let annulables: string[] = [];
+  const afficherRaz = () => {
+    const nb = cases.filter((c) => c.checked).length;
+    raz.hidden = nb === 0 && annulables.length === 0;
+    razBouton.textContent = annulables.length ? 'Annuler' : 'Décocher toutes les cases';
+    razStatut.textContent = annulables.length ? `${annulables.length} case${annulables.length > 1 ? 's décochées' : ' décochée'}.` : 'Pour un nouvel apprenti, repartez à zéro.';
+  };
+  const cocher = (cles: string[], etat: boolean) => {
+    cases.filter((c) => cles.includes(c.dataset.memo!)).forEach((c) => { c.checked = etat; memo[c.dataset.memo!] = etat; });
+    garder();
+  };
+  cases.forEach((c) => {
     c.checked = memo[c.dataset.memo!] === true;
-    c.addEventListener('change', () => { memo[c.dataset.memo!] = c.checked; garder(); });
+    c.addEventListener('change', () => { memo[c.dataset.memo!] = c.checked; annulables = []; garder(); afficherRaz(); });
   });
+  razBouton.addEventListener('click', () => {
+    if (annulables.length) { cocher(annulables, true); annulables = []; }
+    else { annulables = cases.filter((c) => c.checked).map((c) => c.dataset.memo!); cocher(annulables, false); }
+    afficherRaz();
+  });
+  afficherRaz();
 
   // Un seul semestre visible à l'écran ; le lien du ticket garde l'adresse #s1 à #s6.
   page.classList.add('un-semestre');
@@ -282,6 +305,9 @@ const etiquetteOption = (code: string) => (OPTION_DE[code] === 'h' ? 'Option hô
   .option button:active, .btn:active { scale: .97 }
   .btn { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 18px; font: inherit; font-weight: 700; color: var(--accent-ink); background: var(--accent); border: 1px solid var(--accent); border-radius: 999px; cursor: pointer; transition: scale var(--dur-fast) var(--ease) }
   .btn-ghost { color: var(--accent); background: transparent }
+  .raz { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0; font-size: .9rem; color: var(--muted) }
+  .raz[hidden] { display: none }
+  .raz button { min-height: var(--tap); padding: 0; font: inherit; font-weight: 700; color: var(--accent); background: none; border: 0; text-decoration: underline; text-underline-offset: .18em; cursor: pointer }
   .aide-imp { margin: 0; font-size: .9rem; color: var(--muted); max-width: 80ch }
 
   .rail { list-style: none; margin: 0; padding: 4px 2px 10px; display: grid; grid-template-columns: repeat(var(--n), minmax(9.5em, 1fr)); gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory }

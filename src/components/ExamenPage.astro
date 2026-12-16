@@ -23,11 +23,11 @@ const nomComplet = id === 'cfc' ? 'gestionnaire en hôtellerie-intendance CFC' :
 
     <dl class="chiffres">
       {x.positions.map((p) => (
-        <div><dt>{p.poids} %</dt><dd>Position {p.n} · {p.titre}, {p.duree}</dd></div>
+        <div class={`c-${p.n}`}><dt>{p.poids} %</dt><dd>Position {p.n} · {p.titre}, {p.duree}</dd></div>
       ))}
     </dl>
     <div class="poids" aria-hidden="true">
-      {x.positions.map((p) => <span class={`pos-${p.n}`} style={`width:${p.poids}%`}>{p.titre} {p.poids} %</span>)}
+      {x.positions.map((p) => <span class={`pos-${p.n}`} style={`width:${p.poids}%`}><span class="p-nom">{p.titre}&nbsp;</span>{p.poids} %</span>)}
     </div>
 
     <nav class="sommaire no-print" aria-label="Sur cette page">
@@ -99,6 +99,7 @@ const nomComplet = id === 'cfc' ? 'gestionnaire en hôtellerie-intendance CFC' :
               <label data-epreuve={e.id} data-variante={variantes.has(e.id) ? '' : undefined}>
                 <span>{e.titre}</span>
                 <span class="champ"><input type="number" inputmode="decimal" min="0" max={e.max} step={e.demiPoints ? '0.5' : '1'} data-max={e.max} /> / {e.max}</span>
+                <span class="erreur" role="alert" hidden></span>
               </label>
             ))}
             <p class="res">Note : <output data-note-pos={p.n}>–</output></p>
@@ -106,8 +107,8 @@ const nomComplet = id === 'cfc' ? 'gestionnaire en hôtellerie-intendance CFC' :
         ))}
         <div class="totaux">
           <p class="tpp">Note du travail pratique : <output data-tpp>–</output></p>
-          <label><span>Culture générale (note)</span><span class="champ"><input type="number" inputmode="decimal" min="1" max="6" step="0.1" data-cg /></span></label>
-          <label><span>Note d’expérience (moyenne de l’école)</span><span class="champ"><input type="number" inputmode="decimal" min="1" max="6" step="0.1" data-exp /></span></label>
+          <label><span>Culture générale (note)</span><span class="champ"><input type="number" inputmode="decimal" min="1" max="6" step="0.1" data-cg /></span><span class="erreur" role="alert" hidden></span></label>
+          <label><span>Note d’expérience (moyenne de l’école)</span><span class="champ"><input type="number" inputmode="decimal" min="1" max="6" step="0.1" data-exp /></span><span class="erreur" role="alert" hidden></span></label>
           <p class="tpp">Note globale : <output data-globale>–</output></p>
           <p class="verdict" data-verdict aria-live="polite"></p>
         </div>
@@ -136,16 +137,33 @@ const nomComplet = id === 'cfc' ? 'gestionnaire en hôtellerie-intendance CFC' :
       const ok = choisies();
       form.querySelectorAll<HTMLElement>('[data-variante]').forEach((l) => { l.hidden = !ok.has(l.dataset.epreuve!); });
     };
+    // Valeur impossible (au-dessus du maximum, négative, demi-point non prévu) : on le dit, on ne corrige pas en silence.
+    const nombre = (n: string) => n.replace('.', ',');
+    const controler = (input: HTMLInputElement) => {
+      const { validity: v } = input;
+      const texte = v.valid ? ''
+        : v.rangeOverflow ? `Maximum : ${nombre(input.max)}`
+        : v.rangeUnderflow ? `Minimum : ${nombre(input.min)}`
+        : v.stepMismatch && input.step === '1' ? 'Points entiers seulement'
+        : v.stepMismatch && input.step === '0.5' ? 'Points entiers ou demi-points'
+        : v.stepMismatch ? 'Une seule décimale' : 'Entrez un nombre';
+      const message = input.closest('label')!.querySelector<HTMLElement>('.erreur')!;
+      message.textContent = texte;
+      message.hidden = v.valid;
+      input.setAttribute('aria-invalid', String(!v.valid));
+      return v.valid;
+    };
     const calculer = () => {
       let tpp = 0; let complet = true;
+      const notesValides = [...form.querySelectorAll<HTMLInputElement>('[data-cg], [data-exp]')].map(controler).every(Boolean);
       form.querySelectorAll<HTMLFieldSetElement>('[data-position]').forEach((fs) => {
         let pts = 0; let max = 0; let vide = false;
         fs.querySelectorAll<HTMLLabelElement>('[data-epreuve]').forEach((l) => {
           if (l.hidden) return;
           const input = l.querySelector('input')!;
           const m = Number(input.dataset.max);
-          if (input.value === '') { vide = true; return; }
-          pts += Math.min(Math.max(Number(input.value), 0), m); max += m;
+          if (!controler(input) || input.value === '') { vide = true; return; }
+          pts += Number(input.value); max += m;
         });
         const out = fs.querySelector('output')!;
         if (vide || max === 0) { out.textContent = '–'; complet = false; return; }
@@ -161,7 +179,7 @@ const nomComplet = id === 'cfc' ? 'gestionnaire en hôtellerie-intendance CFC' :
       outTpp.textContent = virgule(noteTpp);
       const cg = Number(form.querySelector<HTMLInputElement>('[data-cg]')!.value);
       const ex = Number(form.querySelector<HTMLInputElement>('[data-exp]')!.value);
-      if (!cg || !ex) {
+      if (!cg || !ex || !notesValides) {
         outGlob.textContent = '–';
         verdict.textContent = noteTpp >= 4 ? 'Travail pratique : au moins 4, condition remplie.' : 'Travail pratique sous 4 : l’examen ne serait pas réussi.';
         return;
@@ -188,10 +206,13 @@ const nomComplet = id === 'cfc' ? 'gestionnaire en hôtellerie-intendance CFC' :
 
   .chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(11em, 1fr)); gap: 14px; margin: 24px 0 0 }
   .chiffres div { border-top: 3px solid var(--ink); padding-top: 8px }
+  .c-1 { border-color: var(--dA) !important } .c-2 { border-color: var(--dC) !important } .c-3 { border-color: var(--dE) !important }
   .chiffres dt { font-family: var(--f-display); font-weight: 800; font-size: 2.1rem; line-height: 1 }
   .chiffres dd { margin: 4px 0 0; font-size: .95rem; color: var(--muted) }
+  .p-nom { white-space: pre }
+  @media (max-width: 960px) { .p-nom { display: none } }
   .poids { display: flex; gap: 2px; height: 36px; margin-top: 14px; border-radius: 8px; overflow: hidden }
-  .poids span { display: flex; align-items: center; justify-content: center; padding: 0 6px; font-size: .82rem; font-weight: 700; color: var(--surface); white-space: nowrap; overflow: hidden }
+  .poids > span { display: flex; align-items: center; justify-content: center; padding: 0 6px; font-size: .82rem; font-weight: 700; color: var(--surface); white-space: nowrap; overflow: hidden }
   .pos-1 { background: var(--dA) } .pos-2 { background: var(--dC) } .pos-3 { background: var(--dE) }
 
   .sommaire { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px }
@@ -237,6 +258,10 @@ const nomComplet = id === 'cfc' ? 'gestionnaire en hôtellerie-intendance CFC' :
   .calc input { width: 6.5em }
   .calc input:focus-visible, .calc select:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px }
   .choix { font-weight: 700 }
+  .calc input[aria-invalid='true'] { border: 2px solid var(--warn); background: var(--warn-bg) }
+  .erreur { flex-basis: 100%; text-align: right; font-size: .92rem; font-weight: 700; color: var(--warn) }
+  @media (max-width: 560px) { .erreur { text-align: left } }
+  .erreur[hidden] { display: none }
   .res, .tpp { margin: 6px 0 0; font-weight: 700 }
   .calc output { font-family: var(--f-display); font-size: 1.3rem; font-variant-numeric: tabular-nums }
   .totaux { padding: 12px 16px; background: var(--surface); border: 2px solid var(--accent); border-radius: 12px }
@@ -250,6 +275,6 @@ const nomComplet = id === 'cfc' ? 'gestionnaire en hôtellerie-intendance CFC' :
     .no-print, .crumbs, .suite { display: none !important }
     .page { padding: 0; max-width: none }
     .epreuve { break-inside: avoid }
-    .pile span, .poids span, .carre { -webkit-print-color-adjust: exact; print-color-adjust: exact }
+    .pile span, .poids > span, .carre { -webkit-print-color-adjust: exact; print-color-adjust: exact }
   }
 </style>

@@ -60,12 +60,12 @@ const badge = (f: string) => (f === 'les-deux' ? 'CFC·AFP' : f.toUpperCase());
 
 <style>
   .page { padding-block: 40px 0 }
-  .lede { font-size: 1.12rem; color: var(--muted); max-width: var(--measure) }
+  .lede { font-size: var(--t-4); color: var(--muted); max-width: var(--measure) }
   .filters { display: flex; gap: 6px; margin: 20px 0 8px }
-  .filters button { font: inherit; font-size: .9rem; font-weight: 650; min-height: var(--tap); min-width: var(--tap); color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 0 16px; cursor: pointer; transition: scale var(--dur-fast) var(--ease) }
+  .filters button { font: inherit; font-size: var(--t-3); font-weight: 650; min-height: var(--tap); min-width: var(--tap); color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-rond); padding: 0 16px; cursor: pointer; transition: scale var(--dur-fast) var(--ease) }
   .filters button:active { scale: .97 }
   .filters button[aria-pressed='true'] { color: var(--accent-ink); background: var(--accent); border-color: var(--accent) }
   .groupe { margin-top: 32px; max-width: 52rem }
-  .groupe h2 { font-size: 1.2rem }
-  .copie { display: inline-block; margin-right: 6px; padding: 0 6px; border-radius: 4px; font-size: .78rem; font-weight: 700; color: var(--accent); background: var(--soft) }
+  .groupe h2 { font-size: var(--t-5) }
+  .copie { display: inline-block; margin-right: 6px; padding: 0 6px; border-radius: var(--r-1); font-size: var(--t-1); font-weight: 700; color: var(--accent); background: var(--soft) }
 </style>

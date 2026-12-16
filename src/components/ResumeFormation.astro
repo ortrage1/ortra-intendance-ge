@@ -5,8 +5,8 @@ import { getEntry } from 'astro:content';
 import { totaux } from '../lib/reperes';
 import { RESUME_CFC, RESUME_AFP } from '../lib/resume-formation';
 
-interface Props { id?: 'cfc' | 'afp'; texte?: string }
-const { id, texte = 'Chaque formation sur une seule page : le temps passé dans chaque secteur, les étapes de chaque année et l’examen final. À lire, imprimer ou partager.' } = Astro.props;
+interface Props { id?: 'cfc' | 'afp'; texte?: string; large?: boolean }
+const { id, large = false, texte = 'Chaque formation sur une seule page : le temps passé dans chaque secteur, les étapes de chaque année et l’examen final. À lire, imprimer ou partager.' } = Astro.props;
 const ids = id ? [id] : (['cfc', 'afp'] as const);
 const formations = await Promise.all(ids.map(async (f) => {
   const r = (await getEntry('reperes', f))!.data;
@@ -24,7 +24,7 @@ const formations = await Promise.all(ids.map(async (f) => {
   };
 }));
 ---
-<aside class:list={['resume-encadre', { seul: !!id }]} aria-labelledby="resume-encadre-titre">
+<aside class:list={['resume-encadre', { seul: !!id, large }]} aria-labelledby="resume-encadre-titre">
   <div class="re-texte">
     <h2 id="resume-encadre-titre">La formation en résumé</h2>
     <p>{texte}</p>
@@ -43,19 +43,20 @@ const formations = await Promise.all(ids.map(async (f) => {
 </aside>
 
 <style>
-  .resume-encadre { margin-top: 28px; padding: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); max-width: 60rem }
-  .resume-encadre h2 { margin: 0 0 4px; font-size: 1.35rem }
+  .resume-encadre { margin-top: 28px; padding: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); max-width: 52rem }
+  .large { max-width: none }
+  .resume-encadre h2 { margin: 0 0 4px; font-size: var(--t-5) }
   .re-texte p { margin: 0; max-width: 60ch; color: var(--muted) }
   .re-formations { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 14px; margin-top: 16px }
-  .re-carte { --c: var(--cfc); display: flex; flex-direction: column; gap: 12px; padding: 16px; color: var(--ink); text-decoration: none; background: var(--bg); border: 1px solid var(--line); border-left: 5px solid var(--c); border-radius: 12px; transition: border-color var(--dur-fast) var(--ease), scale var(--dur-fast) var(--ease) }
+  .re-carte { --c: var(--cfc); display: flex; flex-direction: column; gap: 12px; padding: 16px; color: var(--ink); text-decoration: none; background: var(--bg); border: 1px solid var(--line); border-left: 5px solid var(--c); border-radius: var(--r-3); transition: border-color var(--dur-fast) var(--ease), scale var(--dur-fast) var(--ease) }
   .re-afp { --c: var(--afp) }
   @media (hover: hover) { .re-carte:hover { border-color: var(--c) } }
   .re-carte:active { scale: .99 }
   .re-tete { display: flex; align-items: center; gap: 10px }
   .re-chiffres { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; margin: 0 }
   .re-chiffres div { border-top: 2px solid var(--ink); padding-top: 4px }
-  .re-chiffres dt { font-family: var(--f-display); font-weight: 800; font-size: 1.5rem; line-height: 1.05; font-variant-numeric: tabular-nums }
-  .re-chiffres dd { margin: 2px 0 0; font-size: .85rem; color: var(--muted) }
+  .re-chiffres dt { font-family: var(--f-display); font-weight: 800; font-size: var(--t-6); line-height: 1.05; font-variant-numeric: tabular-nums }
+  .re-chiffres dd { margin: 2px 0 0; font-size: var(--t-2); color: var(--muted) }
   .re-go { margin-top: auto; font-weight: 700; color: var(--accent); text-decoration: underline; text-underline-offset: .18em }
   .seul .re-formations { grid-template-columns: minmax(0, 1fr) }
   @media (min-width: 720px) { .seul { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 20px; align-items: center } .seul .re-formations { margin-top: 0 } }

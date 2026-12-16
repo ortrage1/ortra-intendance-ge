@@ -33,7 +33,7 @@ const badge = (f: string) => (f === 'les-deux' ? 'CFC·AFP' : f.toUpperCase());
   <section class="block">
     <div class="wrap">
       <Parcours />
-      <ResumeFormation />
+      <ResumeFormation large />
     </div>
   </section>
 
@@ -85,7 +85,7 @@ const badge = (f: string) => (f === 'les-deux' ? 'CFC·AFP' : f.toUpperCase());
   /* Sur téléphone, la recherche reste visible sans défiler : l'illustration s'efface. */
   @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr } .hero-illu { display: none } }
   h1 { max-width: 22ch }
-  .lede { font-size: 1.15rem; color: var(--muted); max-width: 52ch; margin: 0 0 24px }
+  .lede { font-size: var(--t-4); color: var(--muted); max-width: 52ch; margin: 0 0 24px }
   .block { padding-block: clamp(24px, 4vw, 44px) }
   /* « Vous êtes… » : quatre chemins sous forme de liste, pas de cartes identiques. */
   .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px) }
@@ -93,6 +93,6 @@ const badge = (f: string) => (f === 'les-deux' ? 'CFC·AFP' : f.toUpperCase());
   .more { margin: 12px 0 0; font-weight: 600 }
   .note { background: var(--soft); border-radius: var(--radius); padding: 20px 22px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 16px }
   .note svg { color: var(--accent); grid-row: span 2 }
-  .note h2 { font-size: 1.15rem; margin: 0 }
+  .note h2 { font-size: var(--t-4); margin: 0 }
   .note p { margin: 0; max-width: var(--measure) }
 </style>

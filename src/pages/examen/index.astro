@@ -108,7 +108,7 @@ const cartes = [EXAMEN_CFC, EXAMEN_AFP].map((x) => ({
 
 <style>
   .page { padding-block: 40px 0; max-width: 60rem }
-  .lede { font-size: 1.12rem; color: var(--muted); max-width: 64ch }
+  .lede { font-size: var(--t-4); color: var(--muted); max-width: 64ch }
   .examen-hub > section { margin-top: 44px }
   .examen-hub section p, .examen-hub li { max-width: 72ch }
 
@@ -118,14 +118,14 @@ const cartes = [EXAMEN_CFC, EXAMEN_AFP].map((x) => ({
   @media (hover: hover) { .carte:hover { border-color: var(--c) } }
   .carte:active { scale: .99 }
   .tete { display: flex; align-items: center; gap: 10px }
-  .val { margin-top: 6px; font-family: var(--f-display); font-weight: 800; font-size: 2.2rem; line-height: 1 }
+  .val { margin-top: 6px; font-family: var(--f-display); font-weight: 800; font-size: var(--t-7); line-height: 1 }
   .txt { color: var(--muted) }
   .go { margin-top: 8px; font-weight: 700; color: var(--accent); text-decoration: underline; text-underline-offset: .18em }
 
-  .formule { display: flex; gap: 2px; height: 40px; border-radius: 8px; overflow: hidden; margin-bottom: 12px }
+  .formule { display: flex; gap: 2px; height: 40px; border-radius: var(--r-2); overflow: hidden; margin-bottom: 12px }
   .formule b { font-weight: inherit }
   @media (max-width: 600px) { .formule { height: 52px } .formule span { flex-direction: column; line-height: 1.25 } }
-  .formule span { display: flex; gap: 0 5px; align-items: center; justify-content: center; padding: 0 6px; font-size: .85rem; font-weight: 700; color: var(--surface); white-space: nowrap; overflow: hidden }
+  .formule span { display: flex; gap: 0 5px; align-items: center; justify-content: center; padding: 0 6px; font-size: var(--t-2); font-weight: 700; color: var(--surface); white-space: nowrap; overflow: hidden }
   .f-tpp { background: var(--accent) } .f-cg { background: var(--dB) } .f-exp { background: var(--dE) }
 
   .deux { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(16px, 3vw, 36px); align-items: start }
@@ -133,10 +133,10 @@ const cartes = [EXAMEN_CFC, EXAMEN_AFP].map((x) => ({
   .echelle, .faciles, .regles { display: grid; gap: 8px; padding-left: 1.1rem }
   .seuil { padding: 18px; background: var(--soft); border-radius: var(--radius) }
   .seuil p { margin: 0 }
-  .gros-chiffre { font-family: var(--f-display); font-weight: 800; font-size: 2.6rem; line-height: 1; margin-bottom: 6px !important }
+  .gros-chiffre { font-family: var(--f-display); font-weight: 800; font-size: var(--t-7); line-height: 1; margin-bottom: 6px !important }
   .conseils { display: grid; gap: 8px; padding-left: 1.3rem }
   .formateurs { padding: 20px 22px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius) }
-  .formateurs h2 { font-size: 1.3rem }
+  .formateurs h2 { font-size: var(--t-5) }
   .formateurs ol { display: grid; gap: 6px; padding-left: 1.3rem; margin: 0 }
   .suite { margin-top: 36px; font-weight: 600 }
 </style>

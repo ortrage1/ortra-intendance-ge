@@ -19,7 +19,7 @@ export const PROFILS: ProfilParcours[] = [
   ] },
   { id: 'adulte', label: 'Je suis adulte et je veux me former', detail: "Reconversion, diplôme à l'âge adulte", rubrique: '/se-former/', themes: [
     // Du cas le plus fréquent au plus particulier.
-    { id: 'experience', label: "J'ai de l'expérience dans le métier", detail: "L'article 32 : 5 ans d'expérience, dont 3 en intendance" },
+    { id: 'experience', label: "J'ai de l'expérience dans le métier", detail: "L'article 32 : 5 ans d'expérience, dont 3 en hôtellerie-intendance" },
     { id: 'chomage', label: 'Je suis au chômage', detail: "L'AFO : un apprentissage avec un salaire, dès 30 ans" },
     { id: 'apprentissage', label: 'Faire un apprentissage en entreprise', detail: 'Comme les jeunes, avec un contrat d’apprentissage' },
     { id: 'arrivee', label: 'Je suis arrivé·e récemment en Suisse', detail: "Le préapprentissage d'intégration, de 18 à 35 ans" },

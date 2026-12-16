@@ -1,6 +1,6 @@
 ---
 titre: "Obtenir le diplôme à l'âge adulte (article 32)"
-resume: "Avec 5 ans d'expérience, dont 3 dans le domaine, un adulte domicilié ou contribuable à Genève peut obtenir l'AFP ou le CFC sans contrat d'apprentissage. Le parcours compte trois étapes : accueil, formation, examens. L'OFPC paie les cours et les examens ; l'inscription se fait avec un formulaire et quelques documents."
+resume: "Avec 5 ans d'expérience, dont 3 dans le domaine, un adulte domicilié ou contribuable à Genève peut obtenir l'AFP ou le CFC sans contrat d'apprentissage. Le parcours compte trois étapes : accueil, formation, examens. L'OFPC finance les cours et les examens ; l'inscription se fait en complétant un formulaire et en fournissant quelques documents."
 motsCles: ["adulte", "diplôme adulte", "reconversion", "article 32", "art. 32", "certification", "certification professionnelle pour adultes", "CPA", "expérience", "financement", "gratuit", "Qualifications+", "Q+", "CFC", "AFP", "CFC à 30 ans", "CFC à 40 ans", "âge", "inscription", "s'inscrire", "formulaire d'inscription", "documents à fournir", "dossier", "sans contrat d'apprentissage", "VAE", "validation des acquis", "cours préparatoires", "positionnement"]
 formation: les-deux
 public: [reconversion]
@@ -18,9 +18,9 @@ statut: verifie
 
 ## Les conditions
 
-- **Pour commencer** : habiter à Genève, ou y payer ses impôts, depuis au moins **12 mois sans interruption**, et le rester jusqu'à la fin des examens.
-- **Pendant la formation** : être disponible pour suivre les cours régulièrement.
-- **Pour passer les examens** : avoir travaillé au moins **5 ans**, dont **3 ans dans le domaine de l'intendance**, et remplir les conditions de l'examen final.
+- **Pour commencer** : habiter à Genève, ou y payer ses impôts, depuis au moins **12 mois sans interruption**, et rester contribuable jusqu'à la fin des examens.
+- **Pendant la formation** : être disponible pour suivre les cours régulièrement, 1 jour par semaine (présence aux cours en journée indispensable).
+- **Pour passer les examens** : avoir travaillé au moins **5 ans**, dont **3 ans dans le domaine de l'hôtellerie-intendance**, et remplir les conditions de l'examen final.
 - **Niveau de français conseillé** : B1 pour le CFC ; B1 à l'oral et A2 à l'écrit pour l'AFP.
 
 Vous n'avez pas encore assez d'expérience ? Venez en parler à la Cité des métiers : un parcours pour l'acquérir peut vous être proposé.
@@ -48,7 +48,7 @@ Vous n'avez pas encore assez d'expérience ? Venez en parler à la Cité des mé
 
 ## Combien ça coûte ?
 
-L'**OFPC paie les cours et les examens**. Restent à votre charge : les supports de cours (livres, licences informatiques), les transports, les outils et les vêtements professionnels. Pour vous aider, voir [Financer sa formation](/reponses/financer-sa-formation/). Au chômage, voir aussi l'[AFO](/reponses/allocation-formation-afo/), qui permet de faire un apprentissage avec un salaire.
+L'**OFPC finance les cours et les examens**. Restent à votre charge : les supports de cours (livres, licences informatiques), les transports, les outils et les vêtements professionnels. Pour vous aider, voir [Financer sa formation](/reponses/financer-sa-formation/). Au chômage, voir aussi l'[AFO](/reponses/allocation-formation-afo/), qui permet de faire un apprentissage avec un salaire.
 
 ## Les documents utiles
 

@@ -1,0 +1,46 @@
+---
+// Vidéo de l'accueil : une journée avec Léa, apprentie. Le fichier est servi par le site (la CSP bloque
+// les lecteurs externes) et ne se charge qu'au moment de la lecture (preload="none").
+const TEXTE_VIDEO = [
+  "Chaque matin, Léa arrive dans un EMS genevois. Elle est apprentie gestionnaire en hôtellerie-intendance. En plus de l'EMS, ce métier s'exerce aussi à l'hôtel, à l'hôpital, dans un internat ou dans une crèche. Partout, il s'agit de rendre les lieux de vie propres, accueillants. C'est un métier de contact, polyvalent, attachant et très actif.",
+  "Le matin, Léa nettoie et désinfecte les chambres, en respectant des règles d'hygiène précises. À la buanderie, elle lave, repasse et range le linge des résidents. À midi, elle dresse les tables et sert les repas, avec le sourire. L'après-midi, elle accueille les visiteurs et les oriente.",
+  "La formation est duale. La plus grande partie se passe en entreprise, avec une formatrice qui accompagne l'apprentie au quotidien. S'y ajoutent les cours à l'école professionnelle et les cours interentreprises. Le CFC dure trois ans. Une formation de deux ans, en AFP, existe aussi.",
+  "Après trois ans, Léa obtient son CFC. Le CFC ouvre directement la porte à l'école hôtelière de Genève, mais aussi à la maturité professionnelle et au brevet fédéral. Les adultes expérimentés peuvent aussi l'obtenir grâce à l'article 32.",
+  "Jeunes, parents, formateurs, obtenez tous les renseignements sur ce site.",
+];
+---
+<section class="video-metier" aria-labelledby="video-metier-titre">
+  <video controls preload="none" playsinline width="1280" height="720" poster="/videos/journee-lea-affiche.webp" aria-labelledby="video-metier-titre">
+    <source src="/videos/journee-lea.mp4" type="video/mp4" />
+    <track kind="captions" src="/videos/journee-lea.fr.vtt" srclang="fr" label="Français" default />
+    <a href="/videos/journee-lea.mp4">Télécharger la vidéo (MP4, 13 Mo)</a>
+  </video>
+  <div class="vm-texte">
+    <h2 id="video-metier-titre">Une journée avec Léa, apprentie</h2>
+    <p>Les chambres, le linge, le service, l'accueil, puis le CFC : découvrez le métier en deux minutes.</p>
+    <p class="vm-liens">
+      <a href="/metiers/">Découvrir les métiers</a>
+      <a href="/metiers/quiz/">Ce métier vous correspond-il ?</a>
+    </p>
+    <details>
+      <summary>Lire le texte de la vidéo</summary>
+      {TEXTE_VIDEO.map((p) => <p>{p}</p>)}
+    </details>
+    <p class="vm-mention">Léa est un personnage fictif. Images créées avec l'intelligence artificielle.</p>
+  </div>
+</section>
+
+<style>
+  .video-metier { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 36px); align-items: center; margin-top: 28px }
+  @media (max-width: 820px) { .video-metier { grid-template-columns: minmax(0, 1fr) } }
+  video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius) }
+  h2 { margin: 0 0 8px; font-size: var(--t-5); text-wrap: balance }
+  p { margin: 0; max-width: var(--measure) }
+  .vm-liens { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 8px; font-weight: 700 }
+  .vm-liens a { display: inline-flex; align-items: center; min-height: var(--tap) }
+  summary { display: flex; align-items: center; min-height: var(--tap); cursor: pointer; color: var(--accent); font-weight: 700 }
+  summary::before { content: "›"; margin-right: 8px }
+  details[open] summary::before { rotate: 90deg }
+  details p { margin-bottom: 12px; color: var(--muted) }
+  .vm-mention { margin-top: 4px; font-size: var(--t-2); color: var(--muted) }
+</style>

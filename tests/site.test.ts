@@ -14,6 +14,7 @@ const SITE = String(config.site).replace(/\/$/, '');
 // Budgets (octets non compressés). Accueil ≈ 118 Ko : CSS et données de recherche intégrés.
 const BUDGET_HTML = 160_000;
 const BUDGET_JS_PAGE = 25_000;
+const BUDGET_VIDEO = 15_000_000;
 
 function pagesHtml(dossier: string): string[] {
   return readdirSync(dossier, { withFileTypes: true }).flatMap((e) => {
@@ -98,6 +99,17 @@ test('budget de poids par page (HTML et scripts)', options, () => {
     assert.ok(Buffer.byteLength(html) <= BUDGET_HTML, `${nom} : HTML ${Buffer.byteLength(html)} o > ${BUDGET_HTML}`);
     const js = [...scriptsCharges(html)].reduce((s, chemin) => s + statSync(join(DIST, chemin)).size, 0);
     assert.ok(js <= BUDGET_JS_PAGE, `${nom} : scripts ${js} o > ${BUDGET_JS_PAGE}`);
+  }
+});
+
+test('vidéos : sous-titres, chargement à la demande et poids limité', options, () => {
+  const videos = pages.flatMap(({ nom, html }) => tous(html, /<video\b([^>]*)>([\s\S]*?)<\/video>/g).map((m) => ({ nom, attributs: m[1], contenu: m[2] })));
+  assert.ok(videos.some((v) => v.nom === '/index.html'), 'accueil : vidéo du métier absente');
+  for (const { nom, attributs, contenu } of videos) {
+    assert.match(attributs, /preload="none"/, `${nom} : la vidéo ne doit pas se charger avec la page`);
+    assert.match(contenu, /<track kind="captions" src="[^"]+\.vtt"/, `${nom} : sous-titres absents`);
+    const src = contenu.match(/<source src="([^"]+)"/)?.[1] ?? '';
+    assert.ok(statSync(join(DIST, src)).size <= BUDGET_VIDEO, `${nom} : ${src} trop lourde`);
   }
 });
 

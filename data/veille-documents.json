@@ -92,7 +92,7 @@
     },
     "https://www.citedesmetiers.ch/app/uploads/2026/03/FORMULAIRE_STAGE_V15.pdf": {
       "titre": "Formulaire d'enregistrement de stage d'orientation",
-      "statut": 200,
+      "statut": 0,
       "empreinte": "264b415f389ac704"
     },
     "https://www.fedlex.admin.ch/eli/cc/2003/674/fr": {
@@ -212,17 +212,17 @@
     },
     "https://www.citedesmetiers.ch/app/uploads/2026/03/FORMULAIRE_NB_2026.pdf": {
       "titre": "Certification professionnelle pour adultes (article 32) : formulaire d'inscription",
-      "statut": 200,
+      "statut": 0,
       "empreinte": "ca2355d28c8be4e6"
     },
     "https://www.citedesmetiers.ch/app/uploads/2025/08/4-voies-de-formation-2025.pdf": {
       "titre": "Quatre voies pour obtenir un AFP ou un CFC à l'âge adulte",
-      "statut": 200,
+      "statut": 0,
       "empreinte": "7fbd041c1069f776"
     },
     "https://www.citedesmetiers.ch/thematiques/apprentissage-afp-cfc/reussir-son-apprentissage/": {
       "titre": "Source de la fiche « aide-et-soutien »",
-      "statut": 200,
+      "statut": 0,
       "empreinte": null
     },
     "https://www.orientation.ch/fr/professions/responsable-du-secteur-hotelier-intendance-bf": {
@@ -237,7 +237,7 @@
     },
     "https://ortra-intendance-ge.ch/sites/default/files/attachments/Descriptif%20fonction%20commissaire_1.pdf": {
       "titre": "Source de la fiche « devenir-commissaire »",
-      "statut": 200,
+      "statut": 0,
       "empreinte": "281ffa64e2c50383"
     },
     "https://www.ge.ch/devenir-entreprise-formatrice-engager-apprenti/devenir-entreprise-formatrice": {
@@ -247,7 +247,7 @@
     },
     "https://ortra-intendance-ge.ch/sites/default/files/attachments/Descriptif%20fonction%20expert_0.pdf": {
       "titre": "Source de la fiche « devenir-expert »",
-      "statut": 200,
+      "statut": 0,
       "empreinte": "d96a1b760cb1ecea"
     },
     "https://www.ge.ch/actualite/pro-apprentis-veritable-coup-pouce-pendant-apprentissage-10-04-2025": {
@@ -257,7 +257,7 @@
     },
     "https://www.citedesmetiers.ch/thematiques/certification-pour-adulte/obtenir-un-titre-afp-cfc-sur-la-base-de-votre-experience-professionnelle/": {
       "titre": "Source de la fiche « diplome-adulte »",
-      "statut": 200,
+      "statut": 0,
       "empreinte": null
     },
     "https://www.formationprof.ch/fr/lexique/examen-final": {
@@ -272,7 +272,7 @@
     },
     "https://www.citedesmetiers.ch/thematiques/bourses-et-financements/": {
       "titre": "Source de la fiche « financer-sa-formation »",
-      "statut": 200,
+      "statut": 0,
       "empreinte": null
     },
     "https://www.ge.ch/fonds-cantonal-compensation-assurance-maternite": {
@@ -287,7 +287,7 @@
     },
     "https://www.citedesmetiers.ch/app/uploads/2026/05/Liste_apprentissages_Geneve.pdf": {
       "titre": "Source de la fiche « lieux-des-cours »",
-      "statut": 200,
+      "statut": 0,
       "empreinte": "8da41b035099f596"
     },
     "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/fr#art_346": {
@@ -298,7 +298,7 @@
     "https://www.ge.ch/candidature-au-preapprentissage-integration-pai": {
       "titre": "Source de la fiche « preapprentissage-integration »",
       "statut": 200,
-      "empreinte": "maj:12 novembre 2026"
+      "empreinte": "maj:18 décembre 2026"
     },
     "https://www.formationprof.ch/fr/deroulement-de-lapprentissage/garantir-la-qualite-de-la-formation": {
       "titre": "Source de la fiche « qualicarte »",
@@ -307,7 +307,7 @@
     },
     "https://www.citedesmetiers.ch": {
       "titre": "Source de la fiche « qui-contacter »",
-      "statut": 200,
+      "statut": 0,
       "empreinte": null
     },
     "https://www.fedlex.admin.ch/eli/cc/2000/243/fr#art_73": {
@@ -327,7 +327,7 @@
     },
     "https://www.ge.ch/devenir-entreprise-formatrice-engager-apprenti/obtenir-aide": {
       "titre": "Source de la fiche « se-faire-accompagner »",
-      "statut": 0,
+      "statut": 200,
       "empreinte": "maj:6 octobre 2026"
     },
     "https://www.formationprof.ch/fr/bases/formation-professionnelle-initiale": {
@@ -342,7 +342,7 @@
     },
     "https://www.ge.ch/informer-metiers-formations/faire-stage-orientation": {
       "titre": "Source de la fiche « stage-decouverte »",
-      "statut": 0,
+      "statut": 200,
       "empreinte": "maj:29 octobre 2026"
     },
     "https://www.orientation.ch/fr/accueil-recherche/apprentissages": {
@@ -430,5 +430,5 @@
     "https://hotelgastro.ch/wp-content/uploads/2026/10/Tache-6-VPA-CDO-AB-Cand.pdf",
     "https://hotelgastro.ch/wp-content/uploads/2026/10/Tache-6-VPA-CDO-AB-PEX.pdf"
   ],
-  "verifieLe": "2026-12-14"
+  "verifieLe": "2026-12-21"
 }
